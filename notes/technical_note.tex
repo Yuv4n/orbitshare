@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+
+\title{Greedy Slot Insertion in a Shared LEO Shell:\\ Closed-Form Screening and J2 Drift}
+\author{Yuvan Marimuthu\\ \small University College London}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Four sentences: problem, method, headline result with its number, what remains open.
+\end{abstract}
+
+\section{Problem}
+% Incremental assignment of (RAAN, mean anomaly) in a shell already occupied by another operator.
+
+\section{Method}
+\subsection{Closed-form minimum separation}
+% Both forms, with citations. The torus framing: translation-invariant, anisotropic cost.
+\subsection{Insertion rules}
+% Random, Walker (bit-reversed fill), Kronecker, Halton, greedy maximin.
+\subsection{Scenario}
+% Taken verbatim from configs/scenario.toml.
+
+\section{Numerical accuracy}
+% Float32 against float64 for both forms. Report the measurement, whatever it shows.
+
+\section{Results}
+\subsection{Static growth}
+% Figures A1 and A2, one sentence of reading each.
+\subsection{Drift under J2}
+% Figures B1 and B2; the decorrelation time and its prediction.
+\subsection{Performance}
+% Table T1.
+
+\section{Limitations}
+
+\section{Open questions}
+% What a full study would add: multiple shells, risk indicators, coverage, operational constraints.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{avendano} M.~Avenda\~no, D.~Arnas, R.~Linares, M.~Lifson. Efficient search of optimal Flower Constellations. \emph{Acta Astronautica}, 2021. arXiv:2003.11970.
+\bibitem{cascade} F.~Biscani, D.~Izzo. cascade. \url{https://github.com/esa/cascade}.
+% Add: Speckman, Lang and Boyce; Walker (1984); Lewis et al.; Reiland et al. Check each against its source.
+\end{thebibliography}
+
+\end{document}

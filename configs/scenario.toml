@@ -1,0 +1,30 @@
+# Single source of truth for every number in the technical note.
+
+[shell]
+altitude_km = 550.0
+threshold_km = 5.0
+
+[background]            # existing operator: Walker i:T/P/F
+inclination_deg = 53.0
+total = 500
+planes = 20
+phasing = 1
+
+[operator]              # the operator being deployed
+inclination_deg = 70.0
+n_max = 1000
+record_every = 10       # record metrics every k insertions
+
+[rules]
+names = ["random", "walker", "kronecker", "halton", "greedy_maximin"]
+pool_size = 4096        # greedy candidate pool
+seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[walker_operator]       # lattice used by the walker rule at n_max
+planes = 40
+phasing = 1
+
+[exp_b]
+days = 30
+drag = false            # run once false (isolate J2), once true (robustness)
+collisional_timestep_s = 135.0
