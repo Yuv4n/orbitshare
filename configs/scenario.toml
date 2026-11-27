@@ -8,7 +8,7 @@ threshold_km = 5.0
 inclination_deg = 53.0
 total = 500
 planes = 20
-phasing = 1
+phasing = 2
 
 [operator]              # the operator being deployed
 inclination_deg = 70.0
@@ -17,12 +17,12 @@ record_every = 10       # record metrics every k insertions
 
 [rules]
 names = ["random", "walker", "kronecker", "halton", "greedy_maximin"]
-pool_size = 4096        # greedy candidate pool
+pool_size = 262144      # greedy candidate pool (2^18: knee of the ablation, see results/ablate_greedy.csv)
 seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 [walker_operator]       # lattice used by the walker rule at n_max
 planes = 40
-phasing = 1
+phasing = 2
 
 [exp_b]
 days = 30

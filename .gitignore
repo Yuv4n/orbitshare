@@ -11,9 +11,6 @@ __pycache__/
 dist/
 build/
 
-# Generated outputs: commit final figures deliberately, not every run
-results/*
-!results/.gitkeep
 figures/*.tmp.*
 notes/*.aux
 notes/*.log

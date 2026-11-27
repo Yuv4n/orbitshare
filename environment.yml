@@ -15,4 +15,4 @@ dependencies:
   - pip
   - pip:
       - jax
-      - -e .[dev]
+      - -e .[dev,experiments]

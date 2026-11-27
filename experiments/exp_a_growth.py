@@ -1,82 +1,80 @@
 """Experiment A: separation statistics as the operator fills the shell.
 
-Analytic only (slotscreen). For each rule and seed, insert up to n_max
-satellites beside the background and record, every `record_every` insertions:
-    n, min separation (m), pairs under threshold (intra, inter).
+Analytic only. For each rule and seed, place n_max satellites beside the
+background, then for every prefix of `record_every` satellites record:
+    own (intra-operator) and cross (operator-background) minimum separation,
+    and pairs below 1, 5 and 10 km, intra and inter.
 
-Output: results/exp_a.csv
-Run:    python experiments/exp_a_growth.py
+Because rules return satellites in insertion order, prefix k is exactly the
+constellation after k insertions. The (n, n) and (n, n_bg) separation matrices
+are computed once per run and sliced per prefix.
+
+Outputs: results/exp_a.csv, results/exp_a_timing.csv, results/config_<rule>.npz (seed 0)
 """
 
 from __future__ import annotations
 
 import csv
-from pathlib import Path
+import time
 
-import jax
 import jax.numpy as jnp
+import numpy as np
 
-from slotscreen import rules, scenario, screen
-from slotscreen.separation import miss_distance
+from common import RESULTS, SEEDED, background, deploy, save_configuration
+from slotscreen import scenario, screen
+from slotscreen.separation import alpha_min_asin
 
-jax.config.update("jax_enable_x64", True)
-OUT = Path(__file__).resolve().parents[1] / "results" / "exp_a.csv"
-
-
-def background(s: scenario.Scenario) -> rules.Population:
-    bg = s.background
-    raan, m0 = rules.walker(bg.total, bg.planes, bg.phasing)
-    return rules.Population(raan, m0, jnp.full((bg.total,), bg.inclination))
+THRESHOLDS_KM = (1.0, 5.0, 10.0)
 
 
-def deploy(rule: str, seed: int, s: scenario.Scenario, bg: rules.Population) -> tuple[jax.Array, jax.Array]:
-    n, key = s.operator.n_max, jax.random.PRNGKey(seed)
-    if rule == "random":
-        return rules.random_uniform(key, n)
-    if rule == "walker":
-        return rules.walker(n, s.walker_planes, s.walker_phasing)
-    if rule == "kronecker":
-        shift = tuple(float(x) for x in jax.random.uniform(key, (2,)))
-        return rules.kronecker(n, shift=shift)  # type: ignore[arg-type]
-    if rule == "halton":
-        return rules.halton(n)
-    if rule == "greedy_maximin":
-        return rules.greedy_maximin(key, n, s.operator.inclination, bg, s.pool_size)
-    raise ValueError(rule)
-
-
-def metrics(k: int, raan: jax.Array, m0: jax.Array, s: scenario.Scenario, bg: rules.Population) -> dict[str, float]:
-    """Metrics for the first k operator satellites plus the full background."""
-    inc_op = jnp.full((k,), s.operator.inclination)
-    all_raan = jnp.concatenate([raan[:k], bg.raan])
-    all_m0 = jnp.concatenate([m0[:k], bg.m0])
-    all_inc = jnp.concatenate([inc_op, bg.inc])
-    mat = screen.pairwise_alpha(all_raan, all_m0, all_inc)
-    thr = s.threshold_angle
-    intra = screen.count_below(mat[:k, :k], thr)
-    inter = jnp.sum(mat[:k, k:] < thr)
-    return {
-        "n": k,
-        "min_sep_m": float(miss_distance(jnp.min(mat[:k, :]), s.radius)),
-        "intra_below": int(intra),
-        "inter_below": int(inter),
-    }
+def prefix_metrics(raan, m0, s, bg) -> list[dict[str, float]]:  # type: ignore[no-untyped-def]
+    n = raan.shape[0]
+    inc_op = jnp.full(n, s.operator.inclination)
+    own = np.asarray(screen.pairwise_alpha(raan, m0, inc_op))
+    cross = np.asarray(alpha_min_asin(raan[:, None] - bg.raan[None, :], m0[:, None] - bg.m0[None, :],
+                                      s.operator.inclination, bg.inc[None, :]))
+    own_km = 2 * s.radius * np.sin(own / 2) / 1e3
+    np.fill_diagonal(own_km, np.inf)  # sin(inf) is nan: restore the diagonal after converting
+    cross_km = 2 * s.radius * np.sin(cross / 2) / 1e3
+    out = []
+    for k in range(s.operator.record_every, n + 1, s.operator.record_every):
+        o = own_km[:k, :k]
+        c = cross_km[:k]
+        row = {"n": k, "own_min_km": float(o.min()) if k > 1 else float("inf"), "cross_min_km": float(c.min())}
+        iu = np.triu_indices(k, 1)
+        o_pairs = o[iu]
+        for t in THRESHOLDS_KM:
+            row[f"intra_below_{t:g}km"] = int((o_pairs < t).sum())
+            row[f"inter_below_{t:g}km"] = int((c < t).sum())
+        out.append(row)
+    return out
 
 
 def main() -> None:
     s = scenario.load()
     bg = background(s)
-    OUT.parent.mkdir(exist_ok=True)
-    with OUT.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["rule", "seed", "n", "min_sep_m", "intra_below", "inter_below"])
+    RESULTS.mkdir(exist_ok=True)
+    fields = ["rule", "seed", "n", "own_min_km", "cross_min_km"] + [
+        f"{kind}_below_{t:g}km" for t in THRESHOLDS_KM for kind in ("intra", "inter")
+    ]
+    with (RESULTS / "exp_a.csv").open("w", newline="") as f, \
+         (RESULTS / "exp_a_timing.csv").open("w", newline="") as g:
+        writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
+        timing = csv.writer(g)
+        timing.writerow(["rule", "seed", "seconds_including_compile"])
         for rule in s.rule_names:
-            seeds = s.seeds if rule in {"random", "kronecker", "greedy_maximin"} else (0,)
+            seeds = s.seeds if rule in SEEDED else (0,)
             for seed in seeds:
+                t0 = time.perf_counter()
                 raan, m0 = deploy(rule, seed, s, bg)
-                for k in range(s.operator.record_every, s.operator.n_max + 1, s.operator.record_every):
-                    writer.writerow({"rule": rule, "seed": seed, **metrics(k, raan, m0, s, bg)})
-                print(f"done {rule} seed={seed}")
+                raan.block_until_ready()
+                timing.writerow([rule, seed, time.perf_counter() - t0])
+                for row in prefix_metrics(raan, m0, s, bg):
+                    writer.writerow({"rule": rule, "seed": seed, **row})
+                if seed == 0:
+                    save_configuration(RESULTS / f"config_{rule}.npz", raan, m0, s, bg)
+                print(f"done {rule} seed={seed}", flush=True)
 
 
 if __name__ == "__main__":

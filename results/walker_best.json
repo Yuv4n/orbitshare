@@ -1,0 +1,9 @@
+{
+  "planes": 200,
+  "phasing": 54,
+  "own_min_km": 148.10549350415602,
+  "own_pairs_below": 0,
+  "cross_min_km": 0.0,
+  "cross_pairs_below": 100,
+  "global_best_own_min_km": 149.51767288126072
+}
