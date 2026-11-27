@@ -3,6 +3,10 @@
 A population is three equal-length arrays: raan, m0, inc (radians). Mixed
 inclinations are allowed, so the background and the deploying operator can be
 concatenated into one population.
+
+Memory: `pairwise_alpha` materialises an (N, N) matrix, 4 N^2 bytes in float32
+and 8 N^2 in float64 (0.4 GB / 0.8 GB at N = 10^4). `candidate_scores` needs
+only (K, N).
 """
 
 from __future__ import annotations
@@ -10,20 +14,22 @@ from __future__ import annotations
 import jax
 import jax.numpy as jnp
 
+from slotscreen.separation import alpha_min_asin
+
 Array = jax.Array
 
 
+@jax.jit
 def pairwise_alpha(raan: Array, m0: Array, inc: Array) -> Array:
-    """(N, N) matrix of minimum separations. Diagonal set to +inf.
-
-    Build with broadcasting or a double vmap; jit the public entry point.
-    Memory is O(N^2): fine to N ~ 10^4 in float32, document the limit.
-    """
-    raise NotImplementedError
+    """(N, N) matrix of minimum separations (rad). Diagonal set to +inf."""
+    a = alpha_min_asin(
+        raan[:, None] - raan[None, :], m0[:, None] - m0[None, :], inc[:, None], inc[None, :]
+    )
+    return jnp.where(jnp.eye(raan.shape[0], dtype=bool), jnp.inf, a)
 
 
 def min_separation(raan: Array, m0: Array, inc: Array) -> Array:
-    """Smallest separation over all distinct pairs (scalar)."""
+    """Smallest separation over all distinct pairs (scalar, rad)."""
     return jnp.min(pairwise_alpha(raan, m0, inc))
 
 
@@ -33,6 +39,7 @@ def count_below(alpha_matrix: Array, threshold_angle: float) -> Array:
     return jnp.sum(upper)
 
 
+@jax.jit
 def candidate_scores(
     cand_raan: Array,
     cand_m0: Array,
@@ -41,9 +48,14 @@ def candidate_scores(
     pop_m0: Array,
     pop_inc: Array,
 ) -> Array:
-    """(K,) array: for each candidate, its minimum separation from the population.
+    """(K,) array: each candidate's minimum separation from the population.
 
-    This is the hot loop of greedy maximin: O(K * N) per insertion. vmap over
-    candidates; jit. Return +inf when the population is empty.
+    The hot loop of greedy maximin, O(K N). Returns +inf for an empty population.
     """
-    raise NotImplementedError
+    a = alpha_min_asin(
+        cand_raan[:, None] - pop_raan[None, :],
+        cand_m0[:, None] - pop_m0[None, :],
+        cand_inc[:, None],
+        pop_inc[None, :],
+    )
+    return jnp.min(a, axis=1, initial=jnp.inf)
