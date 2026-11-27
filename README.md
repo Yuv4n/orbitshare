@@ -59,7 +59,7 @@ Under J2 in cascade:
 
 ### Greedy design
 
-Rescoring every candidate against the whole population at every step costs O(K·N) per insertion. Keeping a running minimum per candidate over one fixed pool costs O(K) per insertion, which is about 600× faster at equal pool size and lets the pool grow to K = 2¹⁸. That reaches 69.4 km in 17 s, against 49 km in 80 s for the resampling design at K = 1,024. A quasi-random R2 pool beats a uniform one at equal size (69.4 against 62.8 km). A test checks that the fast update chooses exactly the satellites a brute-force greedy chooses.
+Rescoring every candidate against the whole population at every step costs O(K·N) per insertion. Keeping a running minimum per candidate over one fixed pool costs O(K) per insertion, which is about 600× faster at equal pool size and lets the pool grow to K = 2¹⁸. That reaches 69.4 km in 17 s, against 49.4 km in 80 s for the resampling design at K = 1,024. A quasi-random R2 pool beats a uniform one at equal size (69.4 against 62.7 km). A test checks that the fast update chooses exactly the satellites a brute-force greedy chooses.
 
 ### Benchmark
 
