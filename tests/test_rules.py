@@ -58,3 +58,54 @@ def test_greedy_beats_random(key: jax.Array) -> None:
         )
 
     assert min_sep(g_raan, g_m0) > min_sep(r_raan, r_m0)
+
+
+def _bruteforce_greedy(cr, cm, inc, bg: rules.Population, n: int):  # type: ignore[no-untyped-def]
+    """Reference greedy on a fixed pool: rescore every candidate against everything, every step."""
+    import numpy as np
+
+    from slotscreen.separation import alpha_min_asin_np
+
+    pr, pm, pi = list(np.asarray(bg.raan)), list(np.asarray(bg.m0)), list(np.asarray(bg.inc))
+    used: set[int] = set()
+    out = []
+    for _ in range(n):
+        a = alpha_min_asin_np(np.asarray(cr)[:, None] - np.array(pr)[None, :],
+                              np.asarray(cm)[:, None] - np.array(pm)[None, :], inc, np.array(pi)[None, :])
+        score = a.min(axis=1)
+        score[list(used)] = -np.inf
+        best = int(np.argmax(score))
+        used.add(best)
+        out.append(best)
+        pr.append(float(cr[best]))
+        pm.append(float(cm[best]))
+        pi.append(inc)
+    return out
+
+
+def test_incremental_greedy_matches_bruteforce(key: jax.Array) -> None:
+    """The running-minimum update must choose exactly what full rescoring chooses."""
+    inc = 1.22
+    bg_raan, bg_m0 = rules.walker(40, 8, 2)
+    background = rules.Population(bg_raan, bg_m0, jnp.full((40,), 0.925))
+    raan, m0 = rules.greedy_maximin(key, 30, inc, background, pool_size=256)
+    cr, cm = rules._pool(key, 256, "kronecker")
+    picks = _bruteforce_greedy(cr, cm, inc, background, 30)
+    assert bool(jnp.all(raan == cr[jnp.array(picks)])) and bool(jnp.all(m0 == cm[jnp.array(picks)]))
+
+
+@pytest.mark.parametrize("strategy", ["incremental", "resample"])
+def test_both_strategies_beat_random(key: jax.Array, strategy: str) -> None:
+    inc = 1.22
+    bg_raan, bg_m0 = rules.walker(60, 10, 2)
+    background = rules.Population(bg_raan, bg_m0, jnp.full((60,), 0.925))
+    g = rules.greedy_maximin(key, 40, inc, background, 256, "kronecker", strategy)
+    r = rules.random_uniform(key, 40)
+    def score(raan: jax.Array, m0: jax.Array) -> float:
+        """Closest approach involving at least one new satellite."""
+        incs = jnp.full((40,), inc)
+        own = screen.min_separation(raan, m0, incs)
+        cross = jnp.min(screen.candidate_scores(raan, m0, incs, background.raan, background.m0, background.inc))
+        return float(jnp.minimum(own, cross))
+
+    assert score(*g) > score(*r)
