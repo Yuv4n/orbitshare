@@ -1,6 +1,6 @@
 import math
 
-from slotscreen import scenario
+from orbitshare import scenario
 
 
 def test_loads_default() -> None:

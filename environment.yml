@@ -1,7 +1,7 @@
 # Full environment including cascade, for Experiment B.
 # If cascade does not resolve on your platform, run experiments/exp_b_drift.py
 # on Linux or Colab with: pip install esa-cascade pykep
-name: slotscreen
+name: orbitshare
 channels:
   - conda-forge
 dependencies:

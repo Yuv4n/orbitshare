@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "slotscreen"
+name = "orbitshare"
 version = "1.0.0"
 description = "Closed-form conjunction screening and greedy slot insertion for shared LEO shells, in JAX."
 readme = "README.md"
@@ -32,7 +32,7 @@ experiments = [
 Repository = "https://github.com/Yuv4n/slotscreen"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/slotscreen"]
+packages = ["src/orbitshare"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -52,4 +52,4 @@ strict = true
 ignore_missing_imports = true
 
 [tool.ruff.lint.isort]
-known-first-party = ["slotscreen", "common"]
+known-first-party = ["orbitshare", "common"]

@@ -10,7 +10,7 @@ Per counting bin (default one day; --bin-hours for finer), records
     the analytic model predicts for the drifted geometry;
   * the mean change of RAAN and of argument of latitude (minus the Keplerian n t)
     for each operator, tracked per satellite and unwrapped day by day, for
-    comparison with slotscreen.drift.
+    comparison with orbitshare.drift.
 
 Inputs:  results/config_<rule>.npz (written by exp_a_growth.py; operator rows first)
 Outputs: results/exp_b_<model>_<rule>.csv

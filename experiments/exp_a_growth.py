@@ -21,8 +21,8 @@ import jax.numpy as jnp
 import numpy as np
 
 from common import RESULTS, SEEDED, background, deploy, save_configuration
-from slotscreen import scenario, screen
-from slotscreen.separation import alpha_min_asin
+from orbitshare import scenario, screen
+from orbitshare.separation import alpha_min_asin
 
 THRESHOLDS_KM = (1.0, 5.0, 10.0)
 

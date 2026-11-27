@@ -7,7 +7,7 @@ import numpy as np
 from hypothesis import given
 from hypothesis import strategies as st
 
-from slotscreen.separation import alpha_min_acos, alpha_min_asin
+from orbitshare.separation import alpha_min_acos, alpha_min_asin
 
 angle = st.floats(0.0, 2 * math.pi, allow_nan=False)
 incl = st.floats(0.0, math.pi, allow_nan=False)

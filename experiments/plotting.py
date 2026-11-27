@@ -237,7 +237,7 @@ def figure_b3() -> None:
     """Measured relative drift between the operators against the J2 prediction."""
     import sys
     sys.path.insert(0, str(ROOT / "src"))
-    from slotscreen import drift, scenario
+    from orbitshare import drift, scenario
     s = scenario.load()
     d_raan, d_u = drift.relative_drift(s.radius, s.operator.inclination, s.background.inclination)
     rows = _b_series("exp_b_j2_greedy_maximin.csv")

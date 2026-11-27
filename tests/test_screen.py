@@ -2,8 +2,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from slotscreen.screen import candidate_scores, count_below, pairwise_alpha
-from slotscreen.separation import alpha_min_asin
+from orbitshare.screen import candidate_scores, count_below, pairwise_alpha
+from orbitshare.separation import alpha_min_asin
 
 
 def _population(key: jax.Array, n: int, inc: float) -> tuple[jax.Array, jax.Array, jax.Array]:

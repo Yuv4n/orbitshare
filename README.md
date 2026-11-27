@@ -1,4 +1,4 @@
-# slotscreen
+# orbitshare
 
 Closed-form conjunction screening and greedy slot insertion for shared low-Earth-orbit shells, in JAX, validated against ESA's [cascade](https://github.com/esa/cascade).
 
@@ -12,7 +12,7 @@ A new operator deploys satellites one at a time into a circular shell (550 km) t
 
 ## Method
 
-- **Closed-form screening.** For two circular orbits of equal radius the minimum separation over all time has a closed form ([Avendaño et al., 2021](https://arxiv.org/abs/2003.11970); Speckman, Lang and Boyce). `slotscreen` implements the arccos form and the half-angle form, vectorised with `jit`, and checks both against brute-force propagation and against an independent dot-product derivation.
+- **Closed-form screening.** For two circular orbits of equal radius the minimum separation over all time has a closed form ([Avendaño et al., 2021](https://arxiv.org/abs/2003.11970); Speckman, Lang and Boyce). `orbitshare` implements the arccos form and the half-angle form, vectorised with `jit`, and checks both against brute-force propagation and against an independent dot-product derivation.
 - **Insertion rules.** Random; Walker lattice (planes and phasing searched, 1,000/200/54); Kronecker R2 and Halton (2, 3) low-discrepancy sequences; greedy maximin, which places each satellite at the candidate farthest from everything already in orbit.
 - **Validation.** Final configurations are propagated in cascade with J2 (and, as a check, J3, J4 and C22/S22), starting from mean-element-matched states, for 48 hours at hourly resolution and for 30 days.
 
@@ -45,7 +45,7 @@ Under J2 in cascade:
 2. **Against an operator at another inclination, phasing buys hours, not days.** The relative phase between the 53° and 70° populations drifts at 7.32°/day (cascade: 7.317°/day), so greedy's 69 km margin is consumed in about two hours. Because the phase difference sweeps every value, each cross pair must pass through ΔF = 0, where the closed form gives zero separation, once per relative cycle (about 49 days here). Separation between operators therefore has to come from altitude, not phasing.
 3. **Within one constellation, good placement lasts.** Satellites sharing an inclination drift together; greedy, Walker and Kronecker keep zero intra-constellation close pairs for 30 days, also with J3, J4 and C22/S22 switched on.
 4. **Initial conditions matter as much as the rule.** Starting every satellite at the same radius gives mean semi-major axes that differ by up to ±8.4 km (first-order theory: −(3/2) J₂ (R⊕²/a) sin²i cos 2u, confirmed numerically), so satellites drift along-track at up to ~20°/day and greedy's own constellation develops close pairs within two hours. Matching mean elements (analytic correction, then one numerical averaging pass: residual 2 cm) removes this entirely.
-5. **Numerics.** In float32 the arccos form returns zero for every separation below about 2.4 km (worst error 2.9 km); the half-angle form errs by under 0.24 m. `slotscreen` uses the half-angle form throughout.
+5. **Numerics.** In float32 the arccos form returns zero for every separation below about 2.4 km (worst error 2.9 km); the half-angle form errs by under 0.24 m. `orbitshare` uses the half-angle form throughout.
 6. **Walker phasing can be unsafe.** For the background 53°: 500/20/F, every odd F puts 250 pairs on exact collision courses: opposite planes have ΔF = ΔM + π, and ΔM = 2π(F + 2k)/50 equals π only when F is odd.
 
 ### Further figures
@@ -77,7 +77,7 @@ Screening a fixed 1,500-satellite configuration in closed form (0.14 s) costs ab
 
 ```bash
 conda env create -f environment.yml      # cascade comes from conda-forge
-conda activate slotscreen
+conda activate orbitshare
 pytest                                    # 109 tests, including brute-force and cascade cross-checks
 bash experiments/run_all.sh               # every result and figure, about 30 minutes on 2 cores
 ```

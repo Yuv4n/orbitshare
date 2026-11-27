@@ -19,8 +19,8 @@ import json
 import jax.numpy as jnp
 
 from common import RESULTS, WALKER_BEST, background
-from slotscreen import rules, scenario, screen
-from slotscreen.separation import miss_distance
+from orbitshare import rules, scenario, screen
+from orbitshare.separation import miss_distance
 
 
 def divisors(t: int) -> list[int]:

@@ -1,4 +1,4 @@
-"""Cross-checks between slotscreen's analytic model and cascade's numerical propagation.
+"""Cross-checks between orbitshare's analytic model and cascade's numerical propagation.
 
 Skipped automatically where cascade is not installed (CI installs only the pip
 dependencies; cascade comes from conda-forge).
@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 from exp_b_drift import MU, circular_states, elements_from_states, mean_element_states  # noqa: E402
 
-from slotscreen.drift import nodal_rate  # noqa: E402
-from slotscreen.separation import alpha_min_asin_np  # noqa: E402
+from orbitshare.drift import nodal_rate  # noqa: E402
+from orbitshare.separation import alpha_min_asin_np  # noqa: E402
 
 RADIUS = 6378137.0 + 550e3
 J2_ONLY = dict(J2=True, J3=False, J4=False, C22S22=False, drag=False)
