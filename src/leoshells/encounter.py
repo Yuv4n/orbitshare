@@ -21,7 +21,7 @@ from __future__ import annotations
 import jax.numpy as jnp
 from jax import Array
 
-from orbitshare import shortperiod as sp
+from leoshells import shortperiod as sp
 
 
 def _unit(v: Array) -> Array:

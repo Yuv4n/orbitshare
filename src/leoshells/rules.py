@@ -15,7 +15,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from orbitshare.separation import alpha_min_asin
+from leoshells.separation import alpha_min_asin
 
 Array = jax.Array
 TWO_PI = 2.0 * math.pi

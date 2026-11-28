@@ -46,9 +46,9 @@ import jax.numpy as jnp
 import numpy as np
 from numpy.typing import ArrayLike
 
-from orbitshare import encounter
-from orbitshare import shortperiod as sp
-from orbitshare.collision import orbital_period
+from leoshells import encounter
+from leoshells import shortperiod as sp
+from leoshells.collision import orbital_period
 
 Array = jax.Array
 

@@ -1,4 +1,4 @@
-"""Cross-checks between orbitshare's analytic model and cascade's numerical propagation.
+"""Cross-checks between leoshells's analytic model and cascade's numerical propagation.
 
 Skipped automatically where cascade is not installed (CI installs only the pip
 dependencies; cascade comes from conda-forge).
@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
 from exp_b_drift import MU, circular_states, elements_from_states, mean_element_states  # noqa: E402
 
-from orbitshare.drift import nodal_rate  # noqa: E402
-from orbitshare.separation import alpha_min_asin_np  # noqa: E402
+from leoshells.drift import nodal_rate  # noqa: E402
+from leoshells.separation import alpha_min_asin_np  # noqa: E402
 
 RADIUS = 6378137.0 + 550e3
 J2_ONLY = dict(J2=True, J3=False, J4=False, C22S22=False, drag=False)
@@ -96,8 +96,8 @@ def test_drifting_pair_crosses_when_the_secular_model_says() -> None:
     The pair's closest cascade encounter should fall within an encounter of that time: this checks the
     relative drift rates and the continued phase that `timeaware` and `exposure` rely on.
     """
-    from orbitshare.drift import relative_drift
-    from orbitshare.exposure import continuous_phase
+    from leoshells.drift import relative_drift
+    from leoshells.exposure import continuous_phase
 
     inc_op, inc_bg = math.radians(70.0), math.radians(53.0)
     w_raan, w_u = relative_drift(RADIUS, inc_op, inc_bg)

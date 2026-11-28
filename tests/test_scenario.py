@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from orbitshare import scenario
-from orbitshare.separation import miss_distance
+from leoshells import scenario
+from leoshells.separation import miss_distance
 
 
 def test_loads_default() -> None:

@@ -14,7 +14,7 @@ from __future__ import annotations
 import jax
 import jax.numpy as jnp
 
-from orbitshare.separation import alpha_min_asin
+from leoshells.separation import alpha_min_asin
 
 Array = jax.Array
 

@@ -2,7 +2,7 @@
 
 Greedy maximin (the committed result of Experiment A) maximises the separation at
 placement, which secular J2 drift consumes within about two hours. The time-aware
-rule (`orbitshare.timeaware`) instead scores each candidate by its predicted time to
+rule (`leoshells.timeaware`) instead scores each candidate by its predicted time to
 first conjunction with the background, along the mean-element drift, and takes
 candidates in order of that time subject to a minimum separation within the operator's
 own constellation.
@@ -36,8 +36,8 @@ import jax.numpy as jnp
 import numpy as np
 
 from common import RESULTS, background, save_configuration
-from orbitshare import scenario, timeaware
-from orbitshare.separation import alpha_min_asin
+from leoshells import scenario, timeaware
+from leoshells.separation import alpha_min_asin
 
 
 def separations_km(raan: np.ndarray, m0: np.ndarray, s: scenario.Scenario, bg) -> tuple[float, float]:  # type: ignore[no-untyped-def]

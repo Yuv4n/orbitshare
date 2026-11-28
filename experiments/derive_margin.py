@@ -1,7 +1,7 @@
 """Derive the screening margin of the time-aware rule from the short-period displacement.
 
 The margin (configs/scenario.toml, `screening_margin_km`) was calibrated in cascade
-(calibrate_margin.py). The displacement of `orbitshare.shortperiod` predicts how far a pair of satellites
+(calibrate_margin.py). The displacement of `leoshells.shortperiod` predicts how far a pair of satellites
 is from its mean-element separation. For the 1,000 operator and 500 background satellites of the
 committed greedy configuration, injected on osculating circles, this samples random pairs and random
 times over 30 days and records the length of the relative displacement of the two satellites at a common
@@ -22,8 +22,8 @@ import numpy as np
 from exp_b_drift import RESULTS, load_configuration
 from exp_e_corrected import population
 
-from orbitshare import scenario
-from orbitshare import shortperiod as sp
+from leoshells import scenario
+from leoshells import shortperiod as sp
 
 jax.config.update("jax_enable_x64", True)
 

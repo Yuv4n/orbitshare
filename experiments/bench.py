@@ -24,8 +24,8 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
-from orbitshare import screen  # noqa: E402
-from orbitshare.separation import alpha_min_asin_np  # noqa: E402
+from leoshells import screen  # noqa: E402
+from leoshells.separation import alpha_min_asin_np  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "bench.csv"
 SIZES = [45, 141, 447, 1414]  # about 1e3, 1e4, 1e5, 1e6 distinct pairs

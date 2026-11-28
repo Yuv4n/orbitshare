@@ -278,7 +278,7 @@ def figure_b3() -> None:
     import sys
 
     sys.path.insert(0, str(ROOT / "src"))
-    from orbitshare import drift, scenario
+    from leoshells import drift, scenario
 
     s = scenario.load()
     d_raan, d_u = drift.relative_drift(s.radius, s.operator.inclination, s.background.inclination)

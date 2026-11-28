@@ -9,8 +9,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from orbitshare.constants import R_EARTH
-from orbitshare.separation import alpha_min_acos, alpha_min_asin
+from leoshells.constants import R_EARTH
+from leoshells.separation import alpha_min_acos, alpha_min_asin
 
 RADIUS = R_EARTH + 550e3
 # same plane, phase gaps from 100 m to 10 km

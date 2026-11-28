@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from orbitshare import shortperiod as sp
+from leoshells import shortperiod as sp
 
 RADIUS = 6_928_137.0
 INC = jnp.asarray([math.radians(70.0), math.radians(53.0), math.radians(97.6), math.radians(30.0)])

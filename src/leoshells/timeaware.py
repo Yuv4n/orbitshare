@@ -41,9 +41,9 @@ import jax.numpy as jnp
 import numpy as np
 from numpy.typing import NDArray
 
-from orbitshare.drift import relative_drift
-from orbitshare.rules import _pool
-from orbitshare.separation import alpha_min_asin
+from leoshells.drift import relative_drift
+from leoshells.rules import _pool
+from leoshells.separation import alpha_min_asin
 
 Array = jax.Array
 

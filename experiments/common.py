@@ -9,7 +9,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from orbitshare import rules, scenario
+from leoshells import rules, scenario
 
 jax.config.update("jax_enable_x64", True)
 

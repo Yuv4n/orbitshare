@@ -2,10 +2,10 @@
 
 `exp_e_collision.py` found that the plain closed form overstates the expected collisions against cascade
 and repaired the cross-operator value with one fitted error of 7.4 km. Here the displacement is derived
-instead (`orbitshare.shortperiod`): each satellite of a committed configuration is taken to be injected on
+instead (`leoshells.shortperiod`): each satellite of a committed configuration is taken to be injected on
 an osculating circle (as cascade's mean-element states are), converted to mean elements and a mean
 eccentricity vector, and the offset this leaves at each encounter enters the probability of collision
-(`orbitshare.exposure.expected_collisions_displaced`, `orbitshare.encounter`).
+(`leoshells.exposure.expected_collisions_displaced`, `leoshells.encounter`).
 
 Per rule, over `--days` days, three variants of the cross-operator expectation and two of the
 within-constellation expectation, next to cascade's sum from results/exp_e_collision.csv:
@@ -37,9 +37,9 @@ import jax.numpy as jnp
 import numpy as np
 from exp_b_drift import RESULTS, load_configuration, mean_element_states
 
-from orbitshare import collision, encounter, exposure, scenario
-from orbitshare import shortperiod as sp
-from orbitshare.separation import alpha_min_asin, miss_distance
+from leoshells import collision, encounter, exposure, scenario
+from leoshells import shortperiod as sp
+from leoshells.separation import alpha_min_asin, miss_distance
 
 jax.config.update("jax_enable_x64", True)
 

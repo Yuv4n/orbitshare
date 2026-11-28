@@ -30,8 +30,8 @@ jax.config.update("jax_enable_x64", True)
 
 from exp_b_drift import MU, R_EARTH, load_configuration, mean_element_states  # noqa: E402
 
-from orbitshare import screen  # noqa: E402
-from orbitshare.separation import alpha_min_asin_np  # noqa: E402
+from leoshells import screen  # noqa: E402
+from leoshells.separation import alpha_min_asin_np  # noqa: E402
 
 RESULTS_CSV = "bench_cascade.csv"
 REPEATS = 15

@@ -7,7 +7,7 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-from orbitshare.constants import R_EARTH
+from leoshells.constants import R_EARTH
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "scenario.toml"
 

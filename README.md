@@ -1,8 +1,8 @@
-# orbitshare
+# leoshells
 
-Closed-form conjunction screening and slot insertion for shared low-Earth-orbit shells, in JAX, validated against ESA's [cascade](https://github.com/esa/cascade).
+Conjunction screening, slot insertion, J2 drift and collision-probability indicators for shared low-Earth-orbit shells, in JAX, validated against ESA's [cascade](https://github.com/esa/cascade).
 
-![CI](https://github.com/Yuv4n/orbitshare/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Yuv4n/leoshells/actions/workflows/ci.yml/badge.svg)
 
 ## Summary
 
@@ -22,7 +22,7 @@ Separating the two operators by altitude removes the cross-operator conjunctions
 
 ```bash
 conda env create -f environment.yml      # cascade comes from conda-forge
-conda activate orbitshare
+conda activate leoshells
 pytest                                    # brute-force, independent-derivation and cascade checks
 ```
 
@@ -32,8 +32,8 @@ Screen a configuration (the 500-satellite background of the scenario):
 import jax, jax.numpy as jnp
 
 jax.config.update("jax_enable_x64", True)
-from orbitshare import rules, scenario, screen
-from orbitshare.separation import miss_distance
+from leoshells import rules, scenario, screen
+from leoshells.separation import miss_distance
 
 s = scenario.load()  # shell, threshold, background, operator
 raan, m0 = rules.walker(s.background.total, s.background.planes, s.background.phasing)
@@ -53,12 +53,12 @@ The scenario is in [`configs/scenario.toml`](configs/scenario.toml): the existin
 
 ## Method
 
-- **Closed-form screening** (`orbitshare.separation`). For two circular orbits of equal radius the minimum separation over all time has a closed form ([Avendaño et al., 2021](https://arxiv.org/abs/2003.11970); Speckman, Lang and Boyce). `alpha_min_asin` is the half-angle form, used throughout; `alpha_min_acos` is the arccos form, kept for the numerics study. Both are vectorised with `jit` and checked against brute-force propagation and an independent dot-product derivation.
-- **Insertion rules** (`orbitshare.rules`). Random; Walker lattice (planes and phasing searched); Kronecker R2 and Halton (2, 3) low-discrepancy sequences; greedy maximin, which places each satellite at the candidate of a fixed pool whose nearest neighbour is farthest, keeping a running minimum per candidate.
-- **J2 drift** (`orbitshare.drift`). Secular rates of Ω and u for near-circular orbits, from the first-order averaged J2 potential.
-- **Time-aware insertion** (`orbitshare.timeaware`). Evaluates the closed form along each cross pair's secular drift to find the time of its first conjunction, then takes candidates in order of that time subject to a minimum separation inside the new constellation.
-- **Collision probability** (`orbitshare.collision`, `orbitshare.exposure`, `orbitshare.encounter`). The probability that the miss vector, uncertain by a Gaussian in the encounter plane, lies within the hard-body radius; the expected collisions of a drifting pair are integrated along its drift, optionally with the short-period displacement at each encounter.
-- **Short-period displacement** (`orbitshare.shortperiod`). First-order J2 terms of a near-circular orbit and the mean eccentricity of an osculating-circular injection, mapped to a position.
+- **Closed-form screening** (`leoshells.separation`). For two circular orbits of equal radius the minimum separation over all time has a closed form ([Avendaño et al., 2021](https://arxiv.org/abs/2003.11970); Speckman, Lang and Boyce). `alpha_min_asin` is the half-angle form, used throughout; `alpha_min_acos` is the arccos form, kept for the numerics study. Both are vectorised with `jit` and checked against brute-force propagation and an independent dot-product derivation.
+- **Insertion rules** (`leoshells.rules`). Random; Walker lattice (planes and phasing searched); Kronecker R2 and Halton (2, 3) low-discrepancy sequences; greedy maximin, which places each satellite at the candidate of a fixed pool whose nearest neighbour is farthest, keeping a running minimum per candidate.
+- **J2 drift** (`leoshells.drift`). Secular rates of Ω and u for near-circular orbits, from the first-order averaged J2 potential.
+- **Time-aware insertion** (`leoshells.timeaware`). Evaluates the closed form along each cross pair's secular drift to find the time of its first conjunction, then takes candidates in order of that time subject to a minimum separation inside the new constellation.
+- **Collision probability** (`leoshells.collision`, `leoshells.exposure`, `leoshells.encounter`). The probability that the miss vector, uncertain by a Gaussian in the encounter plane, lies within the hard-body radius; the expected collisions of a drifting pair are integrated along its drift, optionally with the short-period displacement at each encounter.
+- **Short-period displacement** (`leoshells.shortperiod`). First-order J2 terms of a near-circular orbit and the mean eccentricity of an osculating-circular injection, mapped to a position.
 - **Validation.** Final configurations are propagated in cascade with J2 from mean-element states (see the [glossary](#glossary)), for 48 hours at hourly resolution and for 30 days.
 
 ## Results
@@ -188,7 +188,7 @@ How far to trust this: calibrated on one scenario, tested on two others with a d
 ### Short-period displacement
 
 Question: how far is a real satellite from the mean-element circular orbit that the closed form assumes, and does a first-order J2 correction account for it?
-Setup: `orbitshare.shortperiod` implements the first-order short-period terms and the mean eccentricity that osculating-circular injection leaves (derivation in the technical note). 50 satellites (25 at 70°, 25 at 53°) start on osculating circles at the mean-element-matched radius and are propagated in cascade for one day; their positions are compared every 10 minutes with the uncorrected circular model and with the corrected one.
+Setup: `leoshells.shortperiod` implements the first-order short-period terms and the mean eccentricity that osculating-circular injection leaves (derivation in the technical note). 50 satellites (25 at 70°, 25 at 53°) start on osculating circles at the mean-element-matched radius and are propagated in cascade for one day; their positions are compared every 10 minutes with the uncorrected circular model and with the corrected one.
 
 <!-- BEGIN table:shortperiod -->
 | Inclination | Model | RMS error (km) | 95th percentile (km) | Maximum (km) | RMS reduction |
@@ -329,7 +329,7 @@ Domain of validity: circular orbits of one radius (separation, screening), secul
 
 ```bash
 conda env create -f environment.yml
-conda activate orbitshare
+conda activate leoshells
 pytest
 bash experiments/run_all.sh               # every result and figure; the log is results/run_all.log
 python experiments/make_tables.py         # rewrites the tables of this README from results/*.csv
@@ -346,7 +346,7 @@ The committed results were generated on the machine named under [Benchmark](#ben
 - **Mean elements.** Orbital elements averaged over one revolution, which removes J2 short-period terms. Cascade runs start from states whose mean semi-major axis equals the shell radius.
 - **Mean semi-major-axis offset (8.4 km).** The spread in mean semi-major axis, up to ±8.4 km at 70° and 550 km, when satellites start at equal osculating radius instead of equal mean elements.
 - **Radial overlap (14.5 km).** The amount by which the 70° and 53° populations overlap in radius at zero gap, from the smallest radial clearance in Experiment C.
-- **Short-period displacement.** The difference between a satellite's true position and the position on its mean-element circular orbit, as `orbitshare.shortperiod` computes it: the sum of the mean radius offset, the 2n periodic terms and the effect of the mean eccentricity. Its length is 10.5 km (median) and 21.0 km (95th percentile) between two satellites of the committed configuration (`results/margin_derived.csv`), and 5.09 km (median) between the closed-form and the cascade closest approach for the 40 closest within-constellation pairs.
+- **Short-period displacement.** The difference between a satellite's true position and the position on its mean-element circular orbit, as `leoshells.shortperiod` computes it: the sum of the mean radius offset, the 2n periodic terms and the effect of the mean eccentricity. Its length is 10.5 km (median) and 21.0 km (95th percentile) between two satellites of the committed configuration (`results/margin_derived.csv`), and 5.09 km (median) between the closed-form and the cascade closest approach for the 40 closest within-constellation pairs.
 - **Mean eccentricity.** The eccentricity vector of the mean orbit. A satellite injected on an osculating circle has osculating eccentricity zero, so its mean eccentricity is minus the forced one, of the order of 10⁻³; it rotates at the apsidal rate and is the main contributor to the radial overlap and to the short-period displacement.
 - **Screening margin (20 km).** Distance added to the threshold when predicting conjunctions in the time-aware rule; calibrated in cascade.
 - **Fitted model error (7.4 km).** Standard deviation added in quadrature to σ for cross-operator collision probabilities; fitted once on greedy at σ = 100 m. Kept only as a comparison to the derived correction.

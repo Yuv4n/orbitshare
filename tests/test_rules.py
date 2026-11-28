@@ -4,7 +4,7 @@ import jax
 import jax.numpy as jnp
 import pytest
 
-from orbitshare import rules, screen
+from leoshells import rules, screen
 
 
 def _in_torus(raan: jax.Array, m0: jax.Array) -> bool:
@@ -64,7 +64,7 @@ def _bruteforce_greedy(cr, cm, inc, bg: rules.Population, n: int):  # type: igno
     """Reference greedy on a fixed pool: rescore every candidate against everything, every step."""
     import numpy as np
 
-    from orbitshare.separation import alpha_min_asin_np
+    from leoshells.separation import alpha_min_asin_np
 
     pr, pm, pi = list(np.asarray(bg.raan)), list(np.asarray(bg.m0)), list(np.asarray(bg.inc))
     used: set[int] = set()

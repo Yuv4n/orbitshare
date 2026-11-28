@@ -7,9 +7,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from orbitshare import rules, timeaware
-from orbitshare.drift import relative_drift
-from orbitshare.separation import alpha_min_asin, alpha_min_asin_np
+from leoshells import rules, timeaware
+from leoshells.drift import relative_drift
+from leoshells.separation import alpha_min_asin, alpha_min_asin_np
 
 RADIUS = 6_928_137.0
 INC_OP, INC_BG = 1.2217, 0.9250  # 70 and 53 degrees
