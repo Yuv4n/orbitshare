@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent A new operator inserts 1,000 satellites at $70^\circ$ into a 550\,km circular shell already holding a 500-satellite constellation at $53^\circ$. Using a closed form for the minimum separation of two equal-radius circular orbits, I compare five insertion rules and validate the results in ESA's \texttt{cascade}~\cite{cascade}. Greedy maximin is the only rule that clears both populations at placement (69.4\,km minimum separation; every other rule leaves 100 or more pairs under 5\,km). Under J2 that clearance persists for 30 days within the new constellation but lasts 2.1 hours against the existing operator, because the two populations drift in relative phase at 7.32$^\circ$/day and every cross pair must pass through a collision geometry once per relative cycle. Two practical results follow: operators at different inclinations cannot be separated by phasing, only by altitude; and initial states must match mean, not osculating, semi-major axes, or a well-placed constellation destroys itself within hours.
+\noindent A new operator inserts 1,000 satellites at $70^\circ$ into a 550\,km circular shell already holding a 500-satellite constellation at $53^\circ$. Using a closed form for the minimum separation of two equal-radius circular orbits, I compare five insertion rules and validate the results in ESA's \texttt{cascade}~\cite{cascade}. Greedy maximin is the only rule that clears both populations at placement (69.4\,km minimum separation; every other rule leaves 100 or more pairs under 5\,km). Under J2 that clearance persists for 30 days within the new constellation but lasts 2.1 hours against the existing operator, because the two populations drift in relative phase at 7.32$^\circ$/day and every cross pair must pass through a collision geometry once per relative cycle. Three practical results follow: operators at different inclinations cannot be separated by phasing, only by altitude, and a radial gap of 20\,km (the threshold plus the 14.5\,km J2 radial excursion) removes every cross-operator conjunction for 30 days; placing by predicted time to first conjunction delays it from 2.1 to 5.4 hours but not further; and initial states must match mean, not osculating, semi-major axes, or a well-placed constellation destroys itself within hours. Collision-probability indicators are added, with the caveat that the mean-element closed form overstates them unless widened by a fitted model error.
 \end{abstract}
 
 \section{Problem}
@@ -94,6 +94,32 @@ Greedy maximin & 69.4 & 69.5 & 0 & 0\\\bottomrule
 \caption{Left: measured relative drift against J2 theory.\label{fig:b3} Right: greedy's own close pairs per hour under the two initialisations.}\label{fig:b4}
 \end{figure}
 
+
+\section{Experiment C: separated shells}
+Two circular orbits of radii $r_1\ne r_2$ cannot come closer than $|r_1-r_2|$, since $|\mathbf x_1-\mathbf x_2|\ge ||\mathbf x_1|-|\mathbf x_2||$; both orbits pass through the intersection of their planes, so the bound is attained (checked over 200 random orbit pairs to 3\,nm). A radial gap above the threshold therefore forbids conjunctions. J2 narrows it: I raised the operator's 1,000 satellites (greedy angular placement) by 0 to 30\,km above the background and propagated 30 days in cascade from mean-element states. The smallest radial clearance is the gap minus 14.5\,km: $-14.5$ at gap 0, $-4.4$ at 10, $+0.6$ at 15, $+5.6$ at 20\,km. Cross pairs under 5\,km over 30 days: 61,790 at gap 0, 4,242 at 10\,km, 52 at 15\,km (first at 8.8 days) and none at 20, 25 or 30\,km (closest approach 8.5, 13.5 and 18.6\,km). The gap must exceed the threshold plus the radial excursion, here $5+14.5\approx19.5$\,km; 20\,km is the smallest tested gap that works.
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{s1_shells.png}
+\caption{Cross-operator conjunctions, clearance and closest approach against the radial gap.}
+\end{figure}
+
+\section{Experiment D: time-aware insertion}
+Between inclinations the relative elements drift at constant secular rates, so a pair's closed-form separation can be evaluated along $(\Delta\Omega_0+\dot{\Delta\Omega}\,t,\ \Delta u_0+\dot{\Delta u}\,t)$ and the first time it falls below the threshold found on a grid fine enough not to skip the band ($\Delta t=\theta/\max|\dot{\Delta F}|$, 9.3\,min at the threshold). The rule scores a pool of $2^{18}$ R2 candidates once, takes them in order of decreasing time to first conjunction and skips any within a chosen clearance of one already taken. Mean elements ignore J2 short-period terms ($\sim$10\,km), so the prediction screens at the threshold plus a margin, found against cascade:
+\begin{center}\small\begin{tabular}{rrr}\toprule margin (km) & predicted first (h) & cascade first (h)\\\midrule 0 & 6.7 & 0.13\\ 10 & 6.1 & 0.43\\ 20 & 5.4 & 5.3\\ 30 & 4.4 & 4.4\\\bottomrule\end{tabular}\end{center}
+With the 20\,km margin, own clearances of 30, 50 and 69\,km give predicted/cascade first conjunctions of 5.4/5.7, 5.4/5.3 and 3.9/3.8\,h, against greedy's 2.15\,h (22\,s to place 1,000 satellites on an M1 Pro). The 50\,km placement stays free of own-constellation pairs for 30 days. It buys hours, not days: after hour 12 both placements see the same rate (93 and 92 cross pairs per hour), since a time-aware satellite starts 25\,km from the background rather than 69\,km. Own clearances of 20\,km or less were not safe in cascade.
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{t1_time_aware.png}
+\caption{Left: time to first cross-operator conjunction in cascade. Right: cross-operator pairs per hour, first 48 hours.}
+\end{figure}
+
+\section{Experiment E: collision-probability indicators}
+For a miss vector and Gaussian encounter-plane covariance, $P_c$ is the Gaussian mass inside the hard-body disc (Foster, Chan); I implement the small-disc form $P_c\approx \mathrm{hbr}^2/(2\sigma^2)\,e^{-m^2/2\sigma^2}$ and a quadrature, checked against the non-central $\chi^2$ (exact for isotropic), adaptive quadrature and Monte Carlo. For a drifting pair the miss distance is small only at a crossing of $\Delta F\in2\pi\mathbb Z$, where $d\approx R k|\Delta F|$; integrating over a crossing gives $(2/T)\,\mathrm{hbr}^2\sqrt{2\pi}/(2\sigma s)$ with $s=Rk|\dot{\Delta F}|$, and averaging over phase gives $\mathrm{hbr}^2/(2\sqrt{2\pi}\,\sigma R k)$ per encounter; the two agree (tested). All values assume an isotropic $\sigma=100$\,m and hard-body radius 5\,m, so they rank placements and do not predict rates. Expected collisions in 30 days:
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule & \multicolumn{2}{c}{within} & \multicolumn{3}{c}{against existing}\\ rule & closed & cascade & closed & +model error & cascade\\\midrule Random & 11.4 & 1.10 & 4.58 & 0.062 & 0.068\\ Halton & 6.5 & 0.18 & 4.58 & 0.062 & 0.066\\ Walker, Kronecker, greedy, time-aware & 0 & 0 & 4.56--4.61 & 0.062 & 0.062--0.080\\\bottomrule\end{tabular}\end{center}
+Inside a constellation $P_c$ separates rules that a count also separates and weights by closeness; against the other operator all placements are alike, as the phase sweep implies. The plain closed form overstates by one to two orders of magnitude, because J2 short-period terms displace satellites by kilometres: for the 40 intra pairs the closed form puts closest (under 0.9\,km) cascade's smallest distance has median 4.9\,km. Averaging over a Gaussian displacement widens $\sigma$ to $\sqrt{\sigma^2+\sigma_m^2}$; with $\sigma_m=7.4$\,km, fitted once on greedy at $\sigma=100$\,m, the cross-operator value is 0.062 against cascade's 0.062--0.080 for all six placements (event noise), and 0.061 against 0.069 at $\sigma=1$\,km. It does not apply to intra pairs, whose displacement is partly shared. Raising the shell cuts cascade's expected collisions from 0.062 to $5.7\times10^{-4}$ (10\,km gap) and zero (15\,km and above).
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{p1_collision.png}
+\caption{Expected collisions in 30 days per placement rule.}
+\end{figure}
+
 \section{Benchmark}
 All numbers from \texttt{results/bench.csv} and \texttt{results/bench\_cascade.csv}: Apple M1 Pro (8 cores, 32\,GB, macOS 27.0.1), CPU only, median of 15 runs, JIT compile excluded. At $10^6$ pairs the closed form screens 5.8 million pairs per second in NumPy float64, 29.1 million in JAX float64 and 56.7 million in JAX float32. All 1,124,250 pairs of the 1,500-satellite configuration take 0.038\,s in JAX float64; cascade propagating the same population for one orbit with conjunction detection takes 0.098\,s. The two answer different questions (all time against one orbit), so the comparison is one of cost, not of equivalence.
 
@@ -101,12 +127,12 @@ All numbers from \texttt{results/bench.csv} and \texttt{results/bench\_cascade.c
 \begin{enumerate}\itemsep2pt
 \item Greedy maximin on a large quasi-random pool is the only rule tested that clears both populations at insertion, at a cost of 6.8\,s for 1,000 satellites on an Apple M1 Pro.
 \item Within one constellation, phasing determines safety for as long as mean elements are held: zero close pairs for 30 days.
-\item Between operators at different inclinations in one shell, phasing buys about two hours. This suggests that shared-altitude operations need an altitude separation larger than the threshold plus the J2 short-period radial excursion ($\pm$8\,km here), or coordinated manoeuvres; I did not simulate separated shells.
+\item Between operators at different inclinations in one shell, phasing buys about two hours, and time-aware placement about five. An altitude gap larger than the threshold plus the J2 radial excursion (20\,km here) removes cross-operator conjunctions entirely.
 \item Matching mean elements at insertion is not optional: with osculating initial conditions a well-placed constellation self-conjuncts within hours.
 \end{enumerate}
 
 \section{Limitations and open questions}
-One shell, circular orbits, a fixed background, no drag, no station-keeping, and conjunction counts rather than collision probabilities. Open questions a full study would address: separation between shells as a function of altitude gap and short-period excursion; time-aware insertion that maximises the time to first cross-operator conjunction; collision-probability indicators with realistic covariances; deployment under orbit-raising traffic and launch-window constraints.
+Circular orbits, a fixed background, no drag, no station-keeping or avoidance, one assumed isotropic uncertainty for all collision probabilities, and a model error fitted once against cascade. Open questions: a short-period (Brouwer) correction to the closed form in place of the fitted error; anisotropic covariances; shells of different inclination and altitude together; deployment under orbit-raising traffic and launch-window constraints.
 
 \begin{thebibliography}{9}\small
 \bibitem{avendano} M.~Avenda\~no, D.~Arnas, R.~Linares, M.~Lifson. Efficient search of optimal Flower Constellations. \emph{Acta Astronautica} 179 (2021), 290--295. arXiv:2003.11970.
