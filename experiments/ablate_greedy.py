@@ -16,8 +16,8 @@ import jax
 import jax.numpy as jnp
 
 from common import RESULTS, background
-from leoshells import rules, scenario, screen
-from leoshells.separation import miss_distance
+from orbitshare import rules, scenario, screen
+from orbitshare.separation import miss_distance
 
 SEEDS = (0, 1, 2)
 CONFIGS = (

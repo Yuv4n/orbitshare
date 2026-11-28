@@ -1,7 +1,7 @@
 """Experiment E: collision-probability indicators for each insertion rule.
 
 Counting pairs under a 5 km threshold treats a 4.9 km miss like a 50 m one. The
-probability of collision (`leoshells.collision`) does not: for an assumed isotropic
+probability of collision (`orbitshare.collision`) does not: for an assumed isotropic
 position uncertainty sigma and hard-body radius hbr (configs/scenario.toml) it falls
 as exp(-miss^2 / 2 sigma^2). For each committed configuration this computes, two ways:
 
@@ -12,7 +12,7 @@ Analytic (closed form, no propagation)
     largest per-encounter Pc and the number of pairs above the action threshold;
   * sweeping pairs, operator against background: the relative phase winds through every
     value, so expected collisions are found by integrating the Pc along each pair's
-    secular drift (`leoshells.exposure`), over the first day and over `--days`; the
+    secular drift (`orbitshare.exposure`), over the first day and over `--days`; the
     phase-averaged value (`collision.phase_averaged_pc`) is reported for comparison.
 
 Cascade (propagation, J2 only)
@@ -50,9 +50,9 @@ import numpy as np
 from exp_b_drift import RESULTS
 from exp_c_shells import run as run_cascade
 
-from leoshells import collision, exposure, scenario
-from leoshells.drift import relative_drift
-from leoshells.separation import alpha_min_asin, miss_distance
+from orbitshare import collision, exposure, scenario
+from orbitshare.drift import relative_drift
+from orbitshare.separation import alpha_min_asin, miss_distance
 
 
 def analytic(

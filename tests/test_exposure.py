@@ -6,9 +6,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from leoshells import collision, exposure
-from leoshells.drift import relative_drift
-from leoshells.separation import alpha_min_asin, miss_distance
+from orbitshare import collision, exposure
+from orbitshare.drift import relative_drift
+from orbitshare.separation import alpha_min_asin, miss_distance
 
 RADIUS = 6_928_137.0
 I1, I2 = 1.2217, 0.9250  # 70 and 53 degrees
@@ -96,7 +96,7 @@ def test_non_monotone_phase_is_refused() -> None:
 
 def test_displaced_expectation_reduces_to_the_plain_one_for_a_wide_sigma() -> None:
     """When sigma is much larger than the displacement, the offset factor is one and both agree."""
-    from leoshells import shortperiod as sp
+    from orbitshare import shortperiod as sp
 
     rng = np.random.default_rng(5)
 

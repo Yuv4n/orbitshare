@@ -2,14 +2,6 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.3.0] - 2026-11-28
-
-### Changed
-- The project and package are renamed from `orbitshare` to `leoshells`, to describe what it now covers (screening,
-  insertion, drift, short-period displacement and collision probability for shared LEO shells). Import
-  `leoshells` instead of `orbitshare`; the repository URL, the conda environment name and the package metadata
-  changed with it. No computation changed.
-
 ## [1.2.0] - 2026-11-28
 
 ### Added

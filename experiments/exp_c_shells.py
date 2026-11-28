@@ -18,7 +18,7 @@ counted.
 Per day it records, for the operator-background and operator-operator pairs:
 distinct pairs and events closer than the 5 km threshold, the smallest distance seen,
 and the smallest radial clearance min(r_operator) - max(r_background) sampled every
-`--sample-minutes`. It also sums the isotropic small-disc Pc (`leoshells.collision`,
+`--sample-minutes`. It also sums the isotropic small-disc Pc (`orbitshare.collision`,
 assumed sigma and hard-body radius from the scenario) over every detected event: the
 expected number of collisions of the realised trajectories.
 
@@ -36,8 +36,8 @@ from bootstrap import CUTOFF, bootstrap_interval
 from exp_b_drift import RESULTS, load_configuration, mean_element_states
 from numpy.typing import NDArray
 
-from leoshells import scenario
-from leoshells.collision import pc_isotropic
+from orbitshare import scenario
+from orbitshare.collision import pc_isotropic
 
 
 def distinct_pairs(i: NDArray, j: NDArray, mask: NDArray) -> set[tuple[int, int]]:

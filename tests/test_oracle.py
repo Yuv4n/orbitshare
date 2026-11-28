@@ -6,8 +6,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from leoshells.oracle import min_separation_bruteforce
-from leoshells.separation import alpha_min_asin
+from orbitshare.oracle import min_separation_bruteforce
+from orbitshare.separation import alpha_min_asin
 
 
 @pytest.mark.slow

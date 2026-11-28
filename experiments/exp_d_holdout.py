@@ -1,6 +1,6 @@
 """Experiment D, held out: does the time-aware screening margin transfer to other inclinations?
 
-The 20 km screening margin of the time-aware rule (`leoshells.timeaware`) was calibrated in cascade on
+The 20 km screening margin of the time-aware rule (`orbitshare.timeaware`) was calibrated in cascade on
 one scenario (background 53 degrees, operator 70 degrees; experiments/calibrate_margin.py). Here the
 margin and the own clearance are fixed at their values from configs/scenario.toml and the rule is run on
 the scenarios of `[time_aware.holdout.*]`, which change the inclinations and keep the 550 km shell, the
@@ -26,7 +26,7 @@ from exp_d_time_aware import separations_km
 from first_conjunction import first_times
 
 from common import RESULTS, background
-from leoshells import rules, scenario, timeaware
+from orbitshare import rules, scenario, timeaware
 
 
 def main() -> None:

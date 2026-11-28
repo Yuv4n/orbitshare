@@ -39,7 +39,7 @@ import jax.numpy as jnp
 import numpy as np
 from numpy.typing import ArrayLike
 
-from leoshells.constants import MU_EARTH
+from orbitshare.constants import MU_EARTH
 
 Array = jax.Array
 

@@ -61,8 +61,8 @@ from typing import NamedTuple
 import jax.numpy as jnp
 from jax import Array
 
-from leoshells.constants import J2, MU_EARTH, R_EARTH
-from leoshells.drift import mean_motion
+from orbitshare.constants import J2, MU_EARTH, R_EARTH
+from orbitshare.drift import mean_motion
 
 
 class Mean(NamedTuple):

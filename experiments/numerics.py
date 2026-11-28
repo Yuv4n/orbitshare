@@ -23,8 +23,8 @@ import jax.numpy as jnp
 import numpy as np
 
 from common import RESULTS
-from leoshells import scenario
-from leoshells.separation import alpha_min_acos, alpha_min_asin
+from orbitshare import scenario
+from orbitshare.separation import alpha_min_acos, alpha_min_asin
 
 TARGETS_M = np.geomspace(10.0, 100_000.0, 61)
 

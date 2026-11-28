@@ -6,8 +6,8 @@ are propagated for one day under J2 and their cascade positions are compared, ev
 with two models:
 
   uncorrected  the circular orbit with the starting elements taken as mean elements, advanced with the
-               secular rates of `leoshells.drift`;
-  corrected    `leoshells.shortperiod`: mean elements and mean eccentricity vector from the osculating
+               secular rates of `orbitshare.drift`;
+  corrected    `orbitshare.shortperiod`: mean elements and mean eccentricity vector from the osculating
                circle, advanced with the secular rates, plus the first-order periodic displacement.
 
 Output: results/shortperiod_validation.csv (one row per model and inclination: RMS, 95th percentile and
@@ -25,7 +25,7 @@ import jax.numpy as jnp
 import numpy as np
 from exp_b_drift import R_EARTH, RESULTS, mean_element_states
 
-from leoshells import shortperiod
+from orbitshare import shortperiod
 
 
 def run(radius: float, hours: float, step_minutes: float, ct: float, seed: int = 0, n_per: int = 25):

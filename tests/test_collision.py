@@ -11,8 +11,8 @@ import numpy as np
 import pytest
 from scipy import integrate, stats
 
-from leoshells import collision
-from leoshells.separation import alpha_min_asin, miss_distance
+from orbitshare import collision
+from orbitshare.separation import alpha_min_asin, miss_distance
 
 RADIUS = 6_928_137.0
 

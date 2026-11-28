@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 
-from leoshells.constants import J2, MU_EARTH, R_EARTH
+from orbitshare.constants import J2, MU_EARTH, R_EARTH
 
 
 def mean_motion(a: float) -> float:

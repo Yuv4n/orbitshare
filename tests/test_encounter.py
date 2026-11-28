@@ -6,9 +6,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from leoshells import encounter
-from leoshells import shortperiod as sp
-from leoshells.separation import alpha_min_asin, miss_distance
+from orbitshare import encounter
+from orbitshare import shortperiod as sp
+from orbitshare.separation import alpha_min_asin, miss_distance
 
 RADIUS = 6_928_137.0
 

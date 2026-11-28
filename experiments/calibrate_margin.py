@@ -1,6 +1,6 @@
 """Calibrate the screening margin of the time-aware rule against cascade.
 
-The time-aware rule (`leoshells.timeaware`) predicts conjunctions from mean elements,
+The time-aware rule (`orbitshare.timeaware`) predicts conjunctions from mean elements,
 which ignore J2 short-period terms: a satellite's osculating radius wobbles by several
 kilometres and its along-track phase by a few more, so two satellites the closed form puts
 `d` apart can be closer than that. The rule therefore screens at threshold + margin. This
@@ -26,7 +26,7 @@ import numpy as np
 from first_conjunction import first_times
 
 from common import RESULTS, background
-from leoshells import scenario, timeaware
+from orbitshare import scenario, timeaware
 
 
 def main() -> None:
