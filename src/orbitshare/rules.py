@@ -169,7 +169,7 @@ def _greedy_resample(
         raan, m0, filled, key = state
         key, sub = jax.random.split(key)
         cr, cm = _pool(sub, pool_size, pool)
-        a =alpha_min_asin(cr[:, None] - raan[None, :], cm[:, None] - m0[None, :], inc, incs[None, :])
+        a = alpha_min_asin(cr[:, None] - raan[None, :], cm[:, None] - m0[None, :], inc, incs[None, :])
         score = jnp.min(jnp.where(filled[None, :], a, jnp.inf), axis=1)
         best = jnp.argmax(score)
         j = n_bg + k

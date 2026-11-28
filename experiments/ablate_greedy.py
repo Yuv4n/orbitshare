@@ -37,7 +37,7 @@ def evaluate(raan, m0, s, bg) -> dict[str, float]:  # type: ignore[no-untyped-de
         "own_min_km": float(miss_distance(jnp.min(own), s.radius)) / 1e3,
         "cross_min_km": float(miss_distance(jnp.min(cross), s.radius)) / 1e3,
         "own_pairs_below": int(screen.count_below(own, thr)),
-        "cross_pairs_below": int(jnp.sum(cross < thr)),
+        "cross_sats_below": int(jnp.sum(cross < thr)),
     }
 
 

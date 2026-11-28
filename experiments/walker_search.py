@@ -8,6 +8,9 @@ every F in [0, P), compute the minimum separation among the operator's own
 satellites and against the background. The best (P, F) by own separation is
 written to results/walker_best.json and used by the walker rule everywhere.
 
+Column note: `own_pairs_below` counts pairs; `cross_sats_below` counts operator satellites that
+have at least one background satellite under the threshold (each has exactly one here).
+
 Outputs: results/walker_background.csv, results/walker_search.csv, results/walker_best.json
 """
 
@@ -57,7 +60,7 @@ def main() -> None:
                 "own_min_km": float(miss_distance(jnp.min(own), s.radius)) / 1e3,
                 "own_pairs_below": int(screen.count_below(own, s.threshold_angle)),
                 "cross_min_km": float(miss_distance(jnp.min(cross), s.radius)) / 1e3,
-                "cross_pairs_below": int(jnp.sum(cross < s.threshold_angle)),
+                "cross_sats_below": int(jnp.sum(cross < s.threshold_angle)),
             })
         print(f"P={planes} done")
     with (RESULTS / "walker_search.csv").open("w", newline="") as f:
