@@ -14,18 +14,3 @@ settings.load_profile("ci")
 @pytest.fixture
 def key() -> jax.Array:
     return jax.random.PRNGKey(0)
-
-
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]):  # type: ignore[no-untyped-def]
-    """Report tests that hit an unimplemented stub as skipped, not failed.
-
-    CI stays green while the project is being built, and each test starts
-    counting for real the moment its function is implemented. Any other
-    exception still fails the test.
-    """
-    outcome = yield
-    report = outcome.get_result()
-    if report.when == "call" and call.excinfo is not None and call.excinfo.errisinstance(NotImplementedError):
-        report.outcome = "skipped"
-        report.longrepr = (str(item.path), item.location[1] or 0, "Skipped: not implemented yet")
