@@ -3,4 +3,4 @@
 from orbitshare import collision, constants, drift, rules, scenario, screen, separation, timeaware
 
 __all__ = ["collision", "constants", "drift", "rules", "scenario", "screen", "separation", "timeaware"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"
