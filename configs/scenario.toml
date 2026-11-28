@@ -28,3 +28,20 @@ phasing = 2
 days = 30
 drag = false            # run once false (isolate J2), once true (robustness)
 collisional_timestep_s = 135.0
+
+[collision]             # ASSUMED values, not measured: they set the scale of every Pc in the repository
+hbr_m = 5.0             # combined hard-body radius of a pair of satellites
+sigma_m = 100.0         # combined 1-sigma position uncertainty at the encounter, isotropic
+pc_action = 1e-4        # per-encounter Pc above which an operator would normally act
+model_sigma_m = 7400.0  # error of the mean-element closed form (J2 short-period terms), added in quadrature to sigma_m
+                        # for cross-operator pairs; calibrated once on greedy at sigma = 100 m (see exp_e_collision.py)
+
+[shells]                # experiment C: operator shell raised by each gap above the background shell
+gaps_km = [0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]
+days = 30
+
+[time_aware]            # experiment D: greedy by time to first cross-operator conjunction
+horizon_days = 2.0
+screening_margin_km = 20.0           # added to the threshold when predicting: J2 short-period terms, see calibrate_margin.py
+own_clearance_km = [30.0, 50.0, 69.0]  # minimum separation inside the operator's own constellation
+calibration_margins_km = [0.0, 10.0, 20.0, 30.0]
