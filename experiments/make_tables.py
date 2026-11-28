@@ -54,6 +54,11 @@ def km(x: float) -> str:
     return f"{x:.2f}" if abs(x) < 1 else f"{x:.1f}"
 
 
+def ci(x: float, lo: float, hi: float) -> str:
+    """A value with its 95% interval, e.g. 0.068 (0.056–0.082); an exact zero stays '0'."""
+    return "0" if hi == 0 else f"{x:.2g} ({lo:.2g}–{hi:.2g})"
+
+
 def table(header: list[str], rows: list[list[str]]) -> str:
     out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     out += ["| " + " | ".join(r) + " |" for r in rows]
@@ -132,6 +137,15 @@ def values() -> dict[str, float]:
     bc = {r["what"]: float(r["median_s"]) for r in read("bench_cascade.csv")}
     v["bench_cascade_closed_f64_s"] = bc["closed_form_jax_f64"]
     v["bench_cascade_orbit_s"] = bc["cascade_one_orbit_with_conjunctions"]
+    ho = {(r["scenario"], r["rule"]): r for r in read("exp_d_holdout.csv")}
+    for sc, tag in (("inclination_45", "45"), ("sun_synchronous", "sso")):
+        ta, gr = ho[(sc, "time_aware")], ho[(sc, "greedy_maximin")]
+        v[f"ho_ta_{tag}_err_pct"] = 100 * float(ta["relative_error"])
+        v[f"ho_greedy_{tag}_err_pct"] = 100 * float(gr["relative_error"])
+        v[f"ho_{tag}_ta_cascade_h"] = float(ta["cascade_first_inter_h"])
+        v[f"ho_{tag}_greedy_cascade_h"] = float(gr["cascade_first_inter_h"])
+        v[f"ho_{tag}_ratio"] = float(ta["cascade_first_inter_h"]) / float(gr["cascade_first_inter_h"])
+        v[f"ho_greedy_{tag}_plain_h"] = float(gr["predicted_plain_first_h"])
     wb = read("walker_background.csv")
     odd = [float(r["pairs_below_threshold"]) for r in wb if int(r["phasing"]) % 2 == 1]
     v["walker_odd_pairs"], v["walker_odd_pairs_max"] = min(odd), max(odd)
@@ -149,6 +163,17 @@ def values() -> dict[str, float]:
         if r["dtype"] == "float32":
             v[f"num_random_{r['form']}_f32_max_m"] = float(r["max_abs_error_m"])
     e = {r["rule"]: r for r in read("exp_e_collision.csv")}
+    v["e_inside_count"] = float(
+        sum(
+            float(r["cascade_inter_lo"])
+            <= float(r["analytic_cross_expected_with_model_error"])
+            <= float(r["cascade_inter_hi"])
+            for r in e.values()
+        )
+    )
+    v["e_rule_count"] = float(len(e))
+    v["e_greedy_cross_lo"] = float(e["greedy_maximin"]["cascade_inter_lo"])
+    v["e_greedy_cross_hi"] = float(e["greedy_maximin"]["cascade_inter_hi"])
     v["e_random_pairs_above_action"] = float(e["random"]["analytic_intra_pairs_above_action"])
     v["e_halton_pairs_above_action"] = float(e["halton"]["analytic_intra_pairs_above_action"])
     v["e_cross_phase_averaged"] = float(e["random"]["analytic_cross_expected_phase_averaged"])
@@ -226,6 +251,11 @@ def tables() -> dict[str, str]:
                 f"{float(r['min_inter_km']):.2f} km",
                 f"{int(r['inter_pairs_total']):,}",
                 first_s,
+                ci(
+                    float(r["expected_collisions_inter"]),
+                    float(r["expected_collisions_inter_lo"]),
+                    float(r["expected_collisions_inter_hi"]),
+                ),
             ]
         )
     t["exp_c"] = table(
@@ -235,6 +265,7 @@ def tables() -> dict[str, str]:
             "Closest cross approach",
             "Cross pairs < 5 km in 30 days",
             "First conjunction",
+            "Expected collisions, σ = 100 m (95% interval)",
         ],
         rows,
     )
@@ -279,24 +310,81 @@ def tables() -> dict[str, str]:
 
     rows = []
     for r in read("exp_e_collision.csv"):
+        f = {k: float(v) for k, v in r.items() if k != "rule"}
         rows.append(
             [
                 B_LABEL[r["rule"]],
-                f"{float(r['analytic_intra_expected']):.3g}",
-                f"{float(r['cascade_intra_expected']):.3g}",
-                f"{float(r['analytic_cross_expected']):.3g}",
-                f"{float(r['analytic_cross_expected_with_model_error']):.3g}",
-                f"{float(r['cascade_inter_expected']):.3g}",
+                f"{f['analytic_intra_expected']:.3g}",
+                ci(f["cascade_intra_expected"], f["cascade_intra_lo"], f["cascade_intra_hi"]),
+                f"{f['analytic_cross_expected']:.3g}",
+                f"{f['analytic_cross_expected_with_model_error']:.3g}",
+                ci(f["cascade_inter_expected"], f["cascade_inter_lo"], f["cascade_inter_hi"]),
             ]
         )
     t["exp_e"] = table(
         [
             "Rule",
             "Within: closed form",
-            "Within: cascade",
+            "Within: cascade (95% interval)",
             "Against existing: closed form",
             "Against existing: closed form with model error",
-            "Against existing: cascade",
+            "Against existing: cascade (95% interval)",
+        ],
+        rows,
+    )
+
+    rows = []
+    for name, days in (("exp_e_sigma.csv", 30), ("exp_e_sigma_60d.csv", 60)):
+        for r in read(name):
+            f = {k: float(v) for k, v in r.items() if k != "rule"}
+            inside = f["cascade_inter_lo"] <= f["cross_expected_with_model_error"] <= f["cascade_inter_hi"]
+            rows.append(
+                [
+                    B_LABEL[r["rule"]],
+                    f"{f['sigma_m']:g}",
+                    str(days),
+                    f"{f['cross_expected']:.3g}",
+                    f"{f['cross_expected_with_model_error']:.3g}",
+                    ci(f["cascade_inter_expected"], f["cascade_inter_lo"], f["cascade_inter_hi"]),
+                    "yes" if inside else "no",
+                ]
+            )
+    t["exp_e_sigma"] = table(
+        [
+            "Rule",
+            "σ (m)",
+            "Days",
+            "Closed form",
+            "Closed form with model error",
+            "Cascade (95% interval)",
+            "Model error inside interval",
+        ],
+        rows,
+    )
+
+    rows = []
+    for r in read("exp_d_holdout.csv"):
+        f = {k: float(v) for k, v in r.items() if k not in ("scenario", "rule")}
+        rows.append(
+            [
+                f"{f['background_deg']:g}° / {f['operator_deg']:g}°",
+                B_LABEL.get(r["rule"], "Time-aware, 50 km clearance"),
+                f"{f['own_min_km']:.1f}",
+                f"{f['predicted_screened_first_h']:.2f} h",
+                f"{f['predicted_plain_first_h']:.2f} h",
+                f"{f['cascade_first_inter_h']:.2f} h",
+                f"{100 * f['relative_error']:+.0f}%",
+            ]
+        )
+    t["exp_d_holdout"] = table(
+        [
+            "Background / operator",
+            "Rule",
+            "Own min separation (km)",
+            "Predicted (25 km screen)",
+            "Predicted (5 km)",
+            "Cascade first conjunction",
+            "Screened prediction against cascade",
         ],
         rows,
     )

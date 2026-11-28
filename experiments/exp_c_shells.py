@@ -32,6 +32,7 @@ import argparse
 import csv
 
 import numpy as np
+from bootstrap import CUTOFF, bootstrap_interval
 from exp_b_drift import RESULTS, load_configuration, mean_element_states
 from numpy.typing import NDArray
 
@@ -74,7 +75,12 @@ def run(
     all_inter: set[tuple[int, int]] = set()
     all_intra: set[tuple[int, int]] = set()
     clearance = float("inf")
-    extra = {(kind, sg): 0.0 for kind in ("inter", "intra") for sg in extra_sigmas}
+    extra = {(kind, sg): 0.0 for kind in ("inter", "intra") for sg in extra_sigmas if sg != sigma}
+    all_sigmas = tuple(dict.fromkeys((sigma, *extra_sigmas)))  # unique, primary first
+    kept: dict[tuple[str, float], list[np.ndarray]] = {
+        (k, sg): [] for k in ("inter", "intra") for sg in (sigma, *extra_sigmas)
+    }
+    n_events = {"inter": 0, "intra": 0}
     totals = {"pc_inter": 0.0, "pc_intra": 0.0, "pc_inter_max": 0.0, "pc_intra_max": 0.0, "min_inter": float("inf")}
     for day in range(1, days + 1):
         for t in np.arange((day - 1) * 86400.0 + sample_s, day * 86400.0 + 1.0, sample_s):
@@ -100,10 +106,15 @@ def run(
             totals["pc_intra_max"] = max(totals["pc_intra_max"], float(pc[intra].max()))
         totals["pc_inter"] += float(pc[inter].sum())
         totals["pc_intra"] += float(pc[intra].sum())
-        for sg in extra_sigmas:
-            pc_sg = np.asarray(pc_isotropic(dist, sg, hbr))
-            extra[("inter", sg)] += float(pc_sg[inter].sum())
-            extra[("intra", sg)] += float(pc_sg[intra].sum())
+        n_events["inter"] += int(inter.sum())
+        n_events["intra"] += int(intra.sum())
+        for sg in all_sigmas:
+            pc_sg = pc if sg == sigma else np.asarray(pc_isotropic(dist, sg, hbr))
+            if sg != sigma:
+                extra[("inter", sg)] += float(pc_sg[inter].sum())
+                extra[("intra", sg)] += float(pc_sg[intra].sum())
+            kept[("inter", sg)].append(pc_sg[inter][pc_sg[inter] > CUTOFF])
+            kept[("intra", sg)].append(pc_sg[intra][pc_sg[intra] > CUTOFF])
         rows.append(
             {
                 "gap_km": gap / 1e3,
@@ -138,6 +149,11 @@ def run(
     }
     for (kind, sg), value in extra.items():
         summary[f"expected_collisions_{kind}_sigma{sg:g}"] = value
+    for (kind, sg), arrays in kept.items():  # 95% bootstrap intervals over events
+        lo, hi = bootstrap_interval(np.concatenate(arrays), n_events[kind])
+        suffix = "" if sg == sigma else f"_sigma{sg:g}"
+        summary[f"expected_collisions_{kind}{suffix}_lo"] = lo
+        summary[f"expected_collisions_{kind}{suffix}_hi"] = hi
     return rows, summary
 
 

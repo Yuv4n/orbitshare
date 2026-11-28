@@ -116,15 +116,15 @@ Question: does a radial gap between the operators remove cross-operator conjunct
 Setup: keep the greedy angular placement, raise the operator's shell by each gap above the background shell, and run 30 days in cascade under J2.
 
 <!-- BEGIN table:exp_c -->
-| Gap | Smallest radial clearance | Closest cross approach | Cross pairs < 5 km in 30 days | First conjunction |
-|---|---|---|---|---|
-| 0 km | -14.5 km | 0.02 km | 61,788 | 2.15 h |
-| 5 km | -9.4 km | 0.04 km | 24,927 | 1.34 h |
-| 10 km | -4.4 km | 0.18 km | 4,242 | 1.36 h |
-| 15 km | 0.6 km | 3.68 km | 52 | 8.8 days |
-| 20 km | 5.6 km | 8.48 km | 0 | none |
-| 25 km | 10.6 km | 13.52 km | 0 | none |
-| 30 km | 15.7 km | 18.58 km | 0 | none |
+| Gap | Smallest radial clearance | Closest cross approach | Cross pairs < 5 km in 30 days | First conjunction | Expected collisions, σ = 100 m (95% interval) |
+|---|---|---|---|---|---|
+| 0 km | -14.5 km | 0.02 km | 61,788 | 2.15 h | 0.062 (0.05–0.075) |
+| 5 km | -9.4 km | 0.04 km | 24,927 | 1.34 h | 0.02 (0.013–0.027) |
+| 10 km | -4.4 km | 0.18 km | 4,242 | 1.36 h | 0.00057 (4.4e-05–0.0013) |
+| 15 km | 0.6 km | 3.68 km | 52 | 8.8 days | 0 |
+| 20 km | 5.6 km | 8.48 km | 0 | none | 0 |
+| 25 km | 10.6 km | 13.52 km | 0 | none | 0 |
+| 30 km | 15.7 km | 18.58 km | 0 | none | 0 |
 <!-- END table:exp_c -->
 
 - Two circular orbits of radii r₁ and r₂ cannot come closer than |r₁ − r₂| (the bound is attained; checked on 200 random orbit pairs to 3 nm), so a gap above the threshold forbids conjunctions in the mean-element model.
@@ -149,7 +149,7 @@ Setup: score each of 2¹⁸ candidates by its predicted time to first conjunctio
 | 30 km | 4.4 h | 4.45 h |
 <!-- END table:exp_d_calibration -->
 
-The 20 km margin is used from here on. The calibration and the results below use the same scenario, so the match at 20 km is in-sample.
+The 20 km margin is used from here on. The calibration and the first results table below use the same scenario (background 53°, operator 70°), so the match at 20 km there is in-sample.
 
 <!-- BEGIN table:exp_d -->
 | Rule | Own min separation (km) | Predicted first conjunction (25 km screen) | Cascade first conjunction (5 km) |
@@ -165,7 +165,22 @@ The 20 km margin is used from here on. The calibration and the results below use
 - Greedy's predicted time depends on the threshold used: 1.6 h at the 25 km screen and 2.2 h at 5 km, against 2.15 h in cascade.
 - Own clearances of 20 km or less were not safe in cascade: intra-constellation conjunctions appeared within an hour.
 
-How far to trust this: the margin is calibrated on this scenario and has not been tested on another. Predictions are for the mean-element model.
+Held out: the margin (20 km) and the own clearance (50 km) were then fixed and the rule was run on two scenarios that played no part in the calibration (`[time_aware.holdout]` in the configuration), keeping the 550 km shell, the Walker 500/20/2 background and the 5 km threshold:
+
+<!-- BEGIN table:exp_d_holdout -->
+| Background / operator | Rule | Own min separation (km) | Predicted (25 km screen) | Predicted (5 km) | Cascade first conjunction | Screened prediction against cascade |
+|---|---|---|---|---|---|---|
+| 45° / 70° | Greedy maximin | 70.9 | 1.00 h | 1.40 h | 1.27 h | -21% |
+| 45° / 70° | Time-aware, 50 km clearance | 50.7 | 5.00 h | 5.00 h | 6.03 h | -17% |
+| 53° / 97.6° | Greedy maximin | 60.0 | 1.03 h | 1.54 h | 1.29 h | -21% |
+| 53° / 97.6° | Time-aware, 50 km clearance | 50.0 | 4.10 h | 4.31 h | 4.55 h | -10% |
+<!-- END table:exp_d_holdout -->
+
+- The time-aware prediction is earlier than cascade by 17% in the 45° scenario and by 10% in the sun-synchronous one, so it is conservative and within 20% in both. The margin transfers to these two scenarios at that accuracy.
+- Time-aware placement delays the first cross-operator conjunction by 4.7× in the 45° scenario (6.03 h against 1.27 h for greedy) and by 3.5× in the sun-synchronous one (4.55 h against 1.29 h for greedy).
+- The three greedy numbers answer different questions. The screened prediction (1.6 h in the calibration scenario) is the first approach within 25 km; the 5 km prediction (2.2 h) is the first approach within 5 km, which is what cascade counts (2.15 h). The screened value is earlier by construction, because a pair comes within 25 km before it comes within 5 km. At the 5 km threshold the prediction is within 1% of cascade in the calibration scenario and late by 10% and 19% in the held-out ones (1.40 h and 1.54 h against 1.27 h and 1.29 h).
+
+How far to trust this: calibrated on one scenario, tested on two others with a different inclination; one placement per scenario. Predictions are for the mean-element model.
 
 ![T1](figures/t1_time_aware.png)
 
@@ -175,21 +190,44 @@ Question: does a probability ranking differ from a count of pairs under the thre
 Setup: assume an isotropic position uncertainty σ = 100 m and a hard-body radius of 5 m, then compute expected collisions in 30 days in closed form and from the conjunctions cascade detects within 20 km.
 
 <!-- BEGIN table:exp_e -->
-| Rule | Within: closed form | Within: cascade | Against existing: closed form | Against existing: closed form with model error | Against existing: cascade |
+| Rule | Within: closed form | Within: cascade (95% interval) | Against existing: closed form | Against existing: closed form with model error | Against existing: cascade (95% interval) |
 |---|---|---|---|---|---|
-| Random | 11.4 | 1.1 | 4.58 | 0.0619 | 0.0685 |
-| Walker 1000/200/54 | 0 | 0 | 4.61 | 0.0623 | 0.0731 |
-| Kronecker R2 | 0 | 0 | 4.58 | 0.0619 | 0.0698 |
-| Halton (2, 3) | 6.49 | 0.181 | 4.58 | 0.0619 | 0.0656 |
-| Greedy maximin | 0 | 0 | 4.59 | 0.062 | 0.0622 |
-| Time-aware, 50 km clearance | 0 | 0 | 4.56 | 0.0616 | 0.0803 |
+| Random | 11.4 | 1.1 (1–1.2) | 4.58 | 0.0619 | 0.068 (0.056–0.082) |
+| Walker 1000/200/54 | 0 | 0 | 4.61 | 0.0623 | 0.073 (0.059–0.087) |
+| Kronecker R2 | 0 | 0 | 4.58 | 0.0619 | 0.07 (0.057–0.083) |
+| Halton (2, 3) | 6.49 | 0.18 (0.16–0.2) | 4.58 | 0.0619 | 0.066 (0.053–0.079) |
+| Greedy maximin | 0 | 0 | 4.59 | 0.062 | 0.062 (0.05–0.075) |
+| Time-aware, 50 km clearance | 0 | 0 | 4.56 | 0.0616 | 0.08 (0.067–0.095) |
 <!-- END table:exp_e -->
 
 - Inside a constellation, probability separates the same rules that a count separates and weights them by closeness: for random placement 15 pairs exceed a per-encounter probability of 10⁻⁴, for Halton 7, for the rest none.
-- Against the other operator all placements are alike, as the phase sweep implies; the along-drift integral and the phase average agree (4.58).
-- The plain closed form overstates by one to two orders of magnitude against cascade (11.4 against 1.1 for random placement within the constellation), because J2 short-period terms displace satellites by kilometres. Widening σ to √(σ² + 7.4 km²) brings the cross-operator value for greedy to 0.062, against 0.062 in cascade. The 7.4 km is fitted on greedy at σ = 100 m (the "fitted model error" of the glossary) and does not apply within a constellation.
+- Against the other operator all placements are alike, as the phase sweep implies: the cascade intervals overlap, and the along-drift integral and the phase average agree (4.58).
+- The plain closed form overstates by one to two orders of magnitude against cascade (11.4 against 1.1 for random placement within the constellation), because J2 short-period terms displace satellites by kilometres. Widening σ to √(σ² + 7.4 km²) brings the cross-operator value for greedy to 0.062, against 0.062 in cascade (95% interval 0.050–0.075). The 7.4 km is fitted on greedy at σ = 100 m (the "fitted model error" of the glossary) and does not apply within a constellation.
+- At σ = 100 m the widened closed form lies inside the cascade interval for 5 of the 6 placements; the exception is time-aware, whose interval lies above it. It was fitted on one of the six, so this is a test on the other five rules only.
 
-How far to trust this: σ and the hard-body radius are assumed; cascade sums carry no uncertainty interval yet and rest on few events at small σ.
+Sensitivity to σ and horizon (intervals are bootstrap percentiles over detected events, 10,000 resamples, fixed seed; 60-day runs for two rules):
+
+<!-- BEGIN table:exp_e_sigma -->
+| Rule | σ (m) | Days | Closed form | Closed form with model error | Cascade (95% interval) | Model error inside interval |
+|---|---|---|---|---|---|---|
+| Random | 10 | 30 | 45.8 | 0.0619 | 0.14 (0.013–0.32) | yes |
+| Random | 100 | 30 | 4.58 | 0.0619 | 0.068 (0.056–0.082) | yes |
+| Random | 1000 | 30 | 0.458 | 0.0613 | 0.069 (0.068–0.07) | no |
+| Greedy maximin | 10 | 30 | 45.9 | 0.062 | 0.038 (1.4e-05–0.1) | yes |
+| Greedy maximin | 100 | 30 | 4.59 | 0.062 | 0.062 (0.05–0.075) | yes |
+| Greedy maximin | 1000 | 30 | 0.459 | 0.0614 | 0.069 (0.068–0.071) | no |
+| Random | 10 | 60 | 91.6 | 0.124 | 0.15 (0.022–0.32) | yes |
+| Random | 100 | 60 | 9.16 | 0.124 | 0.13 (0.12–0.15) | yes |
+| Random | 1000 | 60 | 0.916 | 0.123 | 0.14 (0.14–0.14) | no |
+| Greedy maximin | 10 | 60 | 91.6 | 0.124 | 0.043 (0.0042–0.11) | no |
+| Greedy maximin | 100 | 60 | 9.16 | 0.124 | 0.14 (0.12–0.16) | yes |
+| Greedy maximin | 1000 | 60 | 0.916 | 0.123 | 0.14 (0.13–0.14) | no |
+<!-- END table:exp_e_sigma -->
+
+- At σ = 10 m the cascade sum rests on a handful of events and its interval spans more than an order of magnitude (greedy, 30 days: 1.4e-05 to 0.10). The widened closed form is inside it for both rules at 30 days; at 60 days it is inside for random and outside for greedy.
+- At σ = 1 km the cascade interval is narrow and the widened closed form is outside it, about 10% low. The fitted error therefore does not reproduce cascade at every σ.
+
+How far to trust this: σ and the hard-body radius are assumed. Cascade sums are single realisations of one placement each; the intervals reflect which events occurred, not other seeds or initial phases.
 
 ![P1](figures/p1_collision.png)
 
@@ -291,7 +329,7 @@ The committed results were generated on the machine named under [Benchmark](#ben
 - One fixed background operator, with no orbit-raising traffic, station keeping or avoidance manoeuvres.
 - No drag. All satellites are identical, so drag lowers the shell together; the `drag` entry of the scenario file is not used.
 - Mean-element predictions are off by the short-period displacement, so predictions near the threshold need the screening margin, which was calibrated on one scenario.
-- Collision probabilities use one assumed isotropic uncertainty, not real covariances. The cross-operator values depend on a model error fitted once against cascade, and cascade sums carry no uncertainty interval.
+- Collision probabilities use one assumed isotropic uncertainty, not real covariances. The cross-operator values depend on a model error fitted once against cascade. Cascade intervals are bootstrap intervals over events and do not include variation between seeds.
 - Cascade results are for one seed per rule; only Experiment A is averaged over seeds.
 
 ## Licence

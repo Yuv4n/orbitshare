@@ -10,6 +10,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - `results/run_all.log`: the log, with per-step timings, of a complete run of `experiments/run_all.sh`.
 - `CHANGELOG.md`, a glossary and a public API table in the README.
 
+- 95% bootstrap intervals (over detected events, 10,000 resamples, fixed seed) on every expected-collision sum from
+  cascade, and a 60-day extension for the small-uncertainty comparison.
+- Experiment D held out: the fixed 20 km screening margin tested on a 45°/70° and a 53°/97.6° scenario
+  (`[time_aware.holdout]`), `results/exp_d_holdout.csv`.
+
 ### Changed
 - README restructured: summary, key results, quick start, per-experiment question, setup, table, findings and
   trust statement, validation, API, glossary, limitations.

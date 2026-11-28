@@ -455,7 +455,10 @@ def figure_p1() -> None:
         color="#257de0",
         label="Closed form, with model error",
     )
-    a2.plot(x, [float(r["cascade_inter_expected"]) for r in rows], "ko", ms=6, label="Cascade events")
+    est = np.array([float(r["cascade_inter_expected"]) for r in rows])
+    lo = np.array([float(r["cascade_inter_lo"]) for r in rows])
+    hi = np.array([float(r["cascade_inter_hi"]) for r in rows])
+    a2.errorbar(x, est, yerr=[est - lo, hi - est], fmt="ko", ms=6, capsize=3, label="Cascade events, 95% interval")
     a2.set_yscale("log")
     a2.set_ylim(1e-2, 10)
     a2.set_xticks(x, labels, rotation=30, ha="right", fontsize=8.5)

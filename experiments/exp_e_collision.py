@@ -163,7 +163,11 @@ def main() -> None:
             row.update(
                 {
                     "cascade_intra_expected": summary["expected_collisions_intra"],
+                    "cascade_intra_lo": summary["expected_collisions_intra_lo"],
+                    "cascade_intra_hi": summary["expected_collisions_intra_hi"],
                     "cascade_inter_expected": summary["expected_collisions_inter"],
+                    "cascade_inter_lo": summary["expected_collisions_inter_lo"],
+                    "cascade_inter_hi": summary["expected_collisions_inter_hi"],
                     "cascade_max_pc_intra": summary["max_pc_intra"],
                     "cascade_max_pc_inter": summary["max_pc_inter"],
                     "cascade_intra_pairs": summary["intra_pairs_total"],
@@ -178,19 +182,21 @@ def main() -> None:
         w.writerows(rows)
 
     sensitivity = []  # how the indicators scale with the assumed uncertainty, closed form beside cascade
-    for rule in ("random", "greedy_maximin"):
+    for rule in [r for r in ("random", "greedy_maximin") if r in a.rules]:
         for sg in a.sigmas:
             row = {"rule": rule, "sigma_m": sg, "hbr_m": hbr, "days": a.days, **analytic(rule, s, a.days, sg, hbr)}
             if rule in cascade:
-                row["cascade_intra_expected"] = cascade[rule][f"expected_collisions_intra_sigma{sg:g}"]
-                row["cascade_inter_expected"] = cascade[rule][f"expected_collisions_inter_sigma{sg:g}"]
+                for kind in ("intra", "inter"):
+                    suffix = "" if sg == sigma else f"_sigma{sg:g}"
+                    for part, name in (("", "expected"), ("_lo", "lo"), ("_hi", "hi")):
+                        row[f"cascade_{kind}_{name}"] = cascade[rule][f"expected_collisions_{kind}{suffix}{part}"]
             sensitivity.append(row)
     with (RESULTS / f"{a.out.replace('collision', 'sigma')}.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(sensitivity[0]))
         w.writeheader()
         w.writerows(sensitivity)
 
-    if not a.no_cascade:
+    if not a.no_cascade and a.out == "exp_e_collision":
         table = short_period_table("random", s)
         with (RESULTS / f"{a.out.replace('collision', 'short_period')}.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(table[0]))

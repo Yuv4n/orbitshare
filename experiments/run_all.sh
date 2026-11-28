@@ -29,8 +29,11 @@ run python first_conjunction.py --rules greedy_maximin time_aware_30km time_awar
 run python exp_b_drift.py --rule time_aware_50km --days 2 --bin-hours 1       # first 48 h of the time-aware placement
 run python exp_b_drift.py --rule time_aware_50km --days 30                    # its own constellation over 30 days
 
+run python exp_d_holdout.py    # results/exp_d_holdout.csv: the screening margin on held-out scenarios
 run python exp_c_shells.py         # results/exp_c_shells*.csv: operators in separated shells
 run python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
                                # results/exp_e_collision.csv, exp_e_sigma.csv: collision-probability indicators
+run python exp_e_collision.py --rules random greedy_maximin --days 60 --out exp_e_collision_60d
+                               # 60-day extension, for the small-sigma comparison
 
 run python plotting.py             # figures/*.png
