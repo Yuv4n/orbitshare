@@ -327,7 +327,7 @@ The committed results were generated on the machine named under [Benchmark](#ben
 
 - Circular orbits at one radius per shell; eccentricity is outside the closed form.
 - One fixed background operator, with no orbit-raising traffic, station keeping or avoidance manoeuvres.
-- No drag. All satellites are identical, so drag lowers the shell together; the `drag` entry of the scenario file is not used.
+- No drag. All satellites are identical, so drag lowers the shell together. Cascade's drag term needs a ballistic coefficient (BSTAR) per object and uses an atmosphere fitted to NRLMSISE00 with simulation time zero at 1 January 2000, near a solar maximum. No coefficient with a source for a 550 km satellite near solar mean activity was chosen, so no drag case was run and the scenario file has no drag setting.
 - Mean-element predictions are off by the short-period displacement, so predictions near the threshold need the screening margin, which was calibrated on one scenario.
 - Collision probabilities use one assumed isotropic uncertainty, not real covariances. The cross-operator values depend on a model error fitted once against cascade. Cascade intervals are bootstrap intervals over events and do not include variation between seeds.
 - Cascade results are for one seed per rule; only Experiment A is averaged over seeds.

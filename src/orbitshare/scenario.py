@@ -83,7 +83,6 @@ class Scenario:
     walker_planes: int
     walker_phasing: int
     exp_b_days: float
-    exp_b_drag: bool
     collisional_timestep: float  # s
     collision: Collision
     shells: Shells
@@ -128,7 +127,6 @@ def load(path: Path = DEFAULT_CONFIG) -> Scenario:
         walker_planes=cfg["walker_operator"]["planes"],
         walker_phasing=cfg["walker_operator"]["phasing"],
         exp_b_days=cfg["exp_b"]["days"],
-        exp_b_drag=cfg["exp_b"]["drag"],
         collisional_timestep=cfg["exp_b"]["collisional_timestep_s"],
         collision=Collision(
             hbr=cfg["collision"]["hbr_m"],

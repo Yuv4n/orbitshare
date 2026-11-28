@@ -26,7 +26,6 @@ phasing = 2
 
 [exp_b]
 days = 30
-drag = false            # run once false (isolate J2), once true (robustness)
 collisional_timestep_s = 135.0
 
 [collision]             # ASSUMED values, not measured: they set the scale of every Pc in the repository
