@@ -1,0 +1,110 @@
+"""The README quotes numbers; this test checks each one against the data it came from.
+
+Two kinds of check, using only the committed CSVs (no cascade):
+
+1. every results table of the README equals the one `experiments/make_tables.py` builds;
+2. every number quoted in prose equals `make_tables.values()[key]` at the precision quoted.
+
+The mapping from claim to CSV-derived value is the CLAIMS list below: (key, format, text), where
+`text` is the README sentence fragment with `{v}` where the number stands. A number edited by hand
+no longer matches its fragment and the test fails. Negative numbers are written with a leading
+Unicode minus in the README and in `text`; the value is formatted as its absolute value.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "experiments"))
+
+import make_tables  # noqa: E402
+
+README = (ROOT / "README.md").read_text()
+
+CLAIMS: list[tuple[str, str, str]] = [
+    # Key results
+    ("a_greedy_maximin_own_km", ".1f", "minimum separation of {v} km from each other"),
+    ("a_greedy_maximin_cross_km", ".1f", "and {v} km from the 500-satellite background"),
+    ("first_greedy_h", ".2f", "that clearance lasts {v} h in cascade"),
+    ("drift_u_deg_per_day", ".2f", "apart in phase at −{v} °/day"),
+    ("shell_zero_gap_km", ".0f", "A radial gap of {v} km between the shells"),
+    ("ta_50_cascade_h", ".2f", "delays the first one to {v} h in cascade, against"),
+    ("ta_greedy_cascade_h", ".2f", "against {v} h for greedy"),
+    ("bench_f32_1e6_mpairs_s", ".1f", "screens {v} million pairs per second"),
+    # Experiment A
+    ("walker_search_configs", ",.0f", "none of the {v} Walker configurations"),
+    ("walker_search_min_cross_sats", ".0f", "leaves fewer than {v} of its satellites"),
+    ("walker_odd_pairs", ".0f", "every odd F puts at least {v} pairs"),
+    ("walker_odd_pairs_max", ".0f", "(750 for F = 19)".replace("750", "{v}")),
+    ("num_acos_f32_max_m", ".0f", "with a worst error of {v} m in the tested geometries"),
+    ("num_asin_f32_max_m", ".2f", "the half-angle form errs by up to {v} m"),
+    ("num_random_asin_f32_max_m", ".1f", "worst float32 errors are {v} m and"),
+    ("num_random_acos_f32_max_m", ".0f", "m and {v} m (`results/numerics_random.csv`)"),
+    # Experiment B
+    ("drift_u_deg_per_day", ".3f", "drifts at −{v} °/day in cascade"),
+    ("drift_raan_op_deg_per_day", ".3f", "the node drifts at −{v} °/day at 70°"),
+    ("drift_raan_bg_deg_per_day", ".3f", "and −{v} °/day at 53°"),
+    ("first_greedy_h", ".2f", "first conjunction is at {v} h in cascade and"),
+    ("first_greedy_analytic_h", ".2f", "cascade and {v} h in the analytic re-screen"),
+    # Experiment C
+    ("shell_overlap_km", ".1f", "they overlap radially by {v} km"),
+    ("shell_zero_gap_km", ".0f", "no conjunction in 30 days is {v} km."),
+    # Experiment D
+    ("ta_greedy_cascade_h", ".2f", "from {v} h to"),
+    ("ta_50_cascade_h", ".2f", "h to {v} h; at greedy's own"),
+    ("ta_69_cascade_h", ".2f", "it delays it to {v} h."),
+    ("ta_greedy_predicted_screened_h", ".1f", "{v} h at the 25 km screen"),
+    ("ta_greedy_predicted_plain_h", ".1f", "and {v} h at 5 km, against"),
+    ("ta_greedy_cascade_h", ".2f", "against {v} h in cascade."),
+    # Experiment E
+    ("e_random_pairs_above_action", ".0f", "for random placement {v} pairs exceed"),
+    ("e_halton_pairs_above_action", ".0f", "for Halton {v}, for the rest none"),
+    ("e_cross_phase_averaged", ".2f", "the phase average agree ({v})"),
+    ("e_random_intra_closed", ".1f", "({v} against"),
+    ("e_random_intra_cascade", ".1f", "against {v} for random placement"),
+    ("e_greedy_cross_model_error", ".3f", "for greedy to {v}, against"),
+    ("e_greedy_cross_cascade", ".3f", ", against {v} in cascade. The 7.4 km"),
+    # Greedy design and benchmark
+    ("g_speedup_1024", ".0f", "which is {v}× faster at equal pool size"),
+    ("g_incremental_1024_s", ".2f", "(K = 1,024: {v} s against"),
+    ("g_resample_1024_s", ".0f", "against {v} s) and lets the pool grow"),
+    ("g_incremental_2e18_own_km", ".1f", "That reaches {v} km in"),
+    ("g_incremental_2e18_s", ".1f", "km in {v} s, against"),
+    ("g_resample_1024_own_km", ".1f", "against {v} km in"),
+    ("g_resample_1024_s", ".0f", "km in {v} s for the resampling design"),
+    ("g_incremental_2e18_own_km", ".1f", "equal size ({v} against"),
+    ("g_uniform_2e18_own_km", ".1f", "against {v} km). A test"),
+    ("bench_cascade_closed_f64_s", ".3f", "takes {v} s in JAX float64"),
+    ("bench_cascade_orbit_s", ".3f", "conjunction detection in {v} s"),
+]
+
+
+@pytest.fixture(scope="module")
+def values() -> dict[str, float]:
+    return make_tables.values()
+
+
+@pytest.mark.parametrize(("key", "fmt", "text"), CLAIMS, ids=[f"{k}:{t[:40]}" for k, _, t in CLAIMS])
+def test_prose_number_matches_data(values: dict[str, float], key: str, fmt: str, text: str) -> None:
+    expected = text.format(v=format(abs(values[key]), fmt))
+    assert expected in README, f"README does not contain {expected!r}; data says {key} = {values[key]!r}"
+
+
+@pytest.mark.parametrize("name", sorted(make_tables.tables()))
+def test_readme_table_matches_data(name: str) -> None:
+    match = re.search(rf"<!-- BEGIN table:{name} -->\n(.*?)<!-- END table:{name} -->", README, re.S)
+    assert match, f"README has no block for table {name}"
+    assert match.group(1) == make_tables.tables()[name]
+
+
+def test_every_table_block_is_generated() -> None:
+    blocks = set(re.findall(r"<!-- BEGIN table:(\w+) -->", README))
+    assert blocks == set(make_tables.tables())
+
+
+def test_no_test_count_is_quoted() -> None:
+    """Quoted test counts go stale; the README says what is checked, not how many tests there are."""
+    assert not re.search(r"\b\d+ tests\b", README)
