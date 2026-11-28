@@ -15,3 +15,5 @@ figures/*.tmp.*
 notes/*.aux
 notes/*.log
 notes/*.out
+notes/*.fdb_latexmk
+notes/*.fls
