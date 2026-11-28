@@ -57,7 +57,8 @@ The scenario is in [`configs/scenario.toml`](configs/scenario.toml): the existin
 - **Insertion rules** (`orbitshare.rules`). Random; Walker lattice (planes and phasing searched); Kronecker R2 and Halton (2, 3) low-discrepancy sequences; greedy maximin, which places each satellite at the candidate of a fixed pool whose nearest neighbour is farthest, keeping a running minimum per candidate.
 - **J2 drift** (`orbitshare.drift`). Secular rates of Ω and u for near-circular orbits, from the first-order averaged J2 potential.
 - **Time-aware insertion** (`orbitshare.timeaware`). Evaluates the closed form along each cross pair's secular drift to find the time of its first conjunction, then takes candidates in order of that time subject to a minimum separation inside the new constellation.
-- **Collision probability** (`orbitshare.collision`, `orbitshare.exposure`). The probability that the miss vector, uncertain by a Gaussian in the encounter plane, lies within the hard-body radius; the expected collisions of a drifting pair are integrated along its drift.
+- **Collision probability** (`orbitshare.collision`, `orbitshare.exposure`, `orbitshare.encounter`). The probability that the miss vector, uncertain by a Gaussian in the encounter plane, lies within the hard-body radius; the expected collisions of a drifting pair are integrated along its drift, optionally with the short-period displacement at each encounter.
+- **Short-period displacement** (`orbitshare.shortperiod`). First-order J2 terms of a near-circular orbit and the mean eccentricity of an osculating-circular injection, mapped to a position.
 - **Validation.** Final configurations are propagated in cascade with J2 from mean-element states (see the [glossary](#glossary)), for 48 hours at hourly resolution and for 30 days.
 
 ## Results
@@ -149,7 +150,7 @@ Setup: score each of 2¹⁸ candidates by its predicted time to first conjunctio
 | 30 km | 4.4 h | 4.45 h |
 <!-- END table:exp_d_calibration -->
 
-The 20 km margin is used from here on. The calibration and the first results table below use the same scenario (background 53°, operator 70°), so the match at 20 km there is in-sample.
+The margin can also be derived without cascade. The short-period displacement of the previous section, sampled over random pairs and times for the committed configuration, has a relative length of 18.5 km at its 90th percentile and 21.0 km at its 95th (`results/margin_derived.csv`), so the calibrated 20 km lies between the two. The 20 km margin is used from here on. The calibration and the first results table below use the same scenario (background 53°, operator 70°), so the match at 20 km there is in-sample.
 
 <!-- BEGIN table:exp_d -->
 | Rule | Own min separation (km) | Predicted first conjunction (25 km screen) | Cascade first conjunction (5 km) |
@@ -184,50 +185,73 @@ How far to trust this: calibrated on one scenario, tested on two others with a d
 
 ![T1](figures/t1_time_aware.png)
 
+### Short-period displacement
+
+Question: how far is a real satellite from the mean-element circular orbit that the closed form assumes, and does a first-order J2 correction account for it?
+Setup: `orbitshare.shortperiod` implements the first-order short-period terms and the mean eccentricity that osculating-circular injection leaves (derivation in the technical note). 50 satellites (25 at 70°, 25 at 53°) start on osculating circles at the mean-element-matched radius and are propagated in cascade for one day; their positions are compared every 10 minutes with the uncorrected circular model and with the corrected one.
+
+<!-- BEGIN table:shortperiod -->
+| Inclination | Model | RMS error (km) | 95th percentile (km) | Maximum (km) | RMS reduction |
+|---|---|---|---|---|---|
+| 70° | uncorrected | 11.19 | 20.24 | 23.72 |  |
+| 70° | corrected | 0.58 | 1.45 | 2.23 | 19.3× |
+| 53° | uncorrected | 8.00 | 12.93 | 15.07 |  |
+| 53° | corrected | 0.38 | 0.82 | 1.14 | 21.3× |
+| both | uncorrected | 9.73 | 17.70 | 23.72 |  |
+| both | corrected | 0.49 | 1.14 | 2.23 | 19.9× |
+<!-- END table:shortperiod -->
+
+- The correction reduces the RMS position error over both inclinations from 9.73 km to 0.49 km (19.9×) and the maximum from 23.72 km to 2.23 km. The remaining error grows with time (second-order J2 and the error of the secular rates).
+- Most of the displacement is not the 2n periodic term. Injection on an osculating circle leaves a mean eccentricity vector of the order of 10⁻³, which displaces the satellite by several kilometres along and across the track (the "mean eccentricity" of the glossary).
+- At pair level, for the 40 within-constellation pairs that the closed form puts closest, the median difference between the corrected closest approach and cascade's is 19 m, against 5.09 km for the closed form (`results/shortperiod_pairs.csv`).
+- Displacements are only weakly shared between satellites at one inclination. The rms relative displacement of the closest pairs is 1.21 times the rms displacement of one satellite, against 1.57 for random pairs and 1.41 for independent displacements; the implied correlation is about 0.27 for the closest pairs. The hypothesis that the within-constellation overstatement of the plain closed form comes from shared displacement is therefore only weakly supported (`results/shortperiod_shared.csv`).
+
+How far to trust this: first order in J2, one day, one seed of 50 satellites, injection on osculating circles at 550 km. Other injection choices change the mean eccentricity and so the size of the displacement.
+
 ### Experiment E: collision-probability indicators
 
-Question: does a probability ranking differ from a count of pairs under the threshold?
-Setup: assume an isotropic position uncertainty σ = 100 m and a hard-body radius of 5 m, then compute expected collisions in 30 days in closed form and from the conjunctions cascade detects within 20 km.
+Question: does a probability ranking differ from a count of pairs under the threshold, and can it be computed without propagation?
+Setup: assume an isotropic position uncertainty σ = 100 m and a hard-body radius of 5 m, then compute expected collisions in 30 days in closed form, in closed form with the short-period displacement, and from the conjunctions cascade detects within 20 km. Cascade intervals are bootstrap percentiles over detected events (10,000 resamples, fixed seed).
 
 <!-- BEGIN table:exp_e -->
-| Rule | Within: closed form | Within: cascade (95% interval) | Against existing: closed form | Against existing: closed form with model error | Against existing: cascade (95% interval) |
-|---|---|---|---|---|---|
-| Random | 11.4 | 1.1 (1–1.2) | 4.58 | 0.0619 | 0.068 (0.056–0.082) |
-| Walker 1000/200/54 | 0 | 0 | 4.61 | 0.0623 | 0.073 (0.059–0.087) |
-| Kronecker R2 | 0 | 0 | 4.58 | 0.0619 | 0.07 (0.057–0.083) |
-| Halton (2, 3) | 6.49 | 0.18 (0.16–0.2) | 4.58 | 0.0619 | 0.066 (0.053–0.079) |
-| Greedy maximin | 0 | 0 | 4.59 | 0.062 | 0.062 (0.05–0.075) |
-| Time-aware, 50 km clearance | 0 | 0 | 4.56 | 0.0616 | 0.08 (0.067–0.095) |
+| Rule | Within: closed form | Within: corrected | Within: cascade (95% interval) | Against existing: closed form | Against existing: corrected | Against existing: fitted model error (comparison) | Against existing: cascade (95% interval) |
+|---|---|---|---|---|---|---|---|
+| Random | 11.4 | 1.08 | 1.1 (1–1.2) | 4.58 | 0.0663 | 0.0619 | 0.068 (0.056–0.082) |
+| Walker 1000/200/54 | 0 | 0 | 0 | 4.58 | 0.066 | 0.0623 | 0.073 (0.059–0.087) |
+| Kronecker R2 | 0 | 0 | 0 | 4.58 | 0.0647 | 0.0619 | 0.07 (0.057–0.083) |
+| Halton (2, 3) | 6.49 | 0.0867 | 0.18 (0.16–0.2) | 4.58 | 0.0649 | 0.0619 | 0.066 (0.053–0.079) |
+| Greedy maximin | 0 | 0 | 0 | 4.58 | 0.0664 | 0.062 | 0.062 (0.05–0.075) |
+| Time-aware, 50 km clearance | 0 | 0 | 0 | 4.56 | 0.0656 | 0.0616 | 0.08 (0.067–0.095) |
 <!-- END table:exp_e -->
 
 - Inside a constellation, probability separates the same rules that a count separates and weights them by closeness: for random placement 15 pairs exceed a per-encounter probability of 10⁻⁴, for Halton 7, for the rest none.
-- Against the other operator all placements are alike, as the phase sweep implies: the cascade intervals overlap, and the along-drift integral and the phase average agree (4.58).
-- The plain closed form overstates by one to two orders of magnitude against cascade (11.4 against 1.1 for random placement within the constellation), because J2 short-period terms displace satellites by kilometres. Widening σ to √(σ² + 7.4 km²) brings the cross-operator value for greedy to 0.062, against 0.062 in cascade (95% interval 0.050–0.075). The 7.4 km is fitted on greedy at σ = 100 m (the "fitted model error" of the glossary) and does not apply within a constellation.
-- At σ = 100 m the widened closed form lies inside the cascade interval for 5 of the 6 placements; the exception is time-aware, whose interval lies above it. It was fitted on one of the six, so this is a test on the other five rules only.
+- Against the other operator all placements are alike, as the phase sweep implies: the along-drift integral and the phase average agree (4.58), and the cascade intervals overlap.
+- The plain closed form overstates by one to two orders of magnitude (11.4 against 1.1 for random placement within the constellation; 4.58 against 0.062 for greedy against the existing operator).
+- With the short-period displacement and no fitted term, the cross-operator value lies inside the cascade interval for 5 of the 6 placements (0.066 for greedy, interval 0.050–0.075). The exception is time-aware, 0.066 against 0.067–0.095.
+- Within the constellation the corrected value for random placement, 1.08, lies inside the cascade interval 1.04–1.17; for Halton it is 0.087 against 0.16–0.20, low by a factor of about 2.
+- The fitted model error (the "fitted model error" of the glossary, 7.4 km) is kept in the table as a comparison. It reproduces the cross-operator values at σ = 100 m but, unlike the derived correction, cannot be applied within a constellation (11.4 becomes no better).
 
-Sensitivity to σ and horizon (intervals are bootstrap percentiles over detected events, 10,000 resamples, fixed seed; 60-day runs for two rules):
+Sensitivity to σ (30 days; zeros omitted):
 
 <!-- BEGIN table:exp_e_sigma -->
-| Rule | σ (m) | Days | Closed form | Closed form with model error | Cascade (95% interval) | Model error inside interval |
-|---|---|---|---|---|---|---|
-| Random | 10 | 30 | 45.8 | 0.0619 | 0.14 (0.013–0.32) | yes |
-| Random | 100 | 30 | 4.58 | 0.0619 | 0.068 (0.056–0.082) | yes |
-| Random | 1000 | 30 | 0.458 | 0.0613 | 0.069 (0.068–0.07) | no |
-| Greedy maximin | 10 | 30 | 45.9 | 0.062 | 0.038 (1.4e-05–0.1) | yes |
-| Greedy maximin | 100 | 30 | 4.59 | 0.062 | 0.062 (0.05–0.075) | yes |
-| Greedy maximin | 1000 | 30 | 0.459 | 0.0614 | 0.069 (0.068–0.071) | no |
-| Random | 10 | 60 | 91.6 | 0.124 | 0.15 (0.022–0.32) | yes |
-| Random | 100 | 60 | 9.16 | 0.124 | 0.13 (0.12–0.15) | yes |
-| Random | 1000 | 60 | 0.916 | 0.123 | 0.14 (0.14–0.14) | no |
-| Greedy maximin | 10 | 60 | 91.6 | 0.124 | 0.043 (0.0042–0.11) | no |
-| Greedy maximin | 100 | 60 | 9.16 | 0.124 | 0.14 (0.12–0.16) | yes |
-| Greedy maximin | 1000 | 60 | 0.916 | 0.123 | 0.14 (0.13–0.14) | no |
+| Rule | Pairs | σ (m) | Corrected (30 days) | Cascade (95% interval) | Corrected inside interval |
+|---|---|---|---|---|---|
+| Random | Against existing | 10 | 0.0644 | 0.14 (0.013–0.32) | yes |
+| Random | Within | 10 | 0.0199 | 0.027 (0.02–0.034) | no |
+| Random | Against existing | 100 | 0.0663 | 0.068 (0.056–0.082) | yes |
+| Random | Within | 100 | 1.08 | 1.1 (1–1.2) | yes |
+| Random | Against existing | 1000 | 0.0659 | 0.069 (0.068–0.07) | no |
+| Random | Within | 1000 | 0.16 | 0.16 (0.16–0.16) | yes |
+| Greedy maximin | Against existing | 10 | 0.0667 | 0.038 (1.4e-05–0.1) | yes |
+| Greedy maximin | Against existing | 100 | 0.0664 | 0.062 (0.05–0.075) | yes |
+| Greedy maximin | Against existing | 1000 | 0.0656 | 0.069 (0.068–0.071) | no |
 <!-- END table:exp_e_sigma -->
 
-- At σ = 10 m the cascade sum rests on a handful of events and its interval spans more than an order of magnitude (greedy, 30 days: 1.4e-05 to 0.10). The widened closed form is inside it for both rules at 30 days; at 60 days it is inside for random and outside for greedy.
-- At σ = 1 km the cascade interval is narrow and the widened closed form is outside it, about 10% low. The fitted error therefore does not reproduce cascade at every σ.
+- At σ = 10 m the cascade interval spans more than an order of magnitude, because the sum rests on a handful of events; the corrected cross-operator value is inside it. Within the constellation at σ = 10 m the corrected value (0.0199) is just below the interval (0.020–0.034).
+- At σ = 1 km the cascade intervals are narrow and the corrected cross-operator value is 4–5% below them.
+- At σ = 10 m, extending the horizon to 60 days (`results/exp_e_collision_60d.csv`, `results/exp_e_sigma_60d.csv`, about 4 minutes for two rules) leaves the cascade interval wide.
 
-How far to trust this: σ and the hard-body radius are assumed. Cascade sums are single realisations of one placement each; the intervals reflect which events occurred, not other seeds or initial phases.
+How far to trust this: σ and the hard-body radius are assumed. Cascade sums are single realisations of one placement each, and the intervals reflect which events occurred, not other seeds or initial phases. The corrected model is first order in J2 and rests on the validation above.
 
 ![P1](figures/p1_collision.png)
 
@@ -292,6 +316,11 @@ Angles are in radians, lengths in metres and times in seconds unless stated. Fun
 | `collision.phase_averaged_pc(k, sigma, hbr, radius)` | Per-encounter probability averaged over a sweeping pair's relative phase. |
 | `collision.effective_sigma(sigma, model_sigma)` | σ widened by a model error, both in m. |
 | `exposure.expected_collisions(...)` | Expected collisions per pair in a time window along the secular drift; requires a monotone relative phase. |
+| `exposure.expected_collisions_displaced(mean1, mean2, sigma, hbr, t_start, t_end)` | The same with the short-period displacement of each satellite at the encounter point (mean elements of `shortperiod`). |
+| `shortperiod.from_osculating_circular(raan, u, inc, radius)` | Mean elements (a `Mean`) of satellites injected on osculating circles; angles in rad, `radius` in m. |
+| `shortperiod.advance(mean, t)`, `shortperiod.position(mean)` | Mean elements `t` seconds later with the secular rates; inertial position (m) including the displacement. |
+| `shortperiod.periodic_displacement(u, inc, a)` | Zero-mean short-period displacement (x, y, z) in m along radial, along-track and normal axes. |
+| `encounter.true_miss(mean1, mean2, branch, corrected)` | Closest-approach distance (m) and vector of two satellites, with or without the displacement. |
 | `scenario.load(path)` | The scenario of `configs/scenario.toml` as a frozen dataclass in SI units. |
 
 Domain of validity: circular orbits of one radius (separation, screening), secular rates for e = 0, small hard-body radius against σ (`pc_isotropic`).
@@ -317,9 +346,10 @@ The committed results were generated on the machine named under [Benchmark](#ben
 - **Mean elements.** Orbital elements averaged over one revolution, which removes J2 short-period terms. Cascade runs start from states whose mean semi-major axis equals the shell radius.
 - **Mean semi-major-axis offset (8.4 km).** The spread in mean semi-major axis, up to ±8.4 km at 70° and 550 km, when satellites start at equal osculating radius instead of equal mean elements.
 - **Radial overlap (14.5 km).** The amount by which the 70° and 53° populations overlap in radius at zero gap, from the smallest radial clearance in Experiment C.
-- **Short-period displacement.** The difference between a satellite's true position and its mean-element position. For the 40 within-constellation pairs that the closed form puts closest, cascade's smallest distance has a median of 4.9 km (`results/exp_e_short_period.csv`).
+- **Short-period displacement.** The difference between a satellite's true position and the position on its mean-element circular orbit, as `orbitshare.shortperiod` computes it: the sum of the mean radius offset, the 2n periodic terms and the effect of the mean eccentricity. Its length is 10.5 km (median) and 21.0 km (95th percentile) between two satellites of the committed configuration (`results/margin_derived.csv`), and 5.09 km (median) between the closed-form and the cascade closest approach for the 40 closest within-constellation pairs.
+- **Mean eccentricity.** The eccentricity vector of the mean orbit. A satellite injected on an osculating circle has osculating eccentricity zero, so its mean eccentricity is minus the forced one, of the order of 10⁻³; it rotates at the apsidal rate and is the main contributor to the radial overlap and to the short-period displacement.
 - **Screening margin (20 km).** Distance added to the threshold when predicting conjunctions in the time-aware rule; calibrated in cascade.
-- **Fitted model error (7.4 km).** Standard deviation added in quadrature to σ for cross-operator collision probabilities; fitted once on greedy at σ = 100 m.
+- **Fitted model error (7.4 km).** Standard deviation added in quadrature to σ for cross-operator collision probabilities; fitted once on greedy at σ = 100 m. Kept only as a comparison to the derived correction.
 - **σ, hard-body radius.** Combined position uncertainty (100 m, isotropic, assumed) and combined hard-body radius (5 m, assumed) used for every collision probability.
 - **Pc.** Probability of collision: the mass of the encounter-plane Gaussian inside the hard-body disc.
 
@@ -328,8 +358,8 @@ The committed results were generated on the machine named under [Benchmark](#ben
 - Circular orbits at one radius per shell; eccentricity is outside the closed form.
 - One fixed background operator, with no orbit-raising traffic, station keeping or avoidance manoeuvres.
 - No drag. All satellites are identical, so drag lowers the shell together. Cascade's drag term needs a ballistic coefficient (BSTAR) per object and uses an atmosphere fitted to NRLMSISE00 with simulation time zero at 1 January 2000, near a solar maximum. No coefficient with a source for a 550 km satellite near solar mean activity was chosen, so no drag case was run and the scenario file has no drag setting.
-- Mean-element predictions are off by the short-period displacement, so predictions near the threshold need the screening margin, which was calibrated on one scenario.
-- Collision probabilities use one assumed isotropic uncertainty, not real covariances. The cross-operator values depend on a model error fitted once against cascade. Cascade intervals are bootstrap intervals over events and do not include variation between seeds.
+- Mean-element predictions are off by the short-period displacement, so predictions near the threshold need the screening margin, which was calibrated on one scenario. The displacement model is first order in J2 and was validated for one day, at two inclinations, for injection on osculating circles.
+- Collision probabilities use one assumed isotropic uncertainty, not real covariances. Cascade intervals are bootstrap intervals over events and do not include variation between seeds.
 - Cascade results are for one seed per rule; only Experiment A is averaged over seeds.
 
 ## Licence

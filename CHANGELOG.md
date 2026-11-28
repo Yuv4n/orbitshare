@@ -15,7 +15,20 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Experiment D held out: the fixed 20 km screening margin tested on a 45°/70° and a 53°/97.6° scenario
   (`[time_aware.holdout]`), `results/exp_d_holdout.csv`.
 
+- `orbitshare.shortperiod`: first-order J2 short-period terms and the mean eccentricity of osculating-circular
+  injection, validated against cascade (`results/shortperiod_validation.csv`, one-day RMS position error 9.73 km to
+  0.49 km), with `orbitshare.encounter` (encounter geometry with and without the displacement) and
+  `exposure.expected_collisions_displaced`.
+- Experiment E recomputed with the derived correction (`results/exp_e_collision_v2.csv`), a pair-level comparison
+  with cascade, a test of the shared-displacement explanation, and a derivation of the screening margin
+  (`results/margin_derived.csv`).
+
+### Removed
+- The unused `drag` setting of the scenario file. Cascade's drag needs a ballistic coefficient and an atmosphere
+  epoch that no source justifies for this case, so no drag run was made.
+
 ### Changed
+- The fitted model error of Experiment E is kept only as a comparison; the headline uses the derived correction.
 - README restructured: summary, key results, quick start, per-experiment question, setup, table, findings and
   trust statement, validation, API, glossary, limitations.
 - Docstrings of public functions state units and domain of validity.

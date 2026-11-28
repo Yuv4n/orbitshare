@@ -146,6 +146,26 @@ def values() -> dict[str, float]:
         v[f"ho_{tag}_greedy_cascade_h"] = float(gr["cascade_first_inter_h"])
         v[f"ho_{tag}_ratio"] = float(ta["cascade_first_inter_h"]) / float(gr["cascade_first_inter_h"])
         v[f"ho_greedy_{tag}_plain_h"] = float(gr["predicted_plain_first_h"])
+    sv = {(r["inclination"], r["model"]): r for r in read("shortperiod_validation.csv")}
+    v["sp_uncorrected_rms_km"] = float(sv[("both", "uncorrected")]["rms_m"]) / 1e3
+    v["sp_corrected_rms_km"] = float(sv[("both", "corrected")]["rms_m"]) / 1e3
+    v["sp_rms_reduction"] = float(sv[("both", "corrected")]["rms_reduction"])
+    v["sp_uncorrected_max_km"] = float(sv[("both", "uncorrected")]["max_m"]) / 1e3
+    v["sp_corrected_max_km"] = float(sv[("both", "corrected")]["max_m"]) / 1e3
+    pairs = read("shortperiod_pairs.csv")
+    corr = [float(r["corrected_miss_m"]) for r in pairs]
+    casc = [float(r["cascade_min_distance_m"]) for r in pairs]
+    closed = [float(r["closed_form_miss_m"]) for r in pairs]
+    v["sp_pairs_n"] = float(len(pairs))
+    v["sp_pairs_corrected_median_error_m"] = statistics.median(abs(a - b) for a, b in zip(corr, casc, strict=True))
+    v["sp_pairs_closed_median_error_km"] = (
+        statistics.median(abs(a - b) for a, b in zip(closed, casc, strict=True)) / 1e3
+    )
+    shared = {r["rule"]: r for r in read("shortperiod_shared.csv")}
+    v["sp_shared_closest_ratio"] = float(shared["random"]["closest_ratio"])
+    v["sp_shared_random_ratio"] = float(shared["random"]["random_ratio"])
+    md = {int(r["quantile_pct"]): float(r["relative_displacement_km"]) for r in read("margin_derived.csv")}
+    v["margin_derived_p90_km"], v["margin_derived_p95_km"] = md[90], md[95]
     wb = read("walker_background.csv")
     odd = [float(r["pairs_below_threshold"]) for r in wb if int(r["phasing"]) % 2 == 1]
     v["walker_odd_pairs"], v["walker_odd_pairs_max"] = min(odd), max(odd)
@@ -174,6 +194,23 @@ def values() -> dict[str, float]:
     v["e_rule_count"] = float(len(e))
     v["e_greedy_cross_lo"] = float(e["greedy_maximin"]["cascade_inter_lo"])
     v["e_greedy_cross_hi"] = float(e["greedy_maximin"]["cascade_inter_hi"])
+    v2 = {r["rule"]: r for r in read("exp_e_collision_v2.csv")}
+    v["e2_inside_cross"] = float(
+        sum(
+            float(r["cross_cascade_lo"]) <= float(r["cross_short_period_corrected"]) <= float(r["cross_cascade_hi"])
+            for r in v2.values()
+        )
+    )
+    v["e2_random_within_corrected"] = float(v2["random"]["within_short_period_corrected"])
+    v["e2_random_within_lo"] = float(v2["random"]["within_cascade_lo"])
+    v["e2_random_within_hi"] = float(v2["random"]["within_cascade_hi"])
+    v["e2_halton_within_corrected"] = float(v2["halton"]["within_short_period_corrected"])
+    v["e2_halton_within_lo"] = float(v2["halton"]["within_cascade_lo"])
+    v["e2_halton_within_hi"] = float(v2["halton"]["within_cascade_hi"])
+    v["e2_greedy_cross_corrected"] = float(v2["greedy_maximin"]["cross_short_period_corrected"])
+    v["e2_ta_cross_corrected"] = float(v2["time_aware_50km"]["cross_short_period_corrected"])
+    v["e2_ta_cross_lo"] = float(v2["time_aware_50km"]["cross_cascade_lo"])
+    v["e2_ta_cross_hi"] = float(v2["time_aware_50km"]["cross_cascade_hi"])
     v["e_random_pairs_above_action"] = float(e["random"]["analytic_intra_pairs_above_action"])
     v["e_halton_pairs_above_action"] = float(e["halton"]["analytic_intra_pairs_above_action"])
     v["e_cross_phase_averaged"] = float(e["random"]["analytic_cross_expected_phase_averaged"])
@@ -309,57 +346,71 @@ def tables() -> dict[str, str]:
     )
 
     rows = []
-    for r in read("exp_e_collision.csv"):
+    for r in read("exp_e_collision_v2.csv"):
         f = {k: float(v) for k, v in r.items() if k != "rule"}
+        v1 = next(x for x in read("exp_e_collision.csv") if x["rule"] == r["rule"])
         rows.append(
             [
                 B_LABEL[r["rule"]],
-                f"{f['analytic_intra_expected']:.3g}",
-                ci(f["cascade_intra_expected"], f["cascade_intra_lo"], f["cascade_intra_hi"]),
-                f"{f['analytic_cross_expected']:.3g}",
-                f"{f['analytic_cross_expected_with_model_error']:.3g}",
-                ci(f["cascade_inter_expected"], f["cascade_inter_lo"], f["cascade_inter_hi"]),
+                f"{f['within_sigma_only']:.3g}",
+                f"{f['within_short_period_corrected']:.3g}",
+                ci(f["within_cascade"], f["within_cascade_lo"], f["within_cascade_hi"]),
+                f"{f['cross_sigma_only']:.3g}",
+                f"{f['cross_short_period_corrected']:.3g}",
+                f"{float(v1['analytic_cross_expected_with_model_error']):.3g}",
+                ci(f["cross_cascade"], f["cross_cascade_lo"], f["cross_cascade_hi"]),
             ]
         )
     t["exp_e"] = table(
         [
             "Rule",
             "Within: closed form",
+            "Within: corrected",
             "Within: cascade (95% interval)",
             "Against existing: closed form",
-            "Against existing: closed form with model error",
+            "Against existing: corrected",
+            "Against existing: fitted model error (comparison)",
             "Against existing: cascade (95% interval)",
         ],
         rows,
     )
 
     rows = []
-    for name, days in (("exp_e_sigma.csv", 30), ("exp_e_sigma_60d.csv", 60)):
-        for r in read(name):
-            f = {k: float(v) for k, v in r.items() if k != "rule"}
-            inside = f["cascade_inter_lo"] <= f["cross_expected_with_model_error"] <= f["cascade_inter_hi"]
+    for r in read("exp_e_sigma_v2.csv"):
+        f = {k: float(v) for k, v in r.items() if k != "rule"}
+        for kind, label in (("cross", "Against existing"), ("within", "Within")):
+            if f[f"{kind}_cascade_hi"] == 0 and f[f"{kind}_short_period_corrected"] == 0:
+                continue
+            est = f[f"{kind}_short_period_corrected"]
+            inside = f[f"{kind}_cascade_lo"] <= est <= f[f"{kind}_cascade_hi"]
             rows.append(
                 [
                     B_LABEL[r["rule"]],
+                    label,
                     f"{f['sigma_m']:g}",
-                    str(days),
-                    f"{f['cross_expected']:.3g}",
-                    f"{f['cross_expected_with_model_error']:.3g}",
-                    ci(f["cascade_inter_expected"], f["cascade_inter_lo"], f["cascade_inter_hi"]),
+                    f"{est:.3g}",
+                    ci(f[f"{kind}_cascade"], f[f"{kind}_cascade_lo"], f[f"{kind}_cascade_hi"]),
                     "yes" if inside else "no",
                 ]
             )
     t["exp_e_sigma"] = table(
-        [
-            "Rule",
-            "σ (m)",
-            "Days",
-            "Closed form",
-            "Closed form with model error",
-            "Cascade (95% interval)",
-            "Model error inside interval",
-        ],
-        rows,
+        ["Rule", "Pairs", "σ (m)", "Corrected (30 days)", "Cascade (95% interval)", "Corrected inside interval"], rows
+    )
+
+    rows = []
+    for r in read("shortperiod_validation.csv"):
+        rows.append(
+            [
+                r["inclination"].replace(" deg", "°"),
+                r["model"],
+                f"{float(r['rms_m']) / 1e3:.2f}",
+                f"{float(r['p95_m']) / 1e3:.2f}",
+                f"{float(r['max_m']) / 1e3:.2f}",
+                f"{float(r['rms_reduction']):.1f}×" if r["model"] == "corrected" else "",
+            ]
+        )
+    t["shortperiod"] = table(
+        ["Inclination", "Model", "RMS error (km)", "95th percentile (km)", "Maximum (km)", "RMS reduction"], rows
     )
 
     rows = []

@@ -36,4 +36,8 @@ run python exp_e_collision.py --rules random walker kronecker halton greedy_maxi
 run python exp_e_collision.py --rules random greedy_maximin --days 60 --out exp_e_collision_60d
                                # 60-day extension, for the small-sigma comparison
 
+run python validate_shortperiod.py   # results/shortperiod_validation.csv: the correction against cascade
+run python exp_e_corrected.py          # results/exp_e_collision_v2.csv, exp_e_sigma_v2.csv, shortperiod_pairs.csv, shortperiod_shared.csv
+run python derive_margin.py            # results/margin_derived.csv: the screening margin from the displacement
+
 run python plotting.py             # figures/*.png
