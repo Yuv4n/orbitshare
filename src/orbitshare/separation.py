@@ -48,22 +48,29 @@ def alpha_min_asin(d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: ArrayL
     atan differ (cos(d_raan / 2) < 0) they differ by pi, which shifts dF by 2 pi,
     flips the sign of sin(dF / 2) and is removed by the absolute value.
 
-    The denominator cos((i1 - i2) / 2) is positive whenever |i1 - i2| < pi, i.e.
-    for every pair except an exactly equatorial prograde orbit against an exactly
-    equatorial retrograde one.
+    k is evaluated as the hypot of the two arguments of that atan2,
+
+        k^2 = cos^2((i1 - i2) / 2) cos^2(d_raan / 2) + cos^2((i1 + i2) / 2) sin^2(d_raan / 2),
+
+    which equals (1 + cos gamma) / 2, gamma being the angle between the orbit
+    normals, but is a sum of squares: it does not lose precision as k -> 0, where
+    the orbits are nearly the same plane traversed in opposite directions (every
+    pass is a head-on collision). The textbook form cancels there and, in float32,
+    reported separations of up to 3.4 km for pairs that collide.
+
+    When both atan2 arguments vanish (an equatorial prograde orbit against an
+    equatorial retrograde one) phi is arbitrary but k = 0, so the result is 0.
 
     Accurate in float32 at small separations: sin(alpha / 2) ~ alpha / 2 keeps full
     relative precision, unlike cos(alpha) ~ 1 - alpha^2 / 2.
     """
     d_raan, d_m0, i1, i2 = (jnp.asarray(x) for x in (d_raan, d_m0, i1, i2))
     half = d_raan / 2.0
-    phi = jnp.arctan2(
-        -jnp.sin(half) * jnp.cos((i1 + i2) / 2.0),
-        jnp.cos(half) * jnp.cos((i1 - i2) / 2.0),
-    )
+    y = -jnp.sin(half) * jnp.cos((i1 + i2) / 2.0)
+    x = jnp.cos(half) * jnp.cos((i1 - i2) / 2.0)
+    phi = jnp.arctan2(y, x)
+    k = jnp.minimum(jnp.hypot(x, y), 1.0)
     d_f = d_m0 - 2.0 * phi
-    k2 = (1.0 + jnp.cos(i1) * jnp.cos(i2) + jnp.sin(i1) * jnp.sin(i2) * jnp.cos(d_raan)) / 2.0
-    k = jnp.sqrt(jnp.clip(k2, 0.0, 1.0))
     s = jnp.clip(k * jnp.sin(d_f / 2.0), -1.0, 1.0)
     return 2.0 * jnp.abs(jnp.arcsin(s))
 
@@ -86,8 +93,10 @@ def alpha_min_acos(d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: ArrayL
 
     Exact in exact arithmetic, but ill-conditioned for small alpha: acos(1 - x)
     ~ sqrt(2x), so a rounding error eps in the argument becomes ~sqrt(2 eps) in
-    the angle. In float32 every separation below ~3.5e-4 rad (~2.4 km at 550 km
-    altitude) collapses to 0. Kept for cross-checking and for the numerics study.
+    the angle. In float32 separations of a few kilometres at 550 km altitude
+    collapse to 0 (measured: below 1.6 km in the same plane, below 2.9 km for
+    crossing planes; results/numerics.csv). Kept for cross-checking and for the
+    numerics study.
     """
     d_raan, d_m0, i1, i2 = (jnp.asarray(x) for x in (d_raan, d_m0, i1, i2))
     a, b, c, d = _abcd(d_raan, d_m0, i1, i2)
@@ -101,10 +110,11 @@ def alpha_min_asin_np(
     """NumPy twin of `alpha_min_asin`, line for line. The benchmark baseline."""
     d_raan, d_m0, i1, i2 = (np.asarray(x) for x in (d_raan, d_m0, i1, i2))
     half = d_raan / 2.0
-    phi = np.arctan2(-np.sin(half) * np.cos((i1 + i2) / 2.0), np.cos(half) * np.cos((i1 - i2) / 2.0))
+    y = -np.sin(half) * np.cos((i1 + i2) / 2.0)
+    x = np.cos(half) * np.cos((i1 - i2) / 2.0)
+    phi = np.arctan2(y, x)
+    k = np.minimum(np.hypot(x, y), 1.0)
     d_f = d_m0 - 2.0 * phi
-    k2 = (1.0 + np.cos(i1) * np.cos(i2) + np.sin(i1) * np.sin(i2) * np.cos(d_raan)) / 2.0
-    k = np.sqrt(np.clip(k2, 0.0, 1.0))
     s = np.clip(k * np.sin(d_f / 2.0), -1.0, 1.0)
     out: NDArray[np.floating] = 2.0 * np.abs(np.arcsin(s))
     return out

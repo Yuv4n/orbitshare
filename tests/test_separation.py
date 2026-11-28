@@ -74,3 +74,61 @@ def _dot_product_form(d_raan: float, d_m0: float, i1: float, i2: float) -> float
 def test_matches_dot_product_derivation(d_raan: float, d_m0: float, i1: float, i2: float) -> None:
     got = float(alpha_min_asin(jnp.asarray(d_raan), jnp.asarray(d_m0), i1, i2))
     np.testing.assert_allclose(got, _dot_product_form(d_raan, d_m0, i1, i2), atol=1e-6)
+
+
+def test_head_on_planes_float32() -> None:
+    """Same plane traversed in opposite directions: every pair collides head-on.
+
+    k^2 = (1 + cos gamma) / 2 cancels to rounding noise here, and its square root
+    turned that noise into separations of kilometres in float32. The hypot form
+    keeps it below a few metres at 550 km.
+    """
+    rng = np.random.default_rng(0)
+    i1 = rng.uniform(0.2, 1.4, 2000)
+    d_m0 = rng.uniform(-3.0, 3.0, 2000)
+    radius = 6_378_137.0 + 550e3
+    for dtype, limit_m in ((np.float32, 5.0), (np.float64, 1e-3)):
+        a = alpha_min_asin(
+            jnp.full(2000, math.pi, dtype=dtype),
+            jnp.asarray(d_m0, dtype=dtype),
+            jnp.asarray(i1, dtype=dtype),
+            jnp.asarray(math.pi - i1, dtype=dtype),
+        )
+        assert float(jnp.max(2.0 * radius * jnp.sin(a / 2.0))) < limit_m
+
+
+def test_equatorial_prograde_against_retrograde_collides() -> None:
+    """Both atan2 arguments vanish; k = 0 must still give a collision."""
+    assert float(alpha_min_asin(0.7, 1.9, 0.0, math.pi)) < 1e-12
+
+
+def _bruteforce(d_raan: float, d_m0: float, i1: float, i2: float, steps: int = 4000) -> float:
+    """Smallest angle between the satellites over one period, from rotation matrices alone."""
+
+    def rot_z(a: float) -> np.ndarray:
+        c, s = math.cos(a), math.sin(a)
+        return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+    def rot_x(a: float) -> np.ndarray:
+        c, s = math.cos(a), math.sin(a)
+        return np.array([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
+
+    t = np.linspace(0.0, 2.0 * math.pi, steps, endpoint=False)
+    circle = np.stack([np.cos(t), np.sin(t), np.zeros_like(t)], axis=1)
+    r1 = (circle @ rot_x(i1).T) @ rot_z(d_raan).T
+    shifted = np.stack([np.cos(t - d_m0), np.sin(t - d_m0), np.zeros_like(t)], axis=1)
+    r2 = shifted @ rot_x(i2).T
+    ang = np.arctan2(np.linalg.norm(np.cross(r1, r2), axis=1), np.sum(r1 * r2, axis=1))
+    return float(ang.min())
+
+
+def test_matches_rotation_matrix_bruteforce_for_unwrapped_angles() -> None:
+    """Angles outside [-pi, pi] exercise the atan2 branch (cos(d_raan / 2) < 0)."""
+    rng = np.random.default_rng(1)
+    for _ in range(40):
+        d_raan, d_m0 = rng.uniform(-9.0, 9.0, 2)
+        i1, i2 = rng.uniform(0.0, math.pi, 2)
+        got = float(alpha_min_asin(d_raan, d_m0, i1, i2))
+        # grid minimum overshoots the true minimum by at most (h v)^2 / 2: use a loose bound
+        assert _bruteforce(d_raan, d_m0, i1, i2) - got < 2e-3
+        assert got <= _bruteforce(d_raan, d_m0, i1, i2) + 1e-12

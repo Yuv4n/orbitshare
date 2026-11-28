@@ -102,8 +102,10 @@ def elements_from_states(state: NDArray) -> tuple[NDArray, NDArray, NDArray]:
 def alpha_np(d_raan: NDArray, d_m0: NDArray, i1: NDArray, i2: NDArray) -> NDArray:
     """Closed-form minimum separation (half-angle form), NumPy, so Colab needs no JAX."""
     half = d_raan / 2.0
-    phi = np.arctan2(-np.sin(half) * np.cos((i1 + i2) / 2.0), np.cos(half) * np.cos((i1 - i2) / 2.0))
-    k = np.sqrt(np.clip((1 + np.cos(i1) * np.cos(i2) + np.sin(i1) * np.sin(i2) * np.cos(d_raan)) / 2, 0, 1))
+    y = -np.sin(half) * np.cos((i1 + i2) / 2.0)
+    x = np.cos(half) * np.cos((i1 - i2) / 2.0)
+    phi = np.arctan2(y, x)
+    k = np.minimum(np.hypot(x, y), 1.0)
     out: NDArray = 2.0 * np.abs(np.arcsin(np.clip(k * np.sin((d_m0 - 2.0 * phi) / 2.0), -1, 1)))
     return out
 
