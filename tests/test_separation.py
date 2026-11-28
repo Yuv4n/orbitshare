@@ -60,10 +60,12 @@ def test_broadcasts() -> None:
 
 def _dot_product_form(d_raan: float, d_m0: float, i1: float, i2: float) -> float:
     """Third, independent implementation: build the rotated plane vectors and take dot products."""
+
     def basis(raan: float, inc: float, m: float) -> tuple[np.ndarray, np.ndarray]:
         p = np.array([math.cos(raan), math.sin(raan), 0.0])
         q = np.array([-math.sin(raan) * math.cos(inc), math.cos(raan) * math.cos(inc), math.sin(inc)])
         return math.cos(m) * p + math.sin(m) * q, -math.sin(m) * p + math.cos(m) * q
+
     p1, q1 = basis(d_raan, i1, d_m0)
     p2, q2 = basis(0.0, i2, 0.0)
     a, b, c, d = p1 @ p2, q1 @ p2, p1 @ q2, q1 @ q2

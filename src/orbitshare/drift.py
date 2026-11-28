@@ -14,12 +14,15 @@ from orbitshare.constants import J2, MU_EARTH, R_EARTH
 
 
 def mean_motion(a: float) -> float:
-    """Keplerian mean motion n = sqrt(mu / a^3), rad/s."""
+    """Keplerian mean motion n = sqrt(mu / a^3) in rad/s, for a semi-major axis `a` in metres."""
     return math.sqrt(MU_EARTH / a**3)
 
 
 def nodal_rate(a: float, inc: float, e: float = 0.0) -> float:
-    """RAAN rate (rad/s):  dOmega/dt = -(3/2) n J2 (R / p)^2 cos i,  p = a (1 - e^2)."""
+    """Secular RAAN rate (rad/s):  dOmega/dt = -(3/2) n J2 (R / p)^2 cos i,  p = a (1 - e^2).
+
+    `a` (m) is the semi-major axis, `inc` (rad) the inclination. First order in J2, mean elements, small e.
+    """
     p = a * (1.0 - e**2)
     return -1.5 * mean_motion(a) * J2 * (R_EARTH / p) ** 2 * math.cos(inc)
 
@@ -38,7 +41,8 @@ def argument_of_latitude_rate(a: float, inc: float, e: float = 0.0) -> float:
 
 
 def relative_drift(a: float, inc1: float, inc2: float) -> tuple[float, float]:
-    """(d_raan_rate, d_u_rate) of inclination 1 relative to inclination 2, rad/s."""
+    """(d_raan_rate, d_u_rate) in rad/s of an orbit at inclination `inc1` relative to one at `inc2`, both circular with
+    semi-major axis `a` (m) and inclinations in rad. First order in J2, mean elements."""
     return (
         nodal_rate(a, inc1) - nodal_rate(a, inc2),
         argument_of_latitude_rate(a, inc1) - argument_of_latitude_rate(a, inc2),

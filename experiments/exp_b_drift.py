@@ -50,7 +50,13 @@ def circular_states(radius: float, raan: NDArray, u: NDArray, inc: NDArray) -> N
 
 
 def mean_element_states(
-    radius: float, raan: NDArray, u: NDArray, inc: NDArray, dyn: object, ct: float, iterations: int = 2,
+    radius: float,
+    raan: NDArray,
+    u: NDArray,
+    inc: NDArray,
+    dyn: object,
+    ct: float,
+    iterations: int = 2,
     samples: int = 128,
 ) -> NDArray:
     """Circular initial states whose MEAN semi-major axis equals `radius`.
@@ -134,8 +140,16 @@ def load_configuration(rule: str) -> tuple[NDArray, NDArray, NDArray, int]:
     return data["raan"], data["m0"], data["inc"], int(data["n_operator"])
 
 
-def run(rule: str, radius: float, days: float, model: str, threshold: float, ct: float, init: str = "mean",
-        bin_hours: float = 24.0) -> Path:
+def run(
+    rule: str,
+    radius: float,
+    days: float,
+    model: str,
+    threshold: float,
+    ct: float,
+    init: str = "mean",
+    bin_hours: float = 24.0,
+) -> Path:
     import cascade as csc
 
     raan0, u0, inc, n_op = load_configuration(rule)
@@ -159,7 +173,7 @@ def run(rule: str, radius: float, days: float, model: str, threshold: float, ct:
     n_mean = np.sqrt(MU / radius**3)
     prev_raan, prev_u = raan0.copy(), u0.copy()
     cum_raan = np.zeros_like(raan0)  # unwrapped RAAN change per satellite
-    cum_u = np.zeros_like(u0)        # unwrapped (u - n t) change per satellite
+    cum_u = np.zeros_like(u0)  # unwrapped (u - n t) change per satellite
     for step in range(1, int(round(days * 24 / bin_hours)) + 1):
         t0 = time.perf_counter()
         outcome = sim.propagate_until(step * dt)
@@ -174,26 +188,31 @@ def run(rule: str, radius: float, days: float, model: str, threshold: float, ct:
         cum_raan += wrap(raan - prev_raan)
         cum_u += wrap(u - prev_u - n_mean * dt)
         prev_raan, prev_u = raan, u
-        rows.append({
-            "hour": step * bin_hours,
-            "seconds": time.perf_counter() - t0,
-            "intra_events": int((kind == 0).sum()),
-            "inter_events": int((kind == 1).sum()),
-            "background_events": int((kind == 2).sum()),
-            "intra_pairs": len(pairs[0]),
-            "inter_pairs": len(pairs[1]),
-            "background_pairs": len(pairs[2]),
-            "min_dist_km": float(c["dist"].min()) / 1e3 if len(c) else float("nan"),
-            "raan_change_op_deg": float(np.degrees(cum_raan[:n_op].mean())),
-            "raan_change_bg_deg": float(np.degrees(cum_raan[n_op:].mean())),
-            "u_extra_op_deg": float(np.degrees(cum_u[:n_op].mean())),
-            "u_extra_bg_deg": float(np.degrees(cum_u[n_op:].mean())),
-            "radius_spread_km": float(np.ptp(np.linalg.norm(st[:, :3], axis=1))) / 1e3,
-            **analytic_screen(raan, u, inc_now, n_op, radius, threshold),
-        })
+        rows.append(
+            {
+                "hour": step * bin_hours,
+                "seconds": time.perf_counter() - t0,
+                "intra_events": int((kind == 0).sum()),
+                "inter_events": int((kind == 1).sum()),
+                "background_events": int((kind == 2).sum()),
+                "intra_pairs": len(pairs[0]),
+                "inter_pairs": len(pairs[1]),
+                "background_pairs": len(pairs[2]),
+                "min_dist_km": float(c["dist"].min()) / 1e3 if len(c) else float("nan"),
+                "raan_change_op_deg": float(np.degrees(cum_raan[:n_op].mean())),
+                "raan_change_bg_deg": float(np.degrees(cum_raan[n_op:].mean())),
+                "u_extra_op_deg": float(np.degrees(cum_u[:n_op].mean())),
+                "u_extra_bg_deg": float(np.degrees(cum_u[n_op:].mean())),
+                "radius_spread_km": float(np.ptp(np.linalg.norm(st[:, :3], axis=1))) / 1e3,
+                **analytic_screen(raan, u, inc_now, n_op, radius, threshold),
+            }
+        )
         sim.reset_conjunctions()
-        print(f"{rule} {model} hour {step * bin_hours:g}: inter pairs {rows[-1]['inter_pairs']}, "
-              f"intra pairs {rows[-1]['intra_pairs']}, {rows[-1]['seconds']:.0f}s", flush=True)
+        print(
+            f"{rule} {model} hour {step * bin_hours:g}: inter pairs {rows[-1]['inter_pairs']}, "
+            f"intra pairs {rows[-1]['intra_pairs']}, {rows[-1]['seconds']:.0f}s",
+            flush=True,
+        )
 
     fields = list(rows[-1])
     with out.open("w", newline="") as f:
@@ -212,8 +231,12 @@ def main() -> None:
     p.add_argument("--model", choices=["j2", "full"], default="j2")
     p.add_argument("--threshold-m", type=float, default=5000.0)
     p.add_argument("--ct", type=float, default=135.0)
-    p.add_argument("--init", choices=["mean", "osculating"], default="mean",
-                   help="mean: equal mean semi-major axis (default); osculating: equal starting radius")
+    p.add_argument(
+        "--init",
+        choices=["mean", "osculating"],
+        default="mean",
+        help="mean: equal mean semi-major axis (default); osculating: equal starting radius",
+    )
     a = p.parse_args()
     rules = ["walker", "random", "kronecker", "halton", "greedy_maximin"] if a.rule == "all" else [a.rule]
     for rule in rules:

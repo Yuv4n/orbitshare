@@ -46,8 +46,15 @@ def random_angle_sweep(radius: float, i1: float, i2: float, n: int = 200_000) ->
     for form, fn in (("asin", alpha_min_asin), ("acos", alpha_min_acos)):
         got32 = fn(jnp.asarray(d_raan, jnp.float32), jnp.asarray(d_m0, jnp.float32), jnp.float32(i1), jnp.float32(i2))
         err = np.abs(2 * radius * np.sin(np.asarray(got32, dtype=np.float64) / 2) - ref)
-        rows.append({"form": form, "dtype": "float32", "samples": n, "max_abs_error_m": float(err.max()),
-                     "p99.9_abs_error_m": float(np.quantile(err, 0.999))})
+        rows.append(
+            {
+                "form": form,
+                "dtype": "float32",
+                "samples": n,
+                "max_abs_error_m": float(err.max()),
+                "p99.9_abs_error_m": float(np.quantile(err, 0.999)),
+            }
+        )
     return rows
 
 
@@ -69,10 +76,16 @@ def main() -> None:
                 for dtype in (jnp.float32, jnp.float64):
                     got = float(fn(dtype(d_o), dtype(d_m), dtype(i1), dtype(i2)))
                     got_m = 2 * radius * np.sin(got / 2)
-                    rows.append({
-                        "geometry": geometry, "form": form, "dtype": np.dtype(dtype).name,
-                        "true_m": ref_m, "computed_m": got_m, "abs_error_m": abs(got_m - ref_m),
-                    })
+                    rows.append(
+                        {
+                            "geometry": geometry,
+                            "form": form,
+                            "dtype": np.dtype(dtype).name,
+                            "true_m": ref_m,
+                            "computed_m": got_m,
+                            "abs_error_m": abs(got_m - ref_m),
+                        }
+                    )
     RESULTS.mkdir(exist_ok=True)
     with (RESULTS / "numerics.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -88,8 +101,11 @@ def main() -> None:
     for geometry in ("same_plane", "crossing"):
         for form in ("asin", "acos"):
             for dt in ("float32", "float64"):
-                errs = [r["abs_error_m"] for r in rows
-                        if r["geometry"] == geometry and r["form"] == form and r["dtype"] == dt]
+                errs = [
+                    r["abs_error_m"]
+                    for r in rows
+                    if r["geometry"] == geometry and r["form"] == form and r["dtype"] == dt
+                ]
                 print(f"{geometry:10s} {form} {dt}: max error {max(errs):.3g} m")
 
 

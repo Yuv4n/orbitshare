@@ -55,14 +55,21 @@ def main() -> None:
                 raan, m0 = rules.greedy_maximin(jax.random.PRNGKey(seed), n, inc, bg, k, pool, strategy)
                 raan.block_until_ready()
                 dt = time.perf_counter() - t0
-                row = {"strategy": strategy, "pool": pool, "pool_size": k, "seed": seed, "seconds": dt,
-                       **evaluate(raan, m0, s, bg)}
+                row = {
+                    "strategy": strategy,
+                    "pool": pool,
+                    "pool_size": k,
+                    "seed": seed,
+                    "seconds": dt,
+                    **evaluate(raan, m0, s, bg),
+                }
                 if w is None:
                     w = csv.DictWriter(f, fieldnames=list(row))
                     w.writeheader()
                 w.writerow(row)
                 f.flush()
                 print(row)
+
 
 if __name__ == "__main__":
     main()

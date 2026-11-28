@@ -21,20 +21,22 @@ Array = jax.Array
 
 @jax.jit
 def pairwise_alpha(raan: Array, m0: Array, inc: Array) -> Array:
-    """(N, N) matrix of minimum separations (rad). Diagonal set to +inf."""
-    a = alpha_min_asin(
-        raan[:, None] - raan[None, :], m0[:, None] - m0[None, :], inc[:, None], inc[None, :]
-    )
+    """(N, N) matrix of minimum separations (rad). Diagonal set to +inf.
+
+    `raan`, `m0`, `inc` are length-N arrays in rad (node, argument of latitude at epoch, inclination).
+    All satellites are circular and at one radius. Memory is 8 N^2 bytes in float64.
+    """
+    a = alpha_min_asin(raan[:, None] - raan[None, :], m0[:, None] - m0[None, :], inc[:, None], inc[None, :])
     return jnp.where(jnp.eye(raan.shape[0], dtype=bool), jnp.inf, a)
 
 
 def min_separation(raan: Array, m0: Array, inc: Array) -> Array:
-    """Smallest separation over all distinct pairs (scalar, rad)."""
+    """Smallest separation over all distinct pairs (scalar, rad). Arguments as for `pairwise_alpha`."""
     return jnp.min(pairwise_alpha(raan, m0, inc))
 
 
 def count_below(alpha_matrix: Array, threshold_angle: float) -> Array:
-    """Number of distinct pairs (i < j) with separation below the threshold."""
+    """Number of distinct pairs (i < j) of an (N, N) matrix of separations (rad) below `threshold_angle` (rad)."""
     upper = jnp.triu(alpha_matrix < threshold_angle, k=1)
     return jnp.sum(upper)
 

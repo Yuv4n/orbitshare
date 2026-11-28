@@ -85,8 +85,16 @@ def main() -> None:
             for angle in (screen, thr)
         ]
         own, cross = separations_km(raan, m0, s, bg)
-        rows.append({"rule": rule, "own_clearance_km": float("nan"), "own_min_km": own, "cross_min_km": cross,
-                     "fill_seconds": float("nan"), **summary(*score)})
+        rows.append(
+            {
+                "rule": rule,
+                "own_clearance_km": float("nan"),
+                "own_min_km": own,
+                "cross_min_km": cross,
+                "fill_seconds": float("nan"),
+                **summary(*score),
+            }
+        )
         print(rows[-1], flush=True)
 
     key = jax.random.PRNGKey(0)
@@ -108,8 +116,16 @@ def main() -> None:
         plain = timeaware.first_conjunction_times(raan, m0, inc, bg.raan, bg.m0, bg.inc, s.radius, thr, horizon)
         own, cross = separations_km(raan_np, m0_np, s, bg)
         label = f"time_aware_{clearance / 1e3:g}km"
-        rows.append({"rule": label, "own_clearance_km": clearance / 1e3, "own_min_km": own, "cross_min_km": cross,
-                     "fill_seconds": seconds, **summary(tau, plain)})
+        rows.append(
+            {
+                "rule": label,
+                "own_clearance_km": clearance / 1e3,
+                "own_min_km": own,
+                "cross_min_km": cross,
+                "fill_seconds": seconds,
+                **summary(tau, plain),
+            }
+        )
         save_configuration(RESULTS / f"config_{label}.npz", raan, m0, s, bg)
         print(rows[-1], flush=True)
 

@@ -14,6 +14,8 @@ DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "scenario.tom
 
 @dataclass(frozen=True)
 class Background:
+    """The existing operator: a Walker constellation (inclination in rad)."""
+
     inclination: float  # rad
     total: int
     planes: int
@@ -22,6 +24,8 @@ class Background:
 
 @dataclass(frozen=True)
 class Operator:
+    """The operator being deployed (inclination in rad)."""
+
     inclination: float  # rad
     n_max: int
     record_every: int
@@ -29,6 +33,8 @@ class Operator:
 
 @dataclass(frozen=True)
 class Collision:
+    """Assumed uncertainty and hard-body radius for collision probabilities, in metres."""
+
     hbr: float  # m, combined hard-body radius
     sigma: float  # m, combined 1-sigma position uncertainty, isotropic (assumed)
     pc_action: float  # per-encounter probability above which action is normally taken
@@ -37,12 +43,16 @@ class Collision:
 
 @dataclass(frozen=True)
 class Shells:
+    """Experiment C: radial gaps (m) and duration (days)."""
+
     gaps: tuple[float, ...]  # m, operator shell above the background shell
     days: float
 
 
 @dataclass(frozen=True)
 class TimeAware:
+    """Experiment D: horizon (s), screening margin (m), own clearances (m) and calibration margins (m)."""
+
     horizon: float  # s
     screening_margin: float  # m added to the threshold when predicting conjunctions (J2 short-period terms)
     own_clearances: tuple[float, ...]  # m of closest approach within the operator's own constellation
@@ -51,6 +61,8 @@ class TimeAware:
 
 @dataclass(frozen=True)
 class Scenario:
+    """One experiment scenario: shell radius (m), threshold (m) and the sections above, in SI units."""
+
     radius: float  # m, orbit radius of the shell
     threshold: float  # m
     background: Background
@@ -82,6 +94,7 @@ class Scenario:
 
 
 def load(path: Path = DEFAULT_CONFIG) -> Scenario:
+    """Read a scenario TOML file. Angles are converted to radians and lengths to metres."""
     with path.open("rb") as f:
         cfg = tomllib.load(f)
     bg, op = cfg["background"], cfg["operator"]

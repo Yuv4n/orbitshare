@@ -74,8 +74,13 @@ def test_closed_form_predicts_cascade_closest_approach() -> None:
     raan = np.array([0.0, -d_raan])
     u = np.array([1e-9, 1e-9 - d_m0])
     dyn = csc.dynamics.simple_earth(**J2_ONLY)
-    sim = csc.sim(mean_element_states(RADIUS, raan, u, inc, dyn, 135.0), 135.0, dyn=dyn,
-                  conj_thresh=50_000.0, min_coll_radius=float("inf"))
+    sim = csc.sim(
+        mean_element_states(RADIUS, raan, u, inc, dyn, 135.0),
+        135.0,
+        dyn=dyn,
+        conj_thresh=50_000.0,
+        min_coll_radius=float("inf"),
+    )
     sim.propagate_until(86400.0)
     predicted = 2 * RADIUS * math.sin(alpha_min_asin_np(raan[0] - raan[1], u[0] - u[1], inc[0], inc[1]) / 2)
     measured = float(sim.conjunctions["dist"].min())
@@ -103,8 +108,13 @@ def test_drifting_pair_crosses_when_the_secular_model_says() -> None:
     u = np.array([d_m00, 0.0]) + 1e-9
     inc = np.array([inc_op, inc_bg])
     dyn = csc.dynamics.simple_earth(**J2_ONLY)
-    sim = csc.sim(mean_element_states(RADIUS, raan, u, inc, dyn, 135.0), 135.0, dyn=dyn,
-                  conj_thresh=60_000.0, min_coll_radius=float("inf"))
+    sim = csc.sim(
+        mean_element_states(RADIUS, raan, u, inc, dyn, 135.0),
+        135.0,
+        dyn=dyn,
+        conj_thresh=60_000.0,
+        min_coll_radius=float("inf"),
+    )
     sim.propagate_until(16 * 3600.0)
     c = sim.conjunctions
     assert len(c) > 0

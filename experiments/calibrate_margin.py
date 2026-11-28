@@ -44,8 +44,17 @@ def main() -> None:
         screen = s.chord_angle(s.threshold + margin)
         step = timeaware.time_step(s.radius, inc, np.asarray(bg.inc), screen)
         raan, m0, tau = timeaware.greedy_time_aware(
-            key, s.operator.n_max, inc, bg.raan, bg.m0, bg.inc, s.radius, screen, horizon,
-            s.chord_angle(1e3 * a.clearance_km), s.pool_size,
+            key,
+            s.operator.n_max,
+            inc,
+            bg.raan,
+            bg.m0,
+            bg.inc,
+            s.radius,
+            screen,
+            horizon,
+            s.chord_angle(1e3 * a.clearance_km),
+            s.pool_size,
         )
         config = (
             np.concatenate([np.asarray(raan), np.asarray(bg.raan)]),
@@ -53,10 +62,13 @@ def main() -> None:
             np.concatenate([np.full(len(raan), inc), np.asarray(bg.inc)]),
             len(raan),
         )
-        measured = first_times("calibration", s.radius, a.hours, 60.0 * a.step_minutes, s.threshold,
-                               s.collisional_timestep, config)
+        measured = first_times(
+            "calibration", s.radius, a.hours, 60.0 * a.step_minutes, s.threshold, s.collisional_timestep, config
+        )
         row = {
-            "margin_km": margin / 1e3, "own_clearance_km": a.clearance_km, "grid_step_h": step / 3600.0,
+            "margin_km": margin / 1e3,
+            "own_clearance_km": a.clearance_km,
+            "grid_step_h": step / 3600.0,
             "predicted_first_h": float(tau.min() / 3600.0),
             "cascade_first_inter_h": measured["inter_cascade_first_h"],
             "cascade_first_intra_h": measured["intra_cascade_first_h"],

@@ -42,8 +42,14 @@ def main() -> None:
         for phasing in range(bg_cfg.planes):
             r, m = rules.walker(bg_cfg.total, bg_cfg.planes, phasing)
             a = screen.pairwise_alpha(r, m, inc_bg)
-            w.writerow([bg_cfg.planes, phasing, float(miss_distance(jnp.min(a), s.radius)) / 1e3,
-                        int(screen.count_below(a, s.threshold_angle))])
+            w.writerow(
+                [
+                    bg_cfg.planes,
+                    phasing,
+                    float(miss_distance(jnp.min(a), s.radius)) / 1e3,
+                    int(screen.count_below(a, s.threshold_angle)),
+                ]
+            )
 
     bg = background(s)
     t = s.operator.n_max
@@ -54,14 +60,16 @@ def main() -> None:
             r, m = rules.walker(t, planes, phasing)
             own = screen.pairwise_alpha(r, m, inc_op)
             cross = screen.candidate_scores(r, m, inc_op, bg.raan, bg.m0, bg.inc)
-            rows.append({
-                "planes": planes,
-                "phasing": phasing,
-                "own_min_km": float(miss_distance(jnp.min(own), s.radius)) / 1e3,
-                "own_pairs_below": int(screen.count_below(own, s.threshold_angle)),
-                "cross_min_km": float(miss_distance(jnp.min(cross), s.radius)) / 1e3,
-                "cross_sats_below": int(jnp.sum(cross < s.threshold_angle)),
-            })
+            rows.append(
+                {
+                    "planes": planes,
+                    "phasing": phasing,
+                    "own_min_km": float(miss_distance(jnp.min(own), s.radius)) / 1e3,
+                    "own_pairs_below": int(screen.count_below(own, s.threshold_angle)),
+                    "cross_min_km": float(miss_distance(jnp.min(cross), s.radius)) / 1e3,
+                    "cross_sats_below": int(jnp.sum(cross < s.threshold_angle)),
+                }
+            )
         print(f"P={planes} done")
     with (RESULTS / "walker_search.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))

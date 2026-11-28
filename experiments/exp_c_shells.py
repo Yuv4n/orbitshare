@@ -51,9 +51,19 @@ def build_states(gap: float, radius: float, dyn: object, ct: float, rule: str) -
     return np.vstack([op, bg]), n_op
 
 
-def run(gap: float, radius: float, days: int, detect: float, threshold: float, ct: float, rule: str,
-        sample_s: float, sigma: float, hbr: float, extra_sigmas: tuple[float, ...] = ()
-        ) -> tuple[list[dict[str, float]], dict[str, float]]:
+def run(
+    gap: float,
+    radius: float,
+    days: int,
+    detect: float,
+    threshold: float,
+    ct: float,
+    rule: str,
+    sample_s: float,
+    sigma: float,
+    hbr: float,
+    extra_sigmas: tuple[float, ...] = (),
+) -> tuple[list[dict[str, float]], dict[str, float]]:
     import cascade as csc
 
     dyn = csc.dynamics.simple_earth(J2=True, J3=False, J4=False, C22S22=False, drag=False)
@@ -94,24 +104,37 @@ def run(gap: float, radius: float, days: int, detect: float, threshold: float, c
             pc_sg = np.asarray(pc_isotropic(dist, sg, hbr))
             extra[("inter", sg)] += float(pc_sg[inter].sum())
             extra[("intra", sg)] += float(pc_sg[intra].sum())
-        rows.append({
-            "gap_km": gap / 1e3, "day": day,
-            "inter_pairs": len(inter_pairs), "inter_events": int((inter & close).sum()),
-            "intra_pairs": len(intra_pairs), "intra_events": int((intra & close).sum()),
-            "min_inter_km": float(dist[inter].min()) / 1e3 if inter.any() else float("nan"),
-            "radial_clearance_km": clearance / 1e3,
-            "detected_inter_events": int(inter.sum()),
-        })
+        rows.append(
+            {
+                "gap_km": gap / 1e3,
+                "day": day,
+                "inter_pairs": len(inter_pairs),
+                "inter_events": int((inter & close).sum()),
+                "intra_pairs": len(intra_pairs),
+                "intra_events": int((intra & close).sum()),
+                "min_inter_km": float(dist[inter].min()) / 1e3 if inter.any() else float("nan"),
+                "radial_clearance_km": clearance / 1e3,
+                "detected_inter_events": int(inter.sum()),
+            }
+        )
         sim.reset_conjunctions()
-        print(f"gap {gap / 1e3:g} km day {day}: inter pairs {len(inter_pairs)}, intra {len(intra_pairs)}, "
-              f"radial clearance so far {clearance / 1e3:.2f} km", flush=True)
+        print(
+            f"gap {gap / 1e3:g} km day {day}: inter pairs {len(inter_pairs)}, intra {len(intra_pairs)}, "
+            f"radial clearance so far {clearance / 1e3:.2f} km",
+            flush=True,
+        )
     summary = {
-        "gap_km": gap / 1e3, "days": days, "first_inter_h": first_inter,
-        "inter_pairs_total": len(all_inter), "intra_pairs_total": len(all_intra),
+        "gap_km": gap / 1e3,
+        "days": days,
+        "first_inter_h": first_inter,
+        "inter_pairs_total": len(all_inter),
+        "intra_pairs_total": len(all_intra),
         "min_inter_km": totals["min_inter"] / 1e3 if np.isfinite(totals["min_inter"]) else float("nan"),
         "min_radial_clearance_km": clearance / 1e3,
-        "expected_collisions_inter": totals["pc_inter"], "expected_collisions_intra": totals["pc_intra"],
-        "max_pc_inter": totals["pc_inter_max"], "max_pc_intra": totals["pc_intra_max"],
+        "expected_collisions_inter": totals["pc_inter"],
+        "expected_collisions_intra": totals["pc_intra"],
+        "max_pc_inter": totals["pc_inter_max"],
+        "max_pc_intra": totals["pc_intra_max"],
     }
     for (kind, sg), value in extra.items():
         summary[f"expected_collisions_{kind}_sigma{sg:g}"] = value
@@ -131,8 +154,18 @@ def main() -> None:
     a = p.parse_args()
     all_rows, summaries = [], []
     for gap_km in a.gaps_km:
-        rows, summary = run(1e3 * gap_km, s.radius, a.days, 1e3 * a.detect_km, s.threshold, a.ct, a.rule,
-                            60.0 * a.sample_minutes, s.collision.sigma, s.collision.hbr)
+        rows, summary = run(
+            1e3 * gap_km,
+            s.radius,
+            a.days,
+            1e3 * a.detect_km,
+            s.threshold,
+            a.ct,
+            a.rule,
+            60.0 * a.sample_minutes,
+            s.collision.sigma,
+            s.collision.hbr,
+        )
         all_rows += rows
         summaries.append(summary)
         print(summary, flush=True)
@@ -141,7 +174,6 @@ def main() -> None:
             w = csv.DictWriter(f, fieldnames=list(data[0]))
             w.writeheader()
             w.writerows(data)
-
 
 
 if __name__ == "__main__":

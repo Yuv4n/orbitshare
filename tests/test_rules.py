@@ -70,8 +70,12 @@ def _bruteforce_greedy(cr, cm, inc, bg: rules.Population, n: int):  # type: igno
     used: set[int] = set()
     out = []
     for _ in range(n):
-        a = alpha_min_asin_np(np.asarray(cr)[:, None] - np.array(pr)[None, :],
-                              np.asarray(cm)[:, None] - np.array(pm)[None, :], inc, np.array(pi)[None, :])
+        a = alpha_min_asin_np(
+            np.asarray(cr)[:, None] - np.array(pr)[None, :],
+            np.asarray(cm)[:, None] - np.array(pm)[None, :],
+            inc,
+            np.array(pi)[None, :],
+        )
         score = a.min(axis=1)
         score[list(used)] = -np.inf
         best = int(np.argmax(score))
@@ -101,6 +105,7 @@ def test_both_strategies_beat_random(key: jax.Array, strategy: str) -> None:
     background = rules.Population(bg_raan, bg_m0, jnp.full((60,), 0.925))
     g = rules.greedy_maximin(key, 40, inc, background, 256, "kronecker", strategy)
     r = rules.random_uniform(key, 40)
+
     def score(raan: jax.Array, m0: jax.Array) -> float:
         """Closest approach involving at least one new satellite."""
         incs = jnp.full((40,), inc)

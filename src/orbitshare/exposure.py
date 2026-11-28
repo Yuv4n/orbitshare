@@ -71,7 +71,12 @@ def continuous_phase(d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: Arra
 
 
 def phase_rate(d_raan: ArrayLike, w_raan: ArrayLike, w_u: ArrayLike, i1: ArrayLike, i2: ArrayLike) -> Array:
-    """d(dF)/dt = w_u + w_raan A B / (B^2 cos^2 h + A^2 sin^2 h)."""
+    """Rate of the relative phase dF, in rad/s.
+
+    d(dF)/dt = w_u + w_raan A B / (B^2 cos^2 h + A^2 sin^2 h), with h = d_raan / 2, A = cos((i1 + i2) / 2)
+    and B = cos((i1 - i2) / 2). `d_raan`, `i1`, `i2` in rad; `w_raan`, `w_u` (secular relative rates) in rad/s.
+    Valid for equal-radius circular orbits at the node difference `d_raan`.
+    """
     a, b = _ab(i1, i2)
     h = jnp.asarray(d_raan) / 2.0
     return jnp.asarray(w_u) + jnp.asarray(w_raan) * a * b / (b**2 * jnp.cos(h) ** 2 + a**2 * jnp.sin(h) ** 2)

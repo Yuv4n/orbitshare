@@ -60,7 +60,11 @@ def pc_small_hbr(m_x: ArrayLike, m_z: ArrayLike, sigma_x: ArrayLike, sigma_z: Ar
 
 
 def pc_isotropic(miss: ArrayLike, sigma: ArrayLike, hbr: ArrayLike) -> Array:
-    """`pc_small_hbr` with equal standard deviations in both axes: miss distance `miss`."""
+    """`pc_small_hbr` with equal standard deviations in both axes.
+
+    `miss` (miss distance), `sigma` (1-sigma position uncertainty) and `hbr` (combined hard-body radius)
+    in metres. Valid when `hbr` is under about a third of `sigma`; returns a probability in [0, 1].
+    """
     return pc_small_hbr(miss, 0.0, sigma, sigma, hbr)
 
 
@@ -129,7 +133,7 @@ def effective_sigma(sigma: ArrayLike, model_sigma: ArrayLike) -> Array:
 
 
 def orbital_period(radius: float) -> float:
-    """Period (s) of a circular Keplerian orbit of this radius."""
+    """Period (s) of a circular Keplerian orbit of `radius` (m), two-body motion."""
     return float(2.0 * math.pi * math.sqrt(radius**3 / MU_EARTH))
 
 

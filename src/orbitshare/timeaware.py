@@ -47,6 +47,7 @@ from orbitshare.separation import alpha_min_asin
 
 Array = jax.Array
 
+
 def relative_rates(
     radius: float, inc: float, background_inc: NDArray[np.floating]
 ) -> tuple[NDArray[np.floating], NDArray[np.floating]]:
@@ -162,8 +163,14 @@ def first_conjunction_times(
     alive = np.arange(n)
     raan_np, m0_np = np.asarray(cand_raan), np.asarray(cand_m0)
     consts = (
-        jnp.asarray(inc), bg_raan, bg_m0, jnp.asarray(bg_inc_np), jnp.asarray(w_raan), jnp.asarray(w_u),
-        jnp.asarray(threshold_angle), jnp.asarray(dt),
+        jnp.asarray(inc),
+        bg_raan,
+        bg_m0,
+        jnp.asarray(bg_inc_np),
+        jnp.asarray(w_raan),
+        jnp.asarray(w_u),
+        jnp.asarray(threshold_angle),
+        jnp.asarray(dt),
     )
     for c in range(n_chunks):
         if alive.size == 0:
@@ -239,9 +246,7 @@ def score_pool(
     """A candidate pool (as `rules.greedy_maximin` builds it) and each candidate's time to
     first conjunction with the background in seconds, capped at `horizon`."""
     cand_raan, cand_m0 = _pool(key, pool_size, pool)
-    tau = first_conjunction_times(
-        cand_raan, cand_m0, inc, bg_raan, bg_m0, bg_inc, radius, threshold_angle, horizon, dt
-    )
+    tau = first_conjunction_times(cand_raan, cand_m0, inc, bg_raan, bg_m0, bg_inc, radius, threshold_angle, horizon, dt)
     return cand_raan, cand_m0, tau
 
 
@@ -265,7 +270,12 @@ def select_time_aware(
     # Tie-break weight: far below the smallest score gap between distinct grid times.
     tiebreak = 1e-3 * min(step, horizon) / horizon / math.pi
     out_r, out_m, out_i, valid = _select(
-        cand_raan, cand_m0, jnp.asarray(tau / horizon), jnp.asarray(inc), n, jnp.asarray(own_clearance),
+        cand_raan,
+        cand_m0,
+        jnp.asarray(tau / horizon),
+        jnp.asarray(inc),
+        n,
+        jnp.asarray(own_clearance),
         jnp.asarray(tiebreak),
     )
     if not bool(valid):

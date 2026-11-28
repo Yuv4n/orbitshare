@@ -31,8 +31,11 @@ def prefix_metrics(raan, m0, s, bg) -> list[dict[str, float]]:  # type: ignore[n
     n = raan.shape[0]
     inc_op = jnp.full(n, s.operator.inclination)
     own = np.asarray(screen.pairwise_alpha(raan, m0, inc_op))
-    cross = np.asarray(alpha_min_asin(raan[:, None] - bg.raan[None, :], m0[:, None] - bg.m0[None, :],
-                                      s.operator.inclination, bg.inc[None, :]))
+    cross = np.asarray(
+        alpha_min_asin(
+            raan[:, None] - bg.raan[None, :], m0[:, None] - bg.m0[None, :], s.operator.inclination, bg.inc[None, :]
+        )
+    )
     own_km = 2 * s.radius * np.sin(own / 2) / 1e3
     np.fill_diagonal(own_km, np.inf)  # sin(inf) is nan: restore the diagonal after converting
     cross_km = 2 * s.radius * np.sin(cross / 2) / 1e3
@@ -57,8 +60,7 @@ def main() -> None:
     fields = ["rule", "seed", "n", "own_min_km", "cross_min_km"] + [
         f"{kind}_below_{t:g}km" for t in THRESHOLDS_KM for kind in ("intra", "inter")
     ]
-    with (RESULTS / "exp_a.csv").open("w", newline="") as f, \
-         (RESULTS / "exp_a_timing.csv").open("w", newline="") as g:
+    with (RESULTS / "exp_a.csv").open("w", newline="") as f, (RESULTS / "exp_a_timing.csv").open("w", newline="") as g:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         timing = csv.writer(g)

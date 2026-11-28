@@ -24,13 +24,15 @@ PLASTIC = 1.3247179572447460260
 
 
 class Population(NamedTuple):
+    """Satellites as three equal-length arrays: node `raan`, argument of latitude `m0` and inclination `inc`, in rad."""
+
     raan: Array
     m0: Array
     inc: Array
 
 
 def radical_inverse(k: int, base: int) -> float:
-    """Van der Corput radical inverse: digits of k in `base`, mirrored after the point."""
+    """Van der Corput radical inverse of the integer `k` >= 0 in an integer `base` >= 2: a number in [0, 1)."""
     x, f = 0.0, 1.0 / base
     while k:
         x += f * (k % base)
@@ -64,7 +66,7 @@ def walker(total: int, planes: int, phasing: int) -> tuple[Array, Array]:
 
 
 def random_uniform(key: Array, n: int) -> tuple[Array, Array]:
-    """Uniform on the torus."""
+    """n points uniform on the torus [0, 2 pi)^2, as (raan, m0) in rad. `key` is a JAX PRNG key."""
     k1, k2 = jax.random.split(key)
     return (
         jax.random.uniform(k1, (n,), maxval=TWO_PI),
@@ -73,7 +75,10 @@ def random_uniform(key: Array, n: int) -> tuple[Array, Array]:
 
 
 def kronecker(n: int, shift: tuple[float, float] = (0.0, 0.0)) -> tuple[Array, Array]:
-    """R2 sequence: x_k = frac(shift + k v), v = (1/rho, 1/rho^2), rho the plastic number, k >= 1."""
+    """R2 sequence: x_k = frac(shift + k v), v = (1/rho, 1/rho^2), rho the plastic number, k >= 1.
+
+    Returns (raan, m0) in rad, each in [0, 2 pi). `shift` is in fractions of a turn.
+    """
     k = np.arange(1, n + 1, dtype=np.float64)
     x = np.mod(shift[0] + k / PLASTIC, 1.0)
     y = np.mod(shift[1] + k / PLASTIC**2, 1.0)
@@ -81,7 +86,10 @@ def kronecker(n: int, shift: tuple[float, float] = (0.0, 0.0)) -> tuple[Array, A
 
 
 def halton(n: int, bases: tuple[int, int] = (2, 3), skip: int = 1) -> tuple[Array, Array]:
-    """Halton points in bases (2, 3), scaled by 2 pi. Skips the first point, (0, 0)."""
+    """Halton points in the given bases (default 2, 3) as (raan, m0) in rad, each in [0, 2 pi).
+
+    The first `skip` points of the sequence are skipped (the first is (0, 0)).
+    """
     ks = range(skip, skip + n)
     x = np.array([radical_inverse(k, bases[0]) for k in ks])
     y = np.array([radical_inverse(k, bases[1]) for k in ks])
@@ -140,9 +148,7 @@ def _greedy_incremental(
         a = alpha_min_asin(cr - background.raan[j], cm - background.m0[j], inc, background.inc[j])
         return jnp.minimum(score, a)
 
-    score = jax.lax.fori_loop(
-        0, background.raan.shape[0], against_background, jnp.full(pool_size, jnp.inf)
-    )
+    score = jax.lax.fori_loop(0, background.raan.shape[0], against_background, jnp.full(pool_size, jnp.inf))
 
     def place(k: int, state: tuple[Array, Array, Array]) -> tuple[Array, Array, Array]:
         score, out_r, out_m = state

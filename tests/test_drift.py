@@ -26,6 +26,7 @@ def test_polar_has_no_regression() -> None:
 def test_scenario_relative_drift() -> None:
     """The numbers quoted in the note: 70 deg against 53 deg at 550 km."""
     from orbitshare.drift import relative_drift
+
     d_raan, d_u = relative_drift(R_EARTH + 550e3, math.radians(70.0), math.radians(53.0))
     per_day = 180.0 / math.pi * SECONDS_PER_DAY
     assert d_raan * per_day == pytest.approx(1.94, abs=0.01)

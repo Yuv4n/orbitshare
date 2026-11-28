@@ -62,9 +62,17 @@ def main() -> None:
     r32, m32, i32 = (jnp.asarray(x, dtype=jnp.float32) for x in (raan, u, inc))
     screen.pairwise_alpha(r64, m64, i64).block_until_ready()
     screen.pairwise_alpha(r32, m32, i32).block_until_ready()
-    rows.append(("closed_form_numpy_f64", median_time(
-        lambda: alpha_min_asin_np(raan[:, None] - raan[None, :], u[:, None] - u[None, :], inc[:, None], inc[None, :]),
-        REPEATS)))
+    rows.append(
+        (
+            "closed_form_numpy_f64",
+            median_time(
+                lambda: alpha_min_asin_np(
+                    raan[:, None] - raan[None, :], u[:, None] - u[None, :], inc[:, None], inc[None, :]
+                ),
+                REPEATS,
+            ),
+        )
+    )
     for name, args in (("closed_form_jax_f64", (r64, m64, i64)), ("closed_form_jax_f32", (r32, m32, i32))):
         rows.append((name, median_time(lambda a=args: screen.pairwise_alpha(*a).block_until_ready(), REPEATS)))
 
@@ -76,6 +84,7 @@ def main() -> None:
         def run() -> None:
             kw = {"conj_thresh": 5000.0, "min_coll_radius": float("inf")} if conj else {}
             csc.sim(state, 135.0, dyn=dyn, **kw).propagate_until(period)
+
         return run
 
     one_orbit(True)()  # warm up cascade's JIT

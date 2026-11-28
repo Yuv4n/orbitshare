@@ -104,10 +104,8 @@ def alpha_min_acos(d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: ArrayL
     return jnp.arccos(jnp.clip(x, -1.0, 1.0))
 
 
-def alpha_min_asin_np(
-    d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: ArrayLike
-) -> NDArray[np.floating]:
-    """NumPy twin of `alpha_min_asin`, line for line. The benchmark baseline."""
+def alpha_min_asin_np(d_raan: ArrayLike, d_m0: ArrayLike, i1: ArrayLike, i2: ArrayLike) -> NDArray[np.floating]:
+    """NumPy twin of `alpha_min_asin`, line for line (angles in rad, result in rad). The benchmark baseline."""
     d_raan, d_m0, i1, i2 = (np.asarray(x) for x in (d_raan, d_m0, i1, i2))
     half = d_raan / 2.0
     y = -np.sin(half) * np.cos((i1 + i2) / 2.0)
@@ -121,5 +119,5 @@ def alpha_min_asin_np(
 
 
 def miss_distance(alpha: ArrayLike, radius: float) -> Array:
-    """Chord length between the two satellites at closest approach, in metres."""
+    """Chord length (m) for an angular separation `alpha` (rad) on a shell of `radius` (m): 2 R sin(alpha / 2)."""
     return 2.0 * radius * jnp.sin(jnp.asarray(alpha) / 2.0)

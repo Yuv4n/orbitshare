@@ -29,9 +29,7 @@ def _angle(
     r1 = unit_position(raan1, m01 + t, i1)
     r2 = unit_position(raan2, m02 + t, i2)
     # atan2(|r1 x r2|, r1 . r2) is accurate at every angle, unlike acos(r1 . r2)
-    out: NDArray[np.float64] = np.arctan2(
-        np.linalg.norm(np.cross(r1, r2), axis=-1), np.sum(r1 * r2, axis=-1)
-    )
+    out: NDArray[np.float64] = np.arctan2(np.linalg.norm(np.cross(r1, r2), axis=-1), np.sum(r1 * r2, axis=-1))
     return out
 
 

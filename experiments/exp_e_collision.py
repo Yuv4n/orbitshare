@@ -55,8 +55,9 @@ from orbitshare.drift import relative_drift
 from orbitshare.separation import alpha_min_asin, miss_distance
 
 
-def analytic(rule: str, s: scenario.Scenario, days: float, sigma: float, hbr: float,
-             model_sigma: float | None = None) -> dict[str, float]:
+def analytic(
+    rule: str, s: scenario.Scenario, days: float, sigma: float, hbr: float, model_sigma: float | None = None
+) -> dict[str, float]:
     data = np.load(RESULTS / f"config_{rule}.npz")
     n_op = int(data["n_operator"])
     raan, m0 = jnp.asarray(data["raan"]), jnp.asarray(data["m0"])
@@ -104,8 +105,13 @@ def short_period_table(rule: str, s: scenario.Scenario, closest: int = 40) -> li
     raan, u, inc, n_op = load_configuration(rule)
     u = u + 1e-9
     dyn = csc.dynamics.simple_earth(J2=True, J3=False, J4=False, C22S22=False, drag=False)
-    sim = csc.sim(mean_element_states(s.radius, raan, u, inc, dyn, s.collisional_timestep), s.collisional_timestep,
-                  dyn=dyn, conj_thresh=50e3, min_coll_radius=float("inf"))
+    sim = csc.sim(
+        mean_element_states(s.radius, raan, u, inc, dyn, s.collisional_timestep),
+        s.collisional_timestep,
+        dyn=dyn,
+        conj_thresh=50e3,
+        min_coll_radius=float("inf"),
+    )
     sim.propagate_until(86400.0)
     c = sim.conjunctions
     i, j = c["i"].astype(np.int64), c["j"].astype(np.int64)
@@ -119,8 +125,9 @@ def short_period_table(rule: str, s: scenario.Scenario, closest: int = 40) -> li
     alpha = alpha_min_asin(raan[a] - raan[b], u[a] - u[b], inc[a], inc[b])
     closed = np.asarray(miss_distance(alpha, s.radius))
     order = np.argsort(closed)[:closest]
-    return [{"rule": rule, "closed_form_miss_m": float(closed[k]), "cascade_min_distance_m": pairs[keys[k]]}
-            for k in order]
+    return [
+        {"rule": rule, "closed_form_miss_m": float(closed[k]), "cascade_min_distance_m": pairs[keys[k]]} for k in order
+    ]
 
 
 def main() -> None:
@@ -140,18 +147,29 @@ def main() -> None:
         row.update({f"analytic_{k}": v for k, v in analytic(rule, s, a.days, sigma, hbr).items()})
         if not a.no_cascade:
             _, summary = run_cascade(
-                0.0, s.radius, a.days, 20e3, s.threshold, s.collisional_timestep, rule, 1800.0, sigma, hbr,
+                0.0,
+                s.radius,
+                a.days,
+                20e3,
+                s.threshold,
+                s.collisional_timestep,
+                rule,
+                1800.0,
+                sigma,
+                hbr,
                 extra_sigmas=tuple(a.sigmas),
             )
             cascade[rule] = summary
-            row.update({
-                "cascade_intra_expected": summary["expected_collisions_intra"],
-                "cascade_inter_expected": summary["expected_collisions_inter"],
-                "cascade_max_pc_intra": summary["max_pc_intra"],
-                "cascade_max_pc_inter": summary["max_pc_inter"],
-                "cascade_intra_pairs": summary["intra_pairs_total"],
-                "cascade_inter_pairs": summary["inter_pairs_total"],
-            })
+            row.update(
+                {
+                    "cascade_intra_expected": summary["expected_collisions_intra"],
+                    "cascade_inter_expected": summary["expected_collisions_inter"],
+                    "cascade_max_pc_intra": summary["max_pc_intra"],
+                    "cascade_max_pc_inter": summary["max_pc_inter"],
+                    "cascade_intra_pairs": summary["intra_pairs_total"],
+                    "cascade_inter_pairs": summary["inter_pairs_total"],
+                }
+            )
         rows.append(row)
         print(row, flush=True)
     with (RESULTS / f"{a.out}.csv").open("w", newline="") as f:

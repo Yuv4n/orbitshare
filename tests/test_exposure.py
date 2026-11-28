@@ -77,9 +77,9 @@ def test_population_sum_matches_the_phase_average() -> None:
     d_raan0 = rng.uniform(0, 2 * math.pi, n)
     d_m00 = rng.uniform(0, 2 * math.pi, n)
     sigma, hbr, horizon = 100.0, 5.0, 30 * 86_400.0
-    along = float(jnp.sum(exposure.expected_collisions(
-        d_raan0, d_m00, W_RAAN, W_U, I1, I2, RADIUS, sigma, hbr, 0.0, horizon
-    )))
+    along = float(
+        jnp.sum(exposure.expected_collisions(d_raan0, d_m00, W_RAAN, W_U, I1, I2, RADIUS, sigma, hbr, 0.0, horizon))
+    )
     k = collision.pair_k(d_raan0, I1, I2)
     per_encounter = float(jnp.sum(collision.phase_averaged_pc(k, sigma, hbr, RADIUS)))
     averaged = collision.encounters(RADIUS, horizon) * per_encounter

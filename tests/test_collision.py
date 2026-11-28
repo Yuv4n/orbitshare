@@ -45,9 +45,7 @@ def test_anisotropic_disc_against_adaptive_quadrature() -> None:
     sx, sz, hbr, mx, mz = 300.0, 60.0, 40.0, 120.0, -45.0
 
     def pdf(z: float, x: float) -> float:
-        return float(
-            math.exp(-0.5 * (((x - mx) / sx) ** 2 + ((z - mz) / sz) ** 2)) / (2 * math.pi * sx * sz)
-        )
+        return float(math.exp(-0.5 * (((x - mx) / sx) ** 2 + ((z - mz) / sz) ** 2)) / (2 * math.pi * sx * sz))
 
     ref, _ = integrate.dblquad(pdf, -hbr, hbr, lambda x: -math.sqrt(hbr**2 - x**2), lambda x: math.sqrt(hbr**2 - x**2))
     assert float(collision.pc_disc(mx, mz, sx, sz, hbr)) == pytest.approx(ref, rel=1e-8)
@@ -107,6 +105,7 @@ def test_encounters_match_brute_force_count() -> None:
 def test_phase_average_matches_numerical_integral(k: float) -> None:
     """Average the exact Pc over a uniform relative phase and compare with the closed form."""
     sigma, hbr = 100.0, 5.0
+
     # A pair with a given k: equal inclinations (i1 = i2 = i) give k^2 = cos^2(d_raan/2) + cos^2(i) sin^2(d_raan/2).
     # Use d_raan = 0 and instead scale k through the half-angle form directly.
     def miss_of_phase(phase: float) -> float:
