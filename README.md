@@ -16,7 +16,7 @@ Separating the two operators by altitude removes the cross-operator conjunctions
 - Against an operator at another inclination, that clearance lasts 2.15 h in cascade, because the two populations drift apart in phase at −7.32 °/day ([Experiment B](#experiment-b-j2-drift-in-cascade)).
 - A radial gap of 20 km between the shells gives no cross-operator conjunction in 30 days ([Experiment C](#experiment-c-separated-shells)).
 - Placing by predicted time to first conjunction delays the first one to 5.35 h in cascade, against 2.15 h for greedy ([Experiment D](#experiment-d-time-aware-insertion)).
-- The half-angle closed form screens 56.8 million pairs per second in float32 on an Apple M1 Pro ([Benchmark](#benchmark)).
+- The half-angle closed form screens 57.1 million pairs per second in float32 on an Apple M1 Pro ([Benchmark](#benchmark)).
 
 ## Quick start
 
@@ -77,7 +77,7 @@ Setup: place 1,000 satellites with each rule and count pairs closer than 5 km (c
 | Random | 0.03 | 0.03 | 188 | 163 | < 0.01 |
 | Kronecker R2 | 39.4 | 0.04 | 0 | 171 | < 0.01 |
 | Halton (2, 3) | 0.02 | 0.01 | 236 | 163 | < 0.01 |
-| **Greedy maximin** | **69.4** | **69.5** | **0** | **0** | **6.9** |
+| **Greedy maximin** | **69.4** | **69.5** | **0** | **0** | **6.7** |
 <!-- END table:exp_a -->
 
 - Greedy maximin is the only rule with no close pair in either population. Walker is best for its own satellites but ignores the background: none of the 2,340 Walker configurations searched (every divisor of 1,000 as the number of planes, every phasing) leaves fewer than 100 of its satellites within 5 km of the background.
@@ -257,7 +257,7 @@ How far to trust this: σ and the hard-body radius are assumed. Cascade sums are
 
 ### Greedy design
 
-Rescoring every candidate against the whole population at every step costs O(K·N) per insertion. Keeping a running minimum per candidate over one fixed pool costs O(K), which is 228× faster at equal pool size (K = 1,024: 0.10 s against 22 s) and lets the pool grow to K = 2¹⁸. That reaches 69.4 km in 6.9 s, against 49.4 km in 22 s for the resampling design at K = 1,024. A quasi-random R2 pool beats a uniform one at equal size (69.4 against 62.7 km). A test checks that the fast update chooses the same satellites as a brute-force greedy; where two candidates tie exactly, either may be chosen, so insertion order can differ between platforms while the set is identical.
+Rescoring every candidate against the whole population at every step costs O(K·N) per insertion. Keeping a running minimum per candidate over one fixed pool costs O(K), which is 228× faster at equal pool size (K = 1,024: 0.09 s against 21 s) and lets the pool grow to K = 2¹⁸. That reaches 69.4 km in 6.9 s, against 49.4 km in 21 s for the resampling design at K = 1,024. A quasi-random R2 pool beats a uniform one at equal size (69.4 against 62.7 km). A test checks that the fast update chooses the same satellites as a brute-force greedy; where two candidates tie exactly, either may be chosen, so insertion order can differ between platforms while the set is identical.
 
 ### Benchmark
 
@@ -266,12 +266,12 @@ All-pairs screening on an Apple M1 Pro (8 cores, 32 GB, macOS 27.0.1, arm64), CP
 <!-- BEGIN table:bench -->
 | Pairs | NumPy f64 | JAX f64 | JAX f32 | JAX compile |
 |---|---|---|---|---|
-| 10⁴ | 6.9 M/s | 19.3 M/s | 36.3 M/s | 0.06 s |
-| 10⁵ | 5.5 M/s | 25.0 M/s | 50.0 M/s | 0.07 s |
-| 10⁶ | 5.5 M/s | 27.6 M/s | 56.8 M/s | 0.09–0.10 s |
+| 10⁴ | 6.9 M/s | 21.0 M/s | 35.5 M/s | 0.06 s |
+| 10⁵ | 6.1 M/s | 25.2 M/s | 52.4 M/s | 0.06–0.07 s |
+| 10⁶ | 5.9 M/s | 30.8 M/s | 57.1 M/s | 0.08–0.09 s |
 <!-- END table:bench -->
 
-Screening the 1,500-satellite configuration (1,124,250 pairs) takes 0.039 s in JAX float64; cascade propagates the same population for one orbit with conjunction detection in 0.101 s (`results/bench_cascade.csv`). The two answer different questions: the closed form scores every pair over all time, cascade reports the conjunctions along one orbit. The closed form can also score satellites that do not exist yet, which makes the 393-million-evaluation greedy search possible.
+Screening the 1,500-satellite configuration (1,124,250 pairs) takes 0.035 s in JAX float64; cascade propagates the same population for one orbit with conjunction detection in 0.096 s (`results/bench_cascade.csv`). The two answer different questions: the closed form scores every pair over all time, cascade reports the conjunctions along one orbit. The closed form can also score satellites that do not exist yet, which makes the 393-million-evaluation greedy search possible.
 
 ## Validation
 

@@ -145,8 +145,12 @@ def values() -> dict[str, float]:
         v[f"ho_{tag}_ta_cascade_h"] = float(ta["cascade_first_inter_h"])
         v[f"ho_{tag}_greedy_cascade_h"] = float(gr["cascade_first_inter_h"])
         v[f"ho_{tag}_ratio"] = float(ta["cascade_first_inter_h"]) / float(gr["cascade_first_inter_h"])
+        v[f"ho_{tag}_ta_pred_h"] = float(ta["predicted_screened_first_h"])
         v[f"ho_greedy_{tag}_plain_h"] = float(gr["predicted_plain_first_h"])
     sv = {(r["inclination"], r["model"]): r for r in read("shortperiod_validation.csv")}
+    v["sp_reduction_70"] = float(sv[("70 deg", "corrected")]["rms_reduction"])
+    v["sp_reduction_53"] = float(sv[("53 deg", "corrected")]["rms_reduction"])
+    v["shell_pairs_gap0"] = float(shells[0]["inter_pairs_total"])
     v["sp_uncorrected_rms_km"] = float(sv[("both", "uncorrected")]["rms_m"]) / 1e3
     v["sp_corrected_rms_km"] = float(sv[("both", "corrected")]["rms_m"]) / 1e3
     v["sp_rms_reduction"] = float(sv[("both", "corrected")]["rms_reduction"])
@@ -165,6 +169,7 @@ def values() -> dict[str, float]:
     v["sp_shared_closest_ratio"] = float(shared["random"]["closest_ratio"])
     v["sp_shared_random_ratio"] = float(shared["random"]["random_ratio"])
     md = {int(r["quantile_pct"]): float(r["relative_displacement_km"]) for r in read("margin_derived.csv")}
+    v["margin_derived_p50_km"] = md[50]
     v["margin_derived_p90_km"], v["margin_derived_p95_km"] = md[90], md[95]
     wb = read("walker_background.csv")
     odd = [float(r["pairs_below_threshold"]) for r in wb if int(r["phasing"]) % 2 == 1]

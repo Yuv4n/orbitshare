@@ -137,3 +137,58 @@ def test_every_table_block_is_generated() -> None:
 def test_no_test_count_is_quoted() -> None:
     """Quoted test counts go stale; the README says what is checked, not how many tests there are."""
     assert not re.search(r"\b\d+ tests\b", README)
+
+
+NOTE = (ROOT / "notes" / "technical_note.tex").read_text()
+
+# The same audit for the technical note: (key, format, LaTeX fragment with {v}).
+NOTE_CLAIMS: list[tuple[str, str, str]] = [
+    ("g_speedup_1024", ".0f", "${v}\\times$ faster at equal"),
+    ("g_incremental_1024_s", ".2f", "({v}\\,s against"),
+    ("g_resample_1024_s", ".0f", "\\,s against {v}\\,s on an Apple"),
+    ("g_incremental_2e18_s", ".1f", "km in {v}\\,s, against"),
+    ("bench_f32_1e6_mpairs_s", ".1f", "and {v} million in JAX float32"),
+    ("bench_cascade_closed_f64_s", ".3f", "take {v}\\,s in JAX float64"),
+    ("bench_cascade_orbit_s", ".3f", "detection takes {v}\\,s"),
+    ("shell_pairs_gap0", ",.0f", "{v} at gap 0"),
+    ("shell_overlap_km", ".1f", "gap minus {v}\\,km"),
+    ("shell_zero_gap_km", ".0f", "and none at {v}, 25 or 30\\,km"),
+    ("ta_30_cascade_h", ".2f", "5.4 and {v}, 5.4 and"),
+    ("ta_50_cascade_h", ".2f", "5.4 and {v}, and 3.9"),
+    ("ta_69_cascade_h", ".2f", "3.9 and {v}\\,h, against greedy's"),
+    ("ta_greedy_cascade_h", ".2f", "against greedy's {v}\\,h. The 50"),
+    ("ho_ta_45_err_pct", ".0f", "earlier than cascade by {v}\\% and"),
+    ("ho_ta_sso_err_pct", ".0f", "by 17\\% and {v}\\%:"),
+    ("ho_45_ta_pred_h", ".2f", "{v} against 6.03"),
+    ("ho_45_ta_cascade_h", ".2f", "against {v}\\,h and"),
+    ("ho_sso_ta_pred_h", ".2f", "and {v} against 4.55"),
+    ("ho_sso_ta_cascade_h", ".2f", "against {v}\\,h, for greedy"),
+    ("ho_45_greedy_cascade_h", ".2f", "first conjunctions of {v} and"),
+    ("ho_sso_greedy_cascade_h", ".2f", "and {v}\\,h. The margin"),
+    ("ho_45_ratio", ".1f", "greedy is {v} and"),
+    ("ho_sso_ratio", ".1f", "greedy is 4.7 and {v} times"),
+    ("margin_derived_p50_km", ".1f", "relative length of {v}\\,km at the median"),
+    ("margin_derived_p90_km", ".1f", "median, {v}\\,km at the 90th"),
+    ("margin_derived_p95_km", ".1f", "percentile and {v}\\,km at the 95th"),
+    ("sp_uncorrected_rms_km", ".2f", "mean-element model, {v}\\,km (maximum"),
+    ("sp_uncorrected_max_km", ".2f", "(maximum {v}\\,km), falls"),
+    ("sp_corrected_rms_km", ".2f", "falls to {v}\\,km (maximum"),
+    ("sp_corrected_max_km", ".2f", "(maximum {v}\\,km) with the correction"),
+    ("sp_rms_reduction", ".1f", "a reduction of {v} ("),
+    ("sp_reduction_70", ".1f", "({v} at $70^\\circ$"),
+    ("sp_reduction_53", ".1f", "{v} at $53^\\circ$"),
+    ("sp_pairs_corrected_median_error_m", ".0f", "is {v}\\,m against"),
+    ("sp_pairs_closed_median_error_km", ".2f", "\\,m against {v}\\,km for the closed form"),
+    ("sp_shared_closest_ratio", ".2f", "has an rms of {v} times"),
+    ("sp_shared_random_ratio", ".2f", "against {v} for random pairs"),
+    ("e2_random_within_corrected", ".2f", "Random & 11.4 & {v} &"),
+    ("e2_halton_within_corrected", ".3f", "Halton & 6.49 & {v} &"),
+    ("e2_inside_cross", ".0f", "interval for {v} of the 6 placements"),
+    ("e2_ta_cross_lo", ".3f", "time-aware 0.066 against {v}--"),
+]
+
+
+@pytest.mark.parametrize(("key", "fmt", "text"), NOTE_CLAIMS, ids=[f"{k}:{t[:36]}" for k, _, t in NOTE_CLAIMS])
+def test_note_number_matches_data(values: dict[str, float], key: str, fmt: str, text: str) -> None:
+    expected = text.format(v=format(abs(values[key]), fmt))
+    assert expected in NOTE, f"the note does not contain {expected!r}; data says {key} = {values[key]!r}"

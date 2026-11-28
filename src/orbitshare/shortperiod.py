@@ -38,8 +38,8 @@ n = sqrt(mu / a^3), inclination i and argument of latitude u, and write s = sin 
    follows from the linearised e-vector, e_R = (3 n x + 2 y') / (a n), e_T = -x' / (a n), which gives
    the forced values
        e_R = (3/4) epsilon (3 c^2 - 1) + (5/4) epsilon s^2 cos 2u,   e_T = (1/2) epsilon s^2 sin 2u.
-   The first-order terms for delta_i and delta_Omega agree with Kozai (1959) and Brouwer (1959); the
-   radial term (epsilon a s^2 / 4) cos 2u with Kozai's (J2 R^2 / 4p) sin^2 i cos 2(omega + f).
+   The structure of these terms follows the first-order theory of Kozai (1959) and Brouwer (1959); the
+   coefficients were not compared with the printed formulas, only with cascade (see below).
 6. A satellite injected on an osculating circle has osculating e = 0, so its mean (homogeneous)
    eccentricity vector is minus the forced one at injection, of size up to about 1.25 epsilon s^2 +
    0.75 epsilon |3 c^2 - 1|. It rotates at the apsidal rate (3/4) n epsilon (5 c^2 - 1) and displaces the
