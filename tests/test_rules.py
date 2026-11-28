@@ -109,3 +109,13 @@ def test_both_strategies_beat_random(key: jax.Array, strategy: str) -> None:
         return float(jnp.minimum(own, cross))
 
     assert score(*g) > score(*r)
+
+
+@pytest.mark.parametrize("phasing", range(20))
+def test_walker_500_20_collides_exactly_when_phasing_is_odd(phasing: int) -> None:
+    """Opposite planes (d_raan = pi) meet only if the phase offset is odd, so each of the
+    250 antipodal-plane satellite pairs collides for every odd F and for no even F."""
+    raan, m0 = rules.walker(500, 20, phasing)
+    alpha = screen.pairwise_alpha(raan, m0, jnp.full(500, 0.925))
+    exact = int(screen.count_below(alpha, 1e-6))
+    assert exact == (250 if phasing % 2 else 0)
