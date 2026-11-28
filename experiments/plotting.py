@@ -81,7 +81,7 @@ def figure_n1() -> None:
     ax.set_yscale("log")
     ax.set_xlabel("True minimum separation (km)")
     ax.set_ylabel("Absolute error (m)")
-    ax.set_title("In float32 the arccos form errs by kilometres; the half-angle form by millimetres")
+    ax.set_title("In float32 the arccos form errs by kilometres; the half-angle form by under a metre")
     ax.legend(fontsize=8.5, loc="center right")
     save(fig, "n1_precision.png")
 
@@ -139,7 +139,9 @@ def figure_g1() -> None:
     a1.set_title("Bigger pools help, with diminishing returns")
     a2.set_yscale("log")
     a2.set_ylabel("Wall time per fill (s)")
-    a2.set_title("At equal K the running minimum is ~600× faster")
+    t_fast = np.median([float(r["seconds"]) for r in groups[("incremental", "kronecker")][1024]])
+    t_slow = np.median([float(r["seconds"]) for r in groups[("resample", "kronecker")][1024]])
+    a2.set_title(f"At equal K = 1,024 the running minimum is {t_slow / t_fast:.0f}× faster")
     a1.legend(fontsize=8.5)
     save(fig, "g1_greedy_ablation.png")
 
