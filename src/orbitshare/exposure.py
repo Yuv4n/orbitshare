@@ -39,12 +39,15 @@ population with random phases.
 from __future__ import annotations
 
 import math
+from typing import NamedTuple
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 from numpy.typing import ArrayLike
 
+from orbitshare import encounter
+from orbitshare import shortperiod as sp
 from orbitshare.collision import orbital_period
 
 Array = jax.Array
@@ -90,7 +93,17 @@ def _check_monotone(w_raan: float, w_u: float, i1: float, i2: float) -> None:
         raise ValueError("the relative phase does not move monotonically for these rates; crossings need a root scan")
 
 
-def expected_collisions(
+class Crossing(NamedTuple):
+    """One crossing (dF a multiple of 2 pi) of every pair: time (s), whether it falls in the window,
+    the factor k of the half-angle form there and the rate (m/s) at which the miss distance grows."""
+
+    time: Array
+    valid: Array
+    k: Array
+    slope: Array
+
+
+def crossings(
     d_raan0: ArrayLike,
     d_m0_0: ArrayLike,
     w_raan: float,
@@ -98,14 +111,11 @@ def expected_collisions(
     i1: float,
     i2: float,
     radius: float,
-    sigma: float,
-    hbr: float,
     t_start: float,
     t_end: float,
-) -> Array:
-    """Expected collisions of each pair in [t_start, t_end] seconds, for pairs with relative
-    elements (d_raan0, d_m0_0) at t = 0 drifting at (w_raan, w_u) rad/s. Isotropic small-disc
-    Pc with combined position uncertainty `sigma` and hard-body radius `hbr` (metres)."""
+) -> list[Crossing]:
+    """The crossings of each pair in [t_start, t_end] seconds, one `Crossing` per crossing index (a pair
+    has at most as many as the phase winds through in the window, one or two for weeks of drift)."""
     _check_monotone(w_raan, w_u, i1, i2)
     d_raan0, d_m00 = jnp.broadcast_arrays(jnp.asarray(d_raan0, dtype=float), jnp.asarray(d_m0_0, dtype=float))
 
@@ -117,10 +127,7 @@ def expected_collisions(
     m_first = jnp.ceil(lo_f / (2.0 * math.pi))
     n_max = int(jnp.max(jnp.floor(hi_f / (2.0 * math.pi)) - m_first)) + 1
     rising = bool(phase_rate(0.0, w_raan, w_u, i1, i2) > 0)
-
-    period = orbital_period(radius)
-    peak = hbr**2 / (2.0 * sigma**2)
-    total = jnp.zeros(d_raan0.shape)
+    out = []
     for offset in range(max(n_max, 0)):
         m = m_first + offset
         valid = (2.0 * math.pi * m >= lo_f) & (2.0 * math.pi * m <= hi_f)
@@ -137,6 +144,81 @@ def expected_collisions(
         a, b = _ab(i1, i2)
         k = jnp.minimum(jnp.sqrt((b * jnp.cos(h)) ** 2 + (a * jnp.sin(h)) ** 2), 1.0)
         slope = radius * k * jnp.abs(phase_rate(d_raan0 + w_raan * t_c, w_raan, w_u, i1, i2))
-        crossing = (2.0 / period) * peak * math.sqrt(2.0 * math.pi) * sigma / slope
-        total = total + jnp.where(valid, crossing, 0.0)
+        out.append(Crossing(t_c, valid, k, slope))
+    return out
+
+
+def expected_collisions(
+    d_raan0: ArrayLike,
+    d_m0_0: ArrayLike,
+    w_raan: float,
+    w_u: float,
+    i1: float,
+    i2: float,
+    radius: float,
+    sigma: float,
+    hbr: float,
+    t_start: float,
+    t_end: float,
+) -> Array:
+    """Expected collisions of each pair in [t_start, t_end] seconds, for pairs with relative
+    elements (d_raan0, d_m0_0) at t = 0 drifting at (w_raan, w_u) rad/s. Isotropic small-disc
+    Pc with combined position uncertainty `sigma` and hard-body radius `hbr` (metres)."""
+    period = orbital_period(radius)
+    peak = hbr**2 / (2.0 * sigma**2)
+    total = jnp.zeros(jnp.broadcast_arrays(jnp.asarray(d_raan0), jnp.asarray(d_m0_0))[0].shape)
+    for c in crossings(d_raan0, d_m0_0, w_raan, w_u, i1, i2, radius, t_start, t_end):
+        crossing = (2.0 / period) * peak * math.sqrt(2.0 * math.pi) * sigma / c.slope
+        total = total + jnp.where(c.valid, crossing, 0.0)
+    return total
+
+
+def expected_collisions_displaced(
+    mean1: sp.Mean,
+    mean2: sp.Mean,
+    sigma: float,
+    hbr: float,
+    t_start: float,
+    t_end: float,
+) -> Array:
+    """`expected_collisions` with the short-period displacement of `shortperiod` included.
+
+    `mean1` (shape (n, 1)) and `mean2` (shape (1, N)) are the mean elements at t = 0 of two populations,
+    each at one inclination. At each crossing the mean miss vector is zero; the displacement of the two
+    satellites at the encounter point leaves an offset b in the encounter plane. The mean miss vector
+    grows along the unit vector e (found by perturbing the phase); the closest approach of the pair
+    is then d0 = |b - (b . e) e| and the integral across the crossing carries a factor exp(-d0^2 / 2 sigma^2).
+    The two encounters per revolution have their own offsets and each occurs once per revolution.
+    """
+    inc1, inc2 = float(mean1.inc.reshape(-1)[0]), float(mean2.inc.reshape(-1)[0])
+    radius = float(jnp.mean(mean1.a))
+    rate1 = (-1.5 * sp.mean_motion_array(mean1.a) * sp.epsilon(mean1.a) * jnp.cos(mean1.inc), sp.u_rate(mean1))
+    rate2 = (-1.5 * sp.mean_motion_array(mean2.a) * sp.epsilon(mean2.a) * jnp.cos(mean2.inc), sp.u_rate(mean2))
+    w_raan, w_u = (
+        float(rate1[0].reshape(-1)[0] - rate2[0].reshape(-1)[0]),
+        float(rate1[1].reshape(-1)[0] - rate2[1].reshape(-1)[0]),
+    )
+    spread = max(float(jnp.ptp(rate1[1])), float(jnp.ptp(rate2[1])))
+    if spread > 0.02 * abs(w_u):
+        raise ValueError(
+            "mean semi-major axes differ between satellites of one population, so the relative drift is not "
+            "uniform; inject with a common mean semi-major axis (shortperiod.from_osculating_circular)"
+        )
+    d_raan0 = mean1.raan - mean2.raan
+    d_m00 = mean1.u - mean2.u
+    period = orbital_period(radius)
+    peak = hbr**2 / (2.0 * sigma**2)
+    total = jnp.zeros(jnp.broadcast_arrays(d_raan0, d_m00)[0].shape)
+    for c in crossings(d_raan0, d_m00, w_raan, w_u, inc1, inc2, radius, t_start, t_end):
+        at1 = sp.broadcast(sp.advance(mean1, c.time), c.time.shape)
+        at2 = sp.broadcast(sp.advance(mean2, c.time), c.time.shape)
+        perturbed = at2._replace(u=at2.u + 1e-4)
+        for branch in (0, 1):
+            _, offset = encounter.true_miss(at1, at2, branch=branch, corrected=True)
+            _, direction = encounter.true_miss(at1, perturbed, branch=branch, corrected=False)
+            e = direction / jnp.maximum(jnp.linalg.norm(direction, axis=-1, keepdims=True), 1e-300)
+            perpendicular = offset - jnp.sum(offset * e, -1, keepdims=True) * e
+            d0 = jnp.linalg.norm(perpendicular, axis=-1)
+            crossing = (1.0 / period) * peak * math.sqrt(2.0 * math.pi) * sigma / c.slope
+            total = total + jnp.where(c.valid, crossing * jnp.exp(-(d0**2) / (2.0 * sigma**2)), 0.0)
     return total

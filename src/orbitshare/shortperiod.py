@@ -76,6 +76,11 @@ class Mean(NamedTuple):
     e_t: Array  # ... along-track component
 
 
+def broadcast(mean: Mean, shape: tuple[int, ...]) -> Mean:
+    """The same mean elements with every field broadcast to `shape`."""
+    return Mean(*(jnp.broadcast_to(f, shape) for f in mean))
+
+
 def epsilon(a: Array | float) -> Array:
     """J2 (R / a)^2 for a semi-major axis `a` (m)."""
     return J2 * (R_EARTH / jnp.asarray(a)) ** 2
@@ -131,6 +136,12 @@ def from_osculating_circular(raan: Array, u: Array, inc: Array, radius: Array) -
     return Mean(raan - d_node, u - d_u + 2.0 * e_t, inc - d_i, a_mean, e_r, e_t)
 
 
+def u_rate(mean: Mean) -> Array:
+    """Secular rate (rad/s) of the mean argument of latitude: n [1 + (3/2) eps (4 cos^2 i - 1)]."""
+    n = mean_motion_array(mean.a)
+    return n * (1.0 + 1.5 * epsilon(mean.a) * (4.0 * jnp.cos(mean.inc) ** 2 - 1.0))
+
+
 def advance(mean: Mean, t: Array | float) -> Mean:
     """Mean elements `t` seconds after epoch, with the secular J2 rates of `drift` and the apsidal rate.
 
@@ -142,7 +153,6 @@ def advance(mean: Mean, t: Array | float) -> Mean:
     inc_c = jnp.cos(mean.inc)
     eps = epsilon(mean.a)
     node_rate = -1.5 * n * eps * inc_c
-    u_rate = n * (1.0 + 1.5 * eps * (4.0 * inc_c**2 - 1.0))
     w_rate = apsidal_rate(mean.a, mean.inc)
     # In-plane inertial components of the e vector at epoch (along the node line, 90 degrees ahead).
     ex = mean.e_r * jnp.cos(mean.u) - mean.e_t * jnp.sin(mean.u)
@@ -150,7 +160,7 @@ def advance(mean: Mean, t: Array | float) -> Mean:
     ang = w_rate * t
     ex2 = ex * jnp.cos(ang) - ey * jnp.sin(ang)
     ey2 = ex * jnp.sin(ang) + ey * jnp.cos(ang)
-    u_new = mean.u + u_rate * t
+    u_new = mean.u + u_rate(mean) * t
     e_r = ex2 * jnp.cos(u_new) + ey2 * jnp.sin(u_new)
     e_t = -ex2 * jnp.sin(u_new) + ey2 * jnp.cos(u_new)
     return Mean(mean.raan + node_rate * t, u_new, mean.inc, mean.a, e_r, e_t)

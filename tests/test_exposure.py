@@ -92,3 +92,27 @@ def test_population_sum_matches_the_phase_average() -> None:
 def test_non_monotone_phase_is_refused() -> None:
     with pytest.raises(ValueError, match="monotonically"):
         exposure.expected_collisions(0.0, 0.0, 1e-6, -1e-6, I1, I2, RADIUS, 100.0, 5.0, 0.0, 1e5)
+
+
+def test_displaced_expectation_reduces_to_the_plain_one_for_a_wide_sigma() -> None:
+    """When sigma is much larger than the displacement, the offset factor is one and both agree."""
+    from orbitshare import shortperiod as sp
+
+    rng = np.random.default_rng(5)
+
+    def population(shape: tuple[int, int], inc: float) -> sp.Mean:
+        raan = jnp.asarray(rng.uniform(0, 2 * math.pi, shape))
+        u = jnp.asarray(rng.uniform(0, 2 * math.pi, shape))
+        # Injection radius that makes the mean semi-major axis RADIUS for every satellite.
+        r0 = RADIUS + 1.5 * sp.epsilon(RADIUS) * RADIUS * math.sin(inc) ** 2 * jnp.cos(2.0 * u)
+        return sp.from_osculating_circular(raan, u, jnp.full(shape, inc), r0)
+
+    mean1, mean2 = population((40, 1), I1), population((1, 60), I2)
+    sigma, hbr, horizon = 5.0e5, 5.0, 30 * 86_400.0
+    plain_args = (mean1.raan - mean2.raan, mean1.u - mean2.u)
+    node_rate = lambda m: (-1.5 * sp.mean_motion_array(m.a) * sp.epsilon(m.a) * jnp.cos(m.inc)).reshape(-1)[0]  # noqa: E731
+    w_raan = float(node_rate(mean1) - node_rate(mean2))
+    w_u = float(sp.u_rate(mean1).reshape(-1)[0] - sp.u_rate(mean2).reshape(-1)[0])
+    plain = exposure.expected_collisions(*plain_args, w_raan, w_u, I1, I2, RADIUS, sigma, hbr, 0.0, horizon)
+    displaced = exposure.expected_collisions_displaced(mean1, mean2, sigma, hbr, 0.0, horizon)
+    np.testing.assert_allclose(np.asarray(displaced), np.asarray(plain), rtol=2e-3, atol=1e-30)
