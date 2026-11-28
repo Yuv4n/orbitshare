@@ -29,7 +29,7 @@ experiments = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Yuv4n/slotscreen"
+Repository = "https://github.com/Yuv4n/orbitshare"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orbitshare"]

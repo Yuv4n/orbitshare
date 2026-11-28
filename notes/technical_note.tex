@@ -13,11 +13,11 @@
 \maketitle
 
 \begin{abstract}
-\noindent A new operator inserts 1,000 satellites at $70^\circ$ into a 550\,km circular shell already holding a 500-satellite constellation at $53^\circ$. Using a closed form for the minimum separation of two equal-radius circular orbits, I compare five insertion rules and validate the results in ESA's \texttt{cascade}. Greedy maximin is the only rule that clears both populations at placement (69.4\,km minimum separation; every other rule leaves 100 or more pairs under 5\,km). Under J2 that clearance persists for 30 days within the new constellation but lasts about two hours against the existing operator, because the two populations drift in relative phase at 7.32$^\circ$/day and every cross pair must pass through a collision geometry once per relative cycle. Two practical results follow: operators at different inclinations cannot be separated by phasing, only by altitude; and initial states must match mean, not osculating, semi-major axes, or a well-placed constellation destroys itself within hours.
+\noindent A new operator inserts 1,000 satellites at $70^\circ$ into a 550\,km circular shell already holding a 500-satellite constellation at $53^\circ$. Using a closed form for the minimum separation of two equal-radius circular orbits, I compare five insertion rules and validate the results in ESA's \texttt{cascade}~\cite{cascade}. Greedy maximin is the only rule that clears both populations at placement (69.4\,km minimum separation; every other rule leaves 100 or more pairs under 5\,km). Under J2 that clearance persists for 30 days within the new constellation but lasts 2.1 hours against the existing operator, because the two populations drift in relative phase at 7.32$^\circ$/day and every cross pair must pass through a collision geometry once per relative cycle. Two practical results follow: operators at different inclinations cannot be separated by phasing, only by altitude; and initial states must match mean, not osculating, semi-major axes, or a well-placed constellation destroys itself within hours.
 \end{abstract}
 
 \section{Problem}
-Low-Earth-orbit mega-constellations grow by successive launches into shells that other operators may already use. Walker constellations prescribe a good \emph{final} configuration~\cite{walker} but not how to fill slots incrementally beside someone else. I study one shell at 550\,km altitude ($a = 6{,}928$\,km), circular orbits, a fixed background operator (Walker $53^\circ$: 500/20/2) and a new operator placing up to 1,000 satellites at $70^\circ$. Each placement is a choice of right ascension of the ascending node $\Omega$ and argument of latitude at epoch $u_0$: a point on the torus $\mathbb{T}^2$. Conjunctions are close approaches below 5\,km.
+Low-Earth-orbit mega-constellations grow by successive launches into shells that other operators may already use, and their self-induced conjunction risk is already a design concern~\cite{lewis,reiland}. Walker constellations prescribe a good \emph{final} configuration~\cite{walker} but not how to fill slots incrementally beside someone else. I study one shell at 550\,km altitude ($a = 6{,}928$\,km), circular orbits, a fixed background operator (Walker $53^\circ$: 500/20/2) and a new operator placing up to 1,000 satellites at $70^\circ$. Each placement is a choice of right ascension of the ascending node $\Omega$ and argument of latitude at epoch $u_0$: a point on the torus $\mathbb{T}^2$. Conjunctions are close approaches below 5\,km.
 
 \section{Closed-form minimum separation}
 Satellites at equal radius share a mean motion, so their relative geometry is periodic. Write each position as $\hat r_k(t) = \cos t\,\tilde P_k + \sin t\,\tilde Q_k$, with the plane basis rotated by the starting phase. With $a = \tilde P_1\!\cdot\tilde P_2$, $b = \tilde Q_1\!\cdot\tilde P_2$, $c = \tilde P_1\!\cdot\tilde Q_2$, $d = \tilde Q_1\!\cdot\tilde Q_2$,
@@ -36,18 +36,18 @@ with $\varphi = \arctan\!\big(-\tan\tfrac{\Delta\Omega}{2}\cos\tfrac{i_1+i_2}{2}
 
 \paragraph{Verification.} Both forms agree with a brute-force propagator (grid plus Brent refinement) to $10^{-8}$\,rad and with an independent dot-product implementation; property tests check symmetry, translation invariance and the same-plane limit. In cascade, a pair designed to pass at 10.39\,km is measured at 9.97--10.01\,km on all 30 passes in a day; the difference is J2 short-period motion, which the closed form omits.
 
-\paragraph{Precision.} Near $\alpha = 0$ the arccos argument is $1-\alpha^2/2$. In float32 every separation below $\sim$2.4\,km rounds to $\alpha = 0$, with a worst error of 2.9\,km (Fig.~\ref{fig:n1}). The half-angle form keeps relative precision and errs by under 0.24\,m, which is the size of float32 input rounding. All screening uses the half-angle form.
+\paragraph{Precision.} Near $\alpha = 0$ the arccos argument is $1-\alpha^2/2$. In float32 the arccos form returns $\alpha = 0$ for true separations up to 1.6\,km (same plane) and 2.9\,km (crossing planes), with a worst error of 2.9\,km (Fig.~\ref{fig:n1}). The half-angle form keeps relative precision and errs by under 0.24\,m in the same tests, which is the size of float32 input rounding. Over arbitrary angle differences up to $\pm\pi$, where rounding the input angles themselves dominates, the worst float32 errors are 3.1\,m (half-angle) and 3.8\,km (arccos). One conditioning trap remains: $k^2 = (1+\cos\gamma)/2$ cancels when the two planes coincide but are traversed in opposite directions, and its square root turned rounding noise into separations of up to 3.4\,km for pairs that collide head-on. I therefore evaluate $k$ as the hypot of the two arguments of the \texttt{atan2}, $k^2 = \cos^2\tfrac{i_1-i_2}{2}\cos^2\tfrac{\Delta\Omega}{2} + \cos^2\tfrac{i_1+i_2}{2}\sin^2\tfrac{\Delta\Omega}{2}$, a sum of squares that agrees with the textbook form to $10^{-14}$ elsewhere. All screening uses the half-angle form.
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.62\linewidth]{n1_precision.png}
-\caption{Absolute error against true separation, crossing planes ($70^\circ$ against $53^\circ$).}\label{fig:n1}
+\caption{Absolute error against true separation, crossing planes ($70^\circ$ against $53^\circ$). The float64 half-angle form is the reference, so its error is zero by construction (drawn at the plot floor).}\label{fig:n1}
 \end{figure}
 
 \section{Insertion rules}
 \textbf{Walker.} For the background, every odd phasing $F$ of 500/20/$F$ yields 250 exact collision pairs: opposite planes give $\Delta F = \Delta u_0 + \pi$, and $\Delta u_0 = 2\pi(F+2k)/50$ equals $\pi$ only for odd $F$. $F = 2$ is the safest (139.5\,km). For the new operator I searched every divisor $P$ of 1,000 and every $F < P$ (2,340 configurations) and took the fewest planes within 1\% of the best own separation: 1000/200/54, 148.1\,km, against 149.5\,km with 1,000 planes. Satellites are inserted in van der Corput order so every prefix spans the planes.
 \textbf{Low-discrepancy.} Halton (2,\,3) and the Kronecker R2 sequence (plastic number).
 \textbf{Random}, uniform on $\mathbb{T}^2$.
-\textbf{Greedy maximin} places each satellite at the candidate maximising its minimum separation from everything in orbit. Rescoring a fresh pool against the whole population costs $O(KN)$ per insertion. Keeping a running minimum per candidate of one fixed pool costs $O(K)$ per insertion and is about $600\times$ faster at equal $K$; a test confirms it chooses exactly what brute-force greedy chooses. The ablation (Fig.~\ref{fig:g1}) sets $K = 2^{18}$: 69.4\,km in 17\,s, against 49.4\,km in 80\,s for resampling at $K = 1{,}024$ and 71.4\,km at $K = 2^{20}$ for $4.3\times$ the time. An R2 pool beats a uniform one at equal size (69.4 against 62.7\,km). The pool must greatly exceed $N$: at $K = 1{,}024$ the fixed pool is exhausted and separation collapses.
+\textbf{Greedy maximin} places each satellite at the candidate maximising its minimum separation from everything in orbit. Rescoring a fresh pool against the whole population costs $O(KN)$ per insertion. Keeping a running minimum per candidate of one fixed pool costs $O(K)$ per insertion and is $226\times$ faster at equal $K = 1{,}024$ (0.09\,s against 21\,s on an Apple M1 Pro); a test confirms it chooses the same satellites as a brute-force greedy, up to exact ties. The ablation (Fig.~\ref{fig:g1}) sets $K = 2^{18}$: 69.4\,km in 6.8\,s, against 49.4\,km in 21\,s for resampling at $K = 1{,}024$ and 71.4\,km at $K = 2^{20}$ for $3.9\times$ the time. An R2 pool beats a uniform one at equal size (69.4 against 62.7\,km). The pool must greatly exceed $N$: at $K = 1{,}024$ the fixed pool is exhausted and separation collapses.
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.92\linewidth]{g1_greedy_ablation.png}
@@ -55,9 +55,9 @@ with $\varphi = \arctan\!\big(-\tan\tfrac{\Delta\Omega}{2}\cos\tfrac{i_1+i_2}{2}
 \end{figure}
 
 \section{Experiment A: static growth}
-Table~\ref{tab:a} and Fig.~\ref{fig:a1}. Only greedy clears the background. Walker is best for its own satellites but always leaves 100--200 within 5\,km of the background. Kronecker R2 has no close pairs of its own (39.4\,km), whereas Halton has 236: its close pairs bunch on a few repeated plane offsets (23 pairs at exactly $18.98^\circ$), so its digit-reversal structure aligns with collision curves.
+Table~\ref{tab:a} and Fig.~\ref{fig:a1}. Only greedy clears the background. Walker is best for its own satellites but never leaves fewer than 100 within 5\,km of the background (none of the 2,340 configurations searched does). Kronecker R2 has no close pairs of its own (39.4\,km), whereas Halton has 236: its close pairs bunch on a few repeated plane offsets (23 pairs at exactly $18.98^\circ$), which suggests that its digit-reversal structure aligns with the collision curves (I did not test this further).
 
-\begin{table}[h]\centering\small
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}\toprule
 Rule & Own min (km) & Min to existing (km) & Own pairs $<5$\,km & Pairs to existing $<5$\,km\\\midrule
 Walker 1000/200/54 & 148.1 & 0.00 & 0 & 100\\
@@ -75,11 +75,11 @@ Greedy maximin & 69.4 & 69.5 & 0 & 0\\\bottomrule
 \end{figure}
 
 \section{Experiment B: J2 in cascade}
-\paragraph{Initialisation.} Starting every satellite at the same radius gives mean semi-major axes that differ by $-\tfrac32 J_2 (R_\oplus^2/a)\sin^2 i\cos 2u_0$, up to $\pm 8.4$\,km at $70^\circ$ (measured 8,401\,m against 8,420\,m predicted at $u_0 = 0$). The resulting spread in mean motion drifts satellites along-track at up to $\sim$20$^\circ$/day, and greedy's own constellation develops close pairs within two hours (Fig.~\ref{fig:b4}). I start each satellite at $r_0 = a + \tfrac32 J_2 (R_\oplus^2/a)\sin^2 i\cos 2u_0$ (residual 37\,m) and refine by averaging the osculating semi-major axis over one orbit (residual 2\,cm).
+\paragraph{Initialisation.} Starting every satellite at the same radius gives mean semi-major axes that differ by $-\tfrac32 J_2 (R_\oplus^2/a)\sin^2 i\cos 2u_0$, up to $\pm 8.4$\,km at $70^\circ$ (measured 8,401\,m against 8,420\,m predicted at $u_0 = 0$). The resulting spread in mean motion drifts satellites along-track at up to $\sim$20$^\circ$/day, and greedy's own constellation develops close pairs within two hours (Fig.~\ref{fig:b4}). I start each satellite at $r_0 = a + \tfrac32 J_2 (R_\oplus^2/a)\sin^2 i\cos 2u_0$ (residual about 40\,m) and refine by averaging the osculating semi-major axis over one orbit. Independent multi-orbit averages of the osculating semi-major axis put the remaining residual below 0.3\,m; the refinement's own one-orbit estimator is only good to that level, so I quote the independent figure.
 
 \paragraph{Drift.} Over 30 days the measured relative drift matches J2 theory: RAAN $-2.550$ against $-2.551^\circ$/day at $70^\circ$ and $-4.492$ against $-4.489^\circ$/day at $53^\circ$; relative phase $-7.317$ against $-7.316^\circ$/day (Fig.~\ref{fig:b3}).
 
-\paragraph{Conjunctions.} Within the new constellation, greedy, Walker and Kronecker record no pair under 5\,km on any of 30 days, with J2 alone and with J3, J4 and C22/S22; random and Halton record about 170 a day. Against the background, greedy is clean for two hours and then matches every other rule by hour 5, at about 85 pairs per hour (Fig.~\ref{fig:b1}). The predicted lifetime agrees: a 69\,km margin consumed at 7.3$^\circ$/day of phase drift lasts $\approx 1.9$\,h.
+\paragraph{Conjunctions.} Within the new constellation, greedy, Walker and Kronecker record no pair under 5\,km on any of 30 days, with J2 alone and with J3, J4 and C22/S22; random and Halton record about 170 a day. Against the background, greedy's first conjunction occurs at 2.15\,h (2.08\,h in the analytic re-screen of cascade's states, on a 5-minute grid), and by hour 5 it matches every other rule at about 85 pairs per hour (Fig.~\ref{fig:b1}). The drift estimate is of the right size: a 69\,km margin consumed at 7.3$^\circ$/day of phase drift lasts $\approx 1.9$\,h. It is not exact, because the rate of $\Delta F$ for an individual pair also contains the term $-2\dot\varphi$.
 
 \paragraph{Why no phasing can do better.} For different inclinations, $\Delta F(t) = \Delta u_0 + \Delta\dot u\,t - 2\varphi(\Delta\Omega_0 + \Delta\dot\Omega\,t)$ has a non-zero mean rate, so it passes through every multiple of $2\pi$; at each crossing $\alpha_{\min} = 0$. Every cross pair therefore reaches a collision geometry once per relative cycle ($\approx$\,49 days here), whatever the initial placement.
 
@@ -94,11 +94,14 @@ Greedy maximin & 69.4 & 69.5 & 0 & 0\\\bottomrule
 \caption{Left: measured relative drift against J2 theory.\label{fig:b3} Right: greedy's own close pairs per hour under the two initialisations.}\label{fig:b4}
 \end{figure}
 
+\section{Benchmark}
+All numbers from \texttt{results/bench.csv} and \texttt{results/bench\_cascade.csv}: Apple M1 Pro (8 cores, 32\,GB, macOS 27.0.1), CPU only, median of 15 runs, JIT compile excluded. At $10^6$ pairs the closed form screens 5.8 million pairs per second in NumPy float64, 29.1 million in JAX float64 and 56.7 million in JAX float32. All 1,124,250 pairs of the 1,500-satellite configuration take 0.038\,s in JAX float64; cascade propagating the same population for one orbit with conjunction detection takes 0.098\,s. The two answer different questions (all time against one orbit), so the comparison is one of cost, not of equivalence.
+
 \section{Conclusions}
 \begin{enumerate}\itemsep2pt
-\item Greedy maximin on a large quasi-random pool is the only rule tested that clears both populations at insertion, at a cost of 18\,s for 1,000 satellites.
+\item Greedy maximin on a large quasi-random pool is the only rule tested that clears both populations at insertion, at a cost of 6.8\,s for 1,000 satellites on an Apple M1 Pro.
 \item Within one constellation, phasing determines safety for as long as mean elements are held: zero close pairs for 30 days.
-\item Between operators at different inclinations in one shell, phasing buys about two hours. Shared-altitude operations need altitude separation larger than the threshold plus the J2 short-period radial excursion ($\pm$8\,km here), or coordinated manoeuvres.
+\item Between operators at different inclinations in one shell, phasing buys about two hours. This suggests that shared-altitude operations need an altitude separation larger than the threshold plus the J2 short-period radial excursion ($\pm$8\,km here), or coordinated manoeuvres; I did not simulate separated shells.
 \item Matching mean elements at insertion is not optional: with osculating initial conditions a well-placed constellation self-conjuncts within hours.
 \end{enumerate}
 
@@ -106,10 +109,10 @@ Greedy maximin & 69.4 & 69.5 & 0 & 0\\\bottomrule
 One shell, circular orbits, a fixed background, no drag, no station-keeping, and conjunction counts rather than collision probabilities. Open questions a full study would address: separation between shells as a function of altitude gap and short-period excursion; time-aware insertion that maximises the time to first cross-operator conjunction; collision-probability indicators with realistic covariances; deployment under orbit-raising traffic and launch-window constraints.
 
 \begin{thebibliography}{9}\small
-\bibitem{avendano} M.~Avenda\~no, D.~Arnas, R.~Linares, M.~Lifson. Efficient search of optimal Flower Constellations. \emph{Acta Astronautica} 179 (2021). arXiv:2003.11970.
-\bibitem{cascade} F.~Biscani, D.~Izzo. \texttt{cascade}: propagation of large orbital populations with conjunction detection. \url{https://github.com/esa/cascade}.
+\bibitem{avendano} M.~Avenda\~no, D.~Arnas, R.~Linares, M.~Lifson. Efficient search of optimal Flower Constellations. \emph{Acta Astronautica} 179 (2021), 290--295. arXiv:2003.11970.
+\bibitem{cascade} F.~Biscani, D.~Izzo. \texttt{cascade} (software), European Space Agency, Advanced Concepts Team. \url{https://github.com/esa/cascade}.
 \bibitem{walker} J.~G.~Walker. Satellite constellations. \emph{Journal of the British Interplanetary Society} 37 (1984).
-\bibitem{lewis} H.~G.~Lewis et al. Self-induced collision risk analysis for large constellations. \emph{Proc.\ 7th European Conference on Space Debris} (2017).
-\bibitem{reiland} N.~Reiland, A.~J.~Rosengren, R.~Malhotra, C.~Bombardelli. Assessing and minimizing collisions in satellite mega-constellations. \emph{Advances in Space Research} 67 (2021).
+\bibitem{lewis} H.~G.~Lewis, J.~Radtke, J.~Beck, B.~Bastida Virgili, H.~Krag. Self-induced collision risk analysis for large constellations. \emph{Proc.\ 7th European Conference on Space Debris}, Darmstadt (2017).
+\bibitem{reiland} N.~Reiland, A.~J.~Rosengren, R.~Malhotra, C.~Bombardelli. Assessing and minimizing collisions in satellite mega-constellations. \emph{Advances in Space Research} 67(11) (2021), 3755--3774.
 \end{thebibliography}
 \end{document}
