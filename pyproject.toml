@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "orbitshare"
-version = "1.1.0"
+version = "1.2.0"
 description = "Closed-form conjunction screening and greedy slot insertion for shared LEO shells, in JAX."
 readme = "README.md"
 license = { file = "LICENSE" }
