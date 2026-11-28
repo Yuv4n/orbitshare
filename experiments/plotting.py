@@ -279,8 +279,105 @@ def figure_b4() -> None:
     save(fig, "b4_initialisation.png")
 
 
+def figure_s1() -> None:
+    """Experiment C: operator shell raised above the background shell."""
+    per_day, summary = read("exp_c_shells.csv"), read("exp_c_shells_summary.csv")
+    gaps = [float(r["gap_km"]) for r in summary]
+    mean_pairs = [np.mean([float(r["inter_pairs"]) for r in per_day if float(r["gap_km"]) == g]) for g in gaps]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.9))
+    a1.plot(gaps, mean_pairs, "o-", color="#ee7fac", ms=6)
+    a1.set_yscale("symlog", linthresh=1)
+    a1.set_xlabel("Radial gap between the shells (km)")
+    a1.set_ylabel("Cross-operator pairs < 5 km per day\n(mean over 30 days)")
+    a1.set_title("Conjunctions against the existing operator")
+    a2.plot(gaps, [float(r["min_radial_clearance_km"]) for r in summary], "s-", color="#257de0", ms=6,
+            label="Smallest radial clearance")
+    a2.plot(gaps, [float(r["min_inter_km"]) for r in summary], "o-", color="#f47230", ms=6,
+            label="Closest cross-operator approach")
+    a2.plot(gaps, gaps, ":", color=MUTED, lw=1.2, label="Radial gap itself")
+    a2.axhline(5.0, color="#ec4647", lw=1.2, ls="--", label="5 km threshold")
+    a2.axhline(0.0, color=MUTED, lw=0.8)
+    a2.set_xlabel("Radial gap between the shells (km)")
+    a2.set_ylabel("Distance (km)")
+    a2.set_title("The J2 radial wobble eats about 14 km of the gap")
+    a2.legend(fontsize=8.5, loc="upper left")
+    fig.suptitle("S1  Separating the operators by altitude works once the gap clears the threshold plus the wobble",
+                 x=0.01, ha="left", fontsize=11.5)
+    save(fig, "s1_shells.png")
+
+
+def figure_t1() -> None:
+    """Experiment D: time-aware placement delays the first cross-operator conjunction."""
+    rows = {r["rule"]: r for r in read("first_conjunction.csv")}
+    rows.update({r["rule"]: r for r in read("first_conjunction_time_aware.csv")})
+    order = [("random", "Random"), ("halton", "Halton"), ("kronecker", "Kronecker R2"), ("walker", "Walker"),
+             ("greedy_maximin", "Greedy maximin"), ("time_aware_30km", "Time-aware, 30 km"),
+             ("time_aware_50km", "Time-aware, 50 km"), ("time_aware_69km", "Time-aware, 69 km")]
+    order = [(k, lab) for k, lab in order if k in rows]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1.05, 1]})
+    vals = [float(rows[k]["inter_cascade_first_h"]) for k, _ in order]
+    colours = ["#ee7fac" if k == "greedy_maximin" else "#00b894" if k.startswith("time_aware") else "#bbbbbb"
+               for k, _ in order]
+    a1.barh([lab for _, lab in order], vals, color=colours)
+    for y, v in enumerate(vals):
+        a1.text(v + 0.1, y, f"{v:.2f} h" if v >= 0.01 else "< 1 min", va="center", fontsize=8.5, color=INK)
+    a1.invert_yaxis()
+    a1.set_xlabel("Hours to the first cross-operator conjunction (cascade, J2)")
+    a1.set_title("Time to first conjunction")
+    for name, col, mk, lab in (("exp_b_j2_1h_greedy_maximin.csv", "#ee7fac", "*", "Greedy maximin"),
+                               ("exp_b_j2_1h_time_aware_50km.csv", "#00b894", "o", "Time-aware, 50 km")):
+        if (RESULTS / name).exists():
+            r = _b_series(name)
+            a2.plot([float(x["hour"]) for x in r], [int(x["inter_pairs"]) for x in r], color=col, marker=mk, ms=5,
+                    markevery=4, label=lab)
+    a2.set_yscale("symlog", linthresh=1)
+    a2.set_xticks(range(0, 49, 6))
+    a2.set_xlabel("Hours after deployment")
+    a2.set_ylabel("Cross-operator pairs closer than 5 km in that hour")
+    a2.set_title("Both converge to the same rate")
+    a2.legend(fontsize=8.5, loc="lower right")
+    fig.suptitle("T1  Placing by time to conjunction buys hours, not days", x=0.01, ha="left", fontsize=11.5)
+    save(fig, "t1_time_aware.png")
+
+
+def figure_p1() -> None:
+    """Experiment E: collision-probability indicators per rule."""
+    rows = read("exp_e_collision.csv")
+    labels = [STYLE.get(r["rule"], (r["rule"].replace("_", " ").replace("time aware", "Time-aware"), "", ""))[0]
+              for r in rows]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.1))
+    x = np.arange(len(rows))
+    floor = 1e-4  # zero values are drawn at the axis floor
+    intra = [max(float(r["analytic_intra_expected"]), floor) for r in rows]
+    a1.bar(x, intra, color="#ee7fac", label="Closed form")
+    a1.plot(x, [max(float(r["cascade_intra_expected"]), floor) for r in rows], "ko", ms=6, label="Cascade events")
+    a1.set_yscale("log")
+    a1.set_ylim(floor, 100)
+    a1.set_xticks(x, labels, rotation=30, ha="right", fontsize=8.5)
+    a1.set_ylabel("Expected collisions in 30 days")
+    a1.text(0.02, 0.03, "zeros drawn at the axis floor", transform=a1.transAxes, fontsize=8, color=MUTED)
+    a1.set_title("Within the new constellation")
+    a1.legend(fontsize=8.5, loc="upper right")
+    w = 0.38
+    a2.bar(x - w / 2, [float(r["analytic_cross_expected"]) for r in rows], w, color="#bbbbbb",
+           label="Closed form, sigma = 100 m")
+    a2.bar(x + w / 2, [float(r["analytic_cross_expected_with_model_error"]) for r in rows], w, color="#257de0",
+           label="Closed form, with model error")
+    a2.plot(x, [float(r["cascade_inter_expected"]) for r in rows], "ko", ms=6, label="Cascade events")
+    a2.set_yscale("log")
+    a2.set_ylim(1e-2, 10)
+    a2.set_xticks(x, labels, rotation=30, ha="right", fontsize=8.5)
+    a2.set_ylabel("Expected collisions in 30 days")
+    a2.set_title("Against the existing operator")
+    a2.legend(fontsize=8.5, loc="center right")
+    fig.suptitle("P1  Pc separates the placements inside a constellation; against the other operator they are alike",
+                 x=0.01, ha="left", fontsize=11.5)
+    save(fig, "p1_collision.png")
+
+
 ALL = {"n1": figure_n1, "w1": figure_w1, "g1": figure_g1, "a1": figure_a1, "a2": figure_a2,
-       "b1": figure_b1, "b2": figure_b2, "b3": figure_b3, "b4": figure_b4}
+       "b1": figure_b1, "b2": figure_b2, "b3": figure_b3, "b4": figure_b4,
+       "s1": figure_s1, "t1": figure_t1, "p1": figure_p1}
 
 if __name__ == "__main__":
     import sys

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce every result and figure, in dependency order.
-# Needs the conda environment (environment.yml) for Experiment B; about 30 minutes on 2 CPU cores.
+# Needs the conda environment (environment.yml) for the cascade experiments; about 90 minutes on an M1 Pro.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,5 +20,16 @@ python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating    # naiv
 python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
 
 python first_conjunction.py     # results/first_conjunction.csv: time to first conjunction
+
+python exp_d_time_aware.py     # results/exp_d_time_aware.csv, config_time_aware_<c>km.npz
+python calibrate_margin.py     # results/calibrate_margin.csv: screening margin against cascade
+python first_conjunction.py --rules greedy_maximin time_aware_30km time_aware_50km time_aware_69km \
+    --hours 14 --step-minutes 10 --out first_conjunction_time_aware.csv
+python exp_b_drift.py --rule time_aware_50km --days 2 --bin-hours 1       # first 48 h of the time-aware placement
+python exp_b_drift.py --rule time_aware_50km --days 30                    # its own constellation over 30 days
+
+python exp_c_shells.py         # results/exp_c_shells*.csv: operators in separated shells
+python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
+                               # results/exp_e_collision.csv, exp_e_sigma.csv: collision-probability indicators
 
 python plotting.py             # figures/*.png
