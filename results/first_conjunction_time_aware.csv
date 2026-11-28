@@ -1,0 +1,5 @@
+rule,intra_cascade_first_h,intra_analytic_first_h,inter_cascade_first_h,inter_analytic_first_h
+greedy_maximin,nan,nan,2.149302823436126,2.1666666666666665
+time_aware_30km,nan,nan,5.666005699735334,5.333333333333333
+time_aware_50km,nan,nan,5.349287712373388,5.166666666666667
+time_aware_69km,nan,nan,3.7930460358769014,3.6666666666666665

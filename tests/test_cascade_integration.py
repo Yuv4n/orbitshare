@@ -82,3 +82,33 @@ def test_closed_form_predicts_cascade_closest_approach() -> None:
     # J2 short-period terms move each satellite by up to a few km; same-inclination
     # pairs share most of that motion, so agreement is far tighter than the wobble.
     assert measured == pytest.approx(predicted, abs=500.0)
+
+
+@pytest.mark.slow
+def test_drifting_pair_crosses_when_the_secular_model_says() -> None:
+    """A 70 degree and a 53 degree satellite, phased so that dF reaches zero 8 h after the start.
+
+    The pair's closest cascade encounter should fall within an encounter of that time: this checks the
+    relative drift rates and the continued phase that `timeaware` and `exposure` rely on.
+    """
+    from orbitshare.drift import relative_drift
+    from orbitshare.exposure import continuous_phase
+
+    inc_op, inc_bg = math.radians(70.0), math.radians(53.0)
+    w_raan, w_u = relative_drift(RADIUS, inc_op, inc_bg)
+    t_star, d_raan0 = 8 * 3600.0, 0.4
+    # Choose d_m0 so that dF(t_star) = 0 (continuous_phase is linear in d_m0).
+    d_m00 = -float(continuous_phase(d_raan0 + w_raan * t_star, w_u * t_star, inc_op, inc_bg))
+    raan = np.array([d_raan0, 0.0])
+    u = np.array([d_m00, 0.0]) + 1e-9
+    inc = np.array([inc_op, inc_bg])
+    dyn = csc.dynamics.simple_earth(**J2_ONLY)
+    sim = csc.sim(mean_element_states(RADIUS, raan, u, inc, dyn, 135.0), 135.0, dyn=dyn,
+                  conj_thresh=60_000.0, min_coll_radius=float("inf"))
+    sim.propagate_until(16 * 3600.0)
+    c = sim.conjunctions
+    assert len(c) > 0
+    closest = int(np.argmin(c["dist"]))
+    period = 2 * math.pi * math.sqrt(RADIUS**3 / MU)
+    assert abs(float(c["time"][closest]) - t_star) < 0.7 * period  # within one encounter (half an orbit)
+    assert float(c["dist"][closest]) < 20_000.0  # J2 short-period terms move each satellite by about 10 km

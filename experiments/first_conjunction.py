@@ -10,6 +10,7 @@ mean-element states for `--hours` hours and record, for each kind of pair
 Inputs:  results/config_<rule>.npz (written by exp_a_growth.py)
 Output:  results/first_conjunction.csv
 Run:     python experiments/first_conjunction.py [--hours 6] [--step-minutes 5]
+         [--rules greedy_maximin time_aware_20km ...] [--out first_conjunction_time_aware.csv]
 """
 
 from __future__ import annotations
@@ -26,12 +27,21 @@ from exp_b_drift import (
     load_configuration,
     mean_element_states,
 )
+from numpy.typing import NDArray
 
 
-def first_times(rule: str, radius: float, hours: float, step_s: float, threshold: float, ct: float) -> dict[str, float]:
+def first_times(
+    rule: str,
+    radius: float,
+    hours: float,
+    step_s: float,
+    threshold: float,
+    ct: float,
+    config: tuple[NDArray, NDArray, NDArray, int] | None = None,
+) -> dict[str, float]:
     import cascade as csc
 
-    raan0, u0, inc, n_op = load_configuration(rule)
+    raan0, u0, inc, n_op = load_configuration(rule) if config is None else config
     u0 = u0 + 1e-9  # same equator nudge as exp_b_drift
     dyn = csc.dynamics.simple_earth(J2=True, J3=False, J4=False, C22S22=False, drag=False)
     state = mean_element_states(radius, raan0, u0, inc, dyn, ct)
@@ -62,14 +72,16 @@ def main() -> None:
     p.add_argument("--altitude-km", type=float, default=550.0)
     p.add_argument("--threshold-m", type=float, default=5000.0)
     p.add_argument("--ct", type=float, default=135.0)
+    p.add_argument("--rules", nargs="+", default=["greedy_maximin", "walker", "kronecker", "random", "halton"])
+    p.add_argument("--out", default="first_conjunction.csv")
     a = p.parse_args()
     radius = R_EARTH + 1e3 * a.altitude_km
     rows = []
-    for rule in ("greedy_maximin", "walker", "kronecker", "random", "halton"):
+    for rule in a.rules:
         row = {"rule": rule, **first_times(rule, radius, a.hours, 60.0 * a.step_minutes, a.threshold_m, a.ct)}
         rows.append(row)
         print(row, flush=True)
-    with (RESULTS / "first_conjunction.csv").open("w", newline="") as f:
+    with (RESULTS / a.out).open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
