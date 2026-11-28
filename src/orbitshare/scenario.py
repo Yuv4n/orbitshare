@@ -50,6 +50,15 @@ class Shells:
 
 
 @dataclass(frozen=True)
+class Holdout:
+    """A held-out scenario: same shell and threshold, other inclinations (rad)."""
+
+    name: str
+    background_inclination: float
+    operator_inclination: float
+
+
+@dataclass(frozen=True)
 class TimeAware:
     """Experiment D: horizon (s), screening margin (m), own clearances (m) and calibration margins (m)."""
 
@@ -57,6 +66,7 @@ class TimeAware:
     screening_margin: float  # m added to the threshold when predicting conjunctions (J2 short-period terms)
     own_clearances: tuple[float, ...]  # m of closest approach within the operator's own constellation
     calibration_margins: tuple[float, ...]  # m, margins compared in experiments/calibrate_margin.py
+    holdouts: tuple[Holdout, ...]  # scenarios on which the fixed margin is tested, not calibrated
 
 
 @dataclass(frozen=True)
@@ -132,5 +142,13 @@ def load(path: Path = DEFAULT_CONFIG) -> Scenario:
             screening_margin=1e3 * cfg["time_aware"]["screening_margin_km"],
             own_clearances=tuple(1e3 * c for c in cfg["time_aware"]["own_clearance_km"]),
             calibration_margins=tuple(1e3 * m for m in cfg["time_aware"]["calibration_margins_km"]),
+            holdouts=tuple(
+                Holdout(
+                    name=name,
+                    background_inclination=math.radians(h["background_inclination_deg"]),
+                    operator_inclination=math.radians(h["operator_inclination_deg"]),
+                )
+                for name, h in cfg["time_aware"].get("holdout", {}).items()
+            ),
         ),
     )

@@ -34,3 +34,10 @@ def test_chord_angle_round_trip() -> None:
     s = scenario.load()
     for d in (1e3, 5e3, 69.4e3):
         assert float(miss_distance(s.chord_angle(d), s.radius)) == pytest.approx(d, rel=1e-12)
+
+
+def test_holdout_scenarios_differ_from_the_calibration_scenario() -> None:
+    s = scenario.load()
+    assert len(s.time_aware.holdouts) >= 2
+    for h in s.time_aware.holdouts:
+        assert (h.background_inclination, h.operator_inclination) != (s.background.inclination, s.operator.inclination)

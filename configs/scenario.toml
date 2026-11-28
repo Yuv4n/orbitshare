@@ -45,3 +45,11 @@ horizon_days = 2.0
 screening_margin_km = 20.0           # added to the threshold when predicting: J2 short-period terms, see calibrate_margin.py
 own_clearance_km = [30.0, 50.0, 69.0]  # minimum separation inside the operator's own constellation
 calibration_margins_km = [0.0, 10.0, 20.0, 30.0]
+
+[time_aware.holdout.inclination_45]   # held-out scenario: not used to calibrate the screening margin
+background_inclination_deg = 45.0
+operator_inclination_deg = 70.0
+
+[time_aware.holdout.sun_synchronous]  # 97.6 degrees is sun-synchronous at 550 km
+background_inclination_deg = 53.0
+operator_inclination_deg = 97.6
