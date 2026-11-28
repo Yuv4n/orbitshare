@@ -44,8 +44,12 @@ class Scenario:
 
     @property
     def threshold_angle(self) -> float:
-        """Threshold expressed as a geocentric angle (rad) on this shell."""
-        return self.threshold / self.radius
+        """Threshold expressed as a geocentric angle (rad) on this shell.
+
+        The threshold is a straight-line distance, as in cascade, so it maps to the
+        chord angle 2 asin(d / 2R), the inverse of `separation.miss_distance`.
+        """
+        return 2.0 * math.asin(self.threshold / (2.0 * self.radius))
 
 
 def load(path: Path = DEFAULT_CONFIG) -> Scenario:
