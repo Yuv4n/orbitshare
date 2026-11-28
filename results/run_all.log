@@ -1,0 +1,1196 @@
+>> python walker_search.py
+P=1 done
+P=2 done
+P=4 done
+P=5 done
+P=8 done
+P=10 done
+P=20 done
+P=25 done
+P=40 done
+P=50 done
+P=100 done
+P=125 done
+P=200 done
+P=250 done
+P=500 done
+P=1000 done
+best {'planes': 200, 'phasing': 54, 'own_min_km': 148.10549350415604, 'own_pairs_below': 0, 'cross_min_km': 0.0, 'cross_sats_below': 100, 'global_best_own_min_km': 149.51767288126072}
+<< 74 s: python walker_search.py
+>> python ablate_greedy.py
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 0, 'seconds': 6.0941237499937415, 'own_min_km': 40.59772839653546, 'cross_min_km': 38.723508147525465, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 1, 'seconds': 6.029527375008911, 'own_min_km': 41.00799274478962, 'cross_min_km': 37.6539496443001, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 2, 'seconds': 6.649185957852751, 'own_min_km': 38.36199533681014, 'cross_min_km': 40.003462632392655, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 22.170270207803696, 'own_min_km': 49.18672760712574, 'cross_min_km': 51.70877684879184, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 21.3074142918922, 'own_min_km': 49.36604078262834, 'cross_min_km': 53.301935535474904, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 21.793900209013373, 'own_min_km': 53.426067445963746, 'cross_min_km': 50.45829641492382, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 0.09577512508258224, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5713804986275933, 'own_pairs_below': 0, 'cross_sats_below': 142}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 0.09683579090051353, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5789474538792114, 'own_pairs_below': 0, 'cross_sats_below': 142}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 0.09511612495407462, 'own_min_km': 39.437309948123286, 'cross_min_km': 0.6801872424148679, 'own_pairs_below': 0, 'cross_sats_below': 131}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 0, 'seconds': 0.19190704193897545, 'own_min_km': 24.16326951798004, 'cross_min_km': 18.00005029996188, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 1, 'seconds': 0.1968743340112269, 'own_min_km': 24.163269519133145, 'cross_min_km': 17.51666704604775, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 2, 'seconds': 0.19701233389787376, 'own_min_km': 24.163269519776104, 'cross_min_km': 17.920321468437255, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 0, 'seconds': 0.555910584051162, 'own_min_km': 35.600644997252466, 'cross_min_km': 35.87368289246254, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 1, 'seconds': 0.5482809171080589, 'own_min_km': 35.600644993594486, 'cross_min_km': 35.71887810091029, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 2, 'seconds': 0.5474365837872028, 'own_min_km': 35.60064496434642, 'cross_min_km': 35.04578763200231, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 0, 'seconds': 1.874390291981399, 'own_min_km': 51.99074290845967, 'cross_min_km': 51.89780151918721, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 1, 'seconds': 1.8679910840000957, 'own_min_km': 51.41801221284239, 'cross_min_km': 51.05690958547876, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 2, 'seconds': 2.0896133750211447, 'own_min_km': 51.41801218382525, 'cross_min_km': 51.264429581252884, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 0, 'seconds': 6.889512291876599, 'own_min_km': 69.39912827320944, 'cross_min_km': 69.48016546781876, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 1, 'seconds': 7.028572416165844, 'own_min_km': 69.39912838153757, 'cross_min_km': 69.49345814264046, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 2, 'seconds': 6.871419166913256, 'own_min_km': 69.39912838154265, 'cross_min_km': 69.42109495504666, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 0, 'seconds': 28.003564374987036, 'own_min_km': 71.43931168255813, 'cross_min_km': 71.42713118060627, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 1, 'seconds': 26.81943712499924, 'own_min_km': 72.07952528863896, 'cross_min_km': 72.0620396927519, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 2, 'seconds': 26.913254250073805, 'own_min_km': 70.49380159763878, 'cross_min_km': 70.3332175480305, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 0, 'seconds': 0.6311616669408977, 'own_min_km': 35.140170115892346, 'cross_min_km': 35.32058147937971, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 1, 'seconds': 0.6308262089733034, 'own_min_km': 35.04838546055586, 'cross_min_km': 35.24078279786229, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 2, 'seconds': 0.6267129168845713, 'own_min_km': 34.572120410118934, 'cross_min_km': 34.589569778484965, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 0, 'seconds': 8.360989709151909, 'own_min_km': 62.75090327539142, 'cross_min_km': 62.79991809252574, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 1, 'seconds': 8.70670620794408, 'own_min_km': 62.717127478295225, 'cross_min_km': 62.69600392382551, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 2, 'seconds': 8.505564500112087, 'own_min_km': 62.72728325586286, 'cross_min_km': 62.72510233492223, 'own_pairs_below': 0, 'cross_sats_below': 0}
+<< 302 s: python ablate_greedy.py
+>> python numerics.py
+random angles asin float32: max error 3.12 m
+random angles acos float32: max error 3.82e+03 m
+same_plane asin float32: max error 0.00628 m
+same_plane asin float64: max error 0 m
+same_plane acos float32: max error 1.58e+03 m
+same_plane acos float64: max error 0.000642 m
+crossing   asin float32: max error 0.236 m
+crossing   asin float64: max error 0 m
+crossing   acos float32: max error 2.93e+03 m
+crossing   acos float64: max error 0.000272 m
+<< 3 s: python numerics.py
+>> python exp_a_growth.py
+/Users/yuvan/Projects/slotscreen/experiments/exp_a_growth.py:36: RuntimeWarning: invalid value encountered in sin
+  own_km = 2 * s.radius * np.sin(own / 2) / 1e3
+done random seed=0
+done random seed=1
+done random seed=2
+done random seed=3
+done random seed=4
+done random seed=5
+done random seed=6
+done random seed=7
+done random seed=8
+done random seed=9
+done walker seed=0
+done kronecker seed=0
+done kronecker seed=1
+done kronecker seed=2
+done kronecker seed=3
+done kronecker seed=4
+done kronecker seed=5
+done kronecker seed=6
+done kronecker seed=7
+done kronecker seed=8
+done kronecker seed=9
+done halton seed=0
+done greedy_maximin seed=0
+done greedy_maximin seed=1
+done greedy_maximin seed=2
+done greedy_maximin seed=3
+done greedy_maximin seed=4
+done greedy_maximin seed=5
+done greedy_maximin seed=6
+done greedy_maximin seed=7
+done greedy_maximin seed=8
+done greedy_maximin seed=9
+<< 83 s: python exp_a_growth.py
+>> python bench.py
+macOS-27.0.1-arm64-arm-64bit | arm | jax 0.10.2 | numpy 2.4.6
+n=45 done
+n=141 done
+n=447 done
+n=1414 done
+<< 5 s: python bench.py
+>> python bench_cascade.py
+closed_form_numpy_f64                    0.1825 s
+closed_form_jax_f64                      0.0387 s
+closed_form_jax_f32                      0.0177 s
+cascade_one_orbit_with_conjunctions      0.1008 s
+cascade_one_orbit_propagation_only       0.0895 s
+macOS-27.0.1-arm64-arm-64bit | arm64 | jax 0.10.2 | cascade 0.1.10 | period 5738.992815014798 s | 1500 satellites, 1124250 pairs
+<< 7 s: python bench_cascade.py
+>> python exp_b_drift.py --rule all --days 2 --bin-hours 1
+walker j2 hour 1: inter pairs 52, intra pairs 0, 0s
+walker j2 hour 2: inter pairs 72, intra pairs 0, 0s
+walker j2 hour 3: inter pairs 76, intra pairs 0, 0s
+walker j2 hour 4: inter pairs 40, intra pairs 0, 0s
+walker j2 hour 5: inter pairs 64, intra pairs 0, 0s
+walker j2 hour 6: inter pairs 100, intra pairs 0, 0s
+walker j2 hour 7: inter pairs 144, intra pairs 0, 0s
+walker j2 hour 8: inter pairs 96, intra pairs 0, 0s
+walker j2 hour 9: inter pairs 96, intra pairs 0, 0s
+walker j2 hour 10: inter pairs 84, intra pairs 0, 0s
+walker j2 hour 11: inter pairs 80, intra pairs 0, 0s
+walker j2 hour 12: inter pairs 76, intra pairs 0, 0s
+walker j2 hour 13: inter pairs 144, intra pairs 0, 0s
+walker j2 hour 14: inter pairs 84, intra pairs 0, 0s
+walker j2 hour 15: inter pairs 92, intra pairs 0, 0s
+walker j2 hour 16: inter pairs 76, intra pairs 0, 0s
+walker j2 hour 17: inter pairs 80, intra pairs 0, 0s
+walker j2 hour 18: inter pairs 108, intra pairs 0, 0s
+walker j2 hour 19: inter pairs 56, intra pairs 0, 0s
+walker j2 hour 20: inter pairs 64, intra pairs 0, 0s
+walker j2 hour 21: inter pairs 80, intra pairs 0, 0s
+walker j2 hour 22: inter pairs 48, intra pairs 0, 0s
+walker j2 hour 23: inter pairs 88, intra pairs 0, 0s
+walker j2 hour 24: inter pairs 88, intra pairs 0, 0s
+walker j2 hour 25: inter pairs 92, intra pairs 0, 0s
+walker j2 hour 26: inter pairs 132, intra pairs 0, 0s
+walker j2 hour 27: inter pairs 100, intra pairs 0, 0s
+walker j2 hour 28: inter pairs 84, intra pairs 0, 0s
+walker j2 hour 29: inter pairs 120, intra pairs 0, 0s
+walker j2 hour 30: inter pairs 108, intra pairs 0, 0s
+walker j2 hour 31: inter pairs 104, intra pairs 0, 0s
+walker j2 hour 32: inter pairs 116, intra pairs 0, 0s
+walker j2 hour 33: inter pairs 92, intra pairs 0, 0s
+walker j2 hour 34: inter pairs 192, intra pairs 0, 0s
+walker j2 hour 35: inter pairs 76, intra pairs 0, 0s
+walker j2 hour 36: inter pairs 52, intra pairs 0, 0s
+walker j2 hour 37: inter pairs 92, intra pairs 0, 0s
+walker j2 hour 38: inter pairs 88, intra pairs 0, 0s
+walker j2 hour 39: inter pairs 84, intra pairs 0, 0s
+walker j2 hour 40: inter pairs 96, intra pairs 0, 0s
+walker j2 hour 41: inter pairs 56, intra pairs 0, 0s
+walker j2 hour 42: inter pairs 60, intra pairs 0, 0s
+walker j2 hour 43: inter pairs 64, intra pairs 0, 0s
+walker j2 hour 44: inter pairs 76, intra pairs 0, 0s
+walker j2 hour 45: inter pairs 52, intra pairs 0, 0s
+walker j2 hour 46: inter pairs 84, intra pairs 0, 0s
+walker j2 hour 47: inter pairs 104, intra pairs 0, 0s
+walker j2 hour 48: inter pairs 112, intra pairs 0, 0s
+random j2 hour 1: inter pairs 90, intra pairs 119, 0s
+random j2 hour 2: inter pairs 110, intra pairs 106, 0s
+random j2 hour 3: inter pairs 82, intra pairs 121, 0s
+random j2 hour 4: inter pairs 89, intra pairs 118, 0s
+random j2 hour 5: inter pairs 106, intra pairs 95, 0s
+random j2 hour 6: inter pairs 81, intra pairs 129, 0s
+random j2 hour 7: inter pairs 113, intra pairs 118, 0s
+random j2 hour 8: inter pairs 97, intra pairs 100, 0s
+random j2 hour 9: inter pairs 77, intra pairs 117, 0s
+random j2 hour 10: inter pairs 102, intra pairs 104, 0s
+random j2 hour 11: inter pairs 77, intra pairs 121, 0s
+random j2 hour 12: inter pairs 81, intra pairs 121, 0s
+random j2 hour 13: inter pairs 111, intra pairs 92, 0s
+random j2 hour 14: inter pairs 91, intra pairs 128, 0s
+random j2 hour 15: inter pairs 94, intra pairs 118, 0s
+random j2 hour 16: inter pairs 102, intra pairs 101, 0s
+random j2 hour 17: inter pairs 74, intra pairs 113, 0s
+random j2 hour 18: inter pairs 98, intra pairs 111, 0s
+random j2 hour 19: inter pairs 68, intra pairs 116, 0s
+random j2 hour 20: inter pairs 93, intra pairs 121, 0s
+random j2 hour 21: inter pairs 87, intra pairs 92, 0s
+random j2 hour 22: inter pairs 78, intra pairs 126, 0s
+random j2 hour 23: inter pairs 86, intra pairs 115, 0s
+random j2 hour 24: inter pairs 112, intra pairs 99, 0s
+random j2 hour 25: inter pairs 82, intra pairs 114, 0s
+random j2 hour 26: inter pairs 98, intra pairs 118, 0s
+random j2 hour 27: inter pairs 84, intra pairs 111, 0s
+random j2 hour 28: inter pairs 81, intra pairs 120, 0s
+random j2 hour 29: inter pairs 100, intra pairs 96, 0s
+random j2 hour 30: inter pairs 82, intra pairs 123, 0s
+random j2 hour 31: inter pairs 84, intra pairs 116, 0s
+random j2 hour 32: inter pairs 76, intra pairs 99, 0s
+random j2 hour 33: inter pairs 83, intra pairs 117, 0s
+random j2 hour 34: inter pairs 119, intra pairs 122, 0s
+random j2 hour 35: inter pairs 66, intra pairs 101, 0s
+random j2 hour 36: inter pairs 88, intra pairs 120, 0s
+random j2 hour 37: inter pairs 95, intra pairs 100, 0s
+random j2 hour 38: inter pairs 81, intra pairs 122, 0s
+random j2 hour 39: inter pairs 81, intra pairs 116, 0s
+random j2 hour 40: inter pairs 82, intra pairs 97, 0s
+random j2 hour 41: inter pairs 76, intra pairs 122, 0s
+random j2 hour 42: inter pairs 101, intra pairs 121, 0s
+random j2 hour 43: inter pairs 79, intra pairs 96, 0s
+random j2 hour 44: inter pairs 100, intra pairs 120, 0s
+random j2 hour 45: inter pairs 120, intra pairs 100, 0s
+random j2 hour 46: inter pairs 69, intra pairs 119, 0s
+random j2 hour 47: inter pairs 76, intra pairs 115, 0s
+random j2 hour 48: inter pairs 83, intra pairs 100, 0s
+kronecker j2 hour 1: inter pairs 91, intra pairs 0, 0s
+kronecker j2 hour 2: inter pairs 101, intra pairs 0, 0s
+kronecker j2 hour 3: inter pairs 73, intra pairs 0, 0s
+kronecker j2 hour 4: inter pairs 90, intra pairs 0, 0s
+kronecker j2 hour 5: inter pairs 83, intra pairs 0, 0s
+kronecker j2 hour 6: inter pairs 72, intra pairs 0, 0s
+kronecker j2 hour 7: inter pairs 97, intra pairs 0, 0s
+kronecker j2 hour 8: inter pairs 91, intra pairs 0, 0s
+kronecker j2 hour 9: inter pairs 89, intra pairs 0, 0s
+kronecker j2 hour 10: inter pairs 88, intra pairs 0, 0s
+kronecker j2 hour 11: inter pairs 70, intra pairs 0, 0s
+kronecker j2 hour 12: inter pairs 98, intra pairs 0, 0s
+kronecker j2 hour 13: inter pairs 95, intra pairs 0, 0s
+kronecker j2 hour 14: inter pairs 66, intra pairs 0, 0s
+kronecker j2 hour 15: inter pairs 83, intra pairs 0, 0s
+kronecker j2 hour 16: inter pairs 96, intra pairs 0, 0s
+kronecker j2 hour 17: inter pairs 77, intra pairs 0, 0s
+kronecker j2 hour 18: inter pairs 93, intra pairs 0, 0s
+kronecker j2 hour 19: inter pairs 80, intra pairs 0, 0s
+kronecker j2 hour 20: inter pairs 88, intra pairs 0, 0s
+kronecker j2 hour 21: inter pairs 97, intra pairs 0, 0s
+kronecker j2 hour 22: inter pairs 70, intra pairs 0, 0s
+kronecker j2 hour 23: inter pairs 120, intra pairs 0, 0s
+kronecker j2 hour 24: inter pairs 99, intra pairs 0, 0s
+kronecker j2 hour 25: inter pairs 77, intra pairs 0, 0s
+kronecker j2 hour 26: inter pairs 98, intra pairs 0, 0s
+kronecker j2 hour 27: inter pairs 75, intra pairs 0, 0s
+kronecker j2 hour 28: inter pairs 93, intra pairs 0, 0s
+kronecker j2 hour 29: inter pairs 82, intra pairs 0, 0s
+kronecker j2 hour 30: inter pairs 65, intra pairs 0, 0s
+kronecker j2 hour 31: inter pairs 106, intra pairs 0, 0s
+kronecker j2 hour 32: inter pairs 83, intra pairs 0, 0s
+kronecker j2 hour 33: inter pairs 70, intra pairs 0, 0s
+kronecker j2 hour 34: inter pairs 110, intra pairs 0, 0s
+kronecker j2 hour 35: inter pairs 82, intra pairs 0, 0s
+kronecker j2 hour 36: inter pairs 80, intra pairs 0, 0s
+kronecker j2 hour 37: inter pairs 86, intra pairs 0, 0s
+kronecker j2 hour 38: inter pairs 79, intra pairs 0, 0s
+kronecker j2 hour 39: inter pairs 95, intra pairs 0, 0s
+kronecker j2 hour 40: inter pairs 77, intra pairs 0, 0s
+kronecker j2 hour 41: inter pairs 76, intra pairs 0, 0s
+kronecker j2 hour 42: inter pairs 104, intra pairs 0, 0s
+kronecker j2 hour 43: inter pairs 79, intra pairs 0, 0s
+kronecker j2 hour 44: inter pairs 76, intra pairs 0, 0s
+kronecker j2 hour 45: inter pairs 88, intra pairs 0, 0s
+kronecker j2 hour 46: inter pairs 76, intra pairs 0, 0s
+kronecker j2 hour 47: inter pairs 90, intra pairs 0, 0s
+kronecker j2 hour 48: inter pairs 70, intra pairs 0, 0s
+halton j2 hour 1: inter pairs 101, intra pairs 107, 0s
+halton j2 hour 2: inter pairs 111, intra pairs 123, 0s
+halton j2 hour 3: inter pairs 73, intra pairs 119, 0s
+halton j2 hour 4: inter pairs 98, intra pairs 109, 0s
+halton j2 hour 5: inter pairs 87, intra pairs 110, 0s
+halton j2 hour 6: inter pairs 69, intra pairs 112, 0s
+halton j2 hour 7: inter pairs 114, intra pairs 131, 0s
+halton j2 hour 8: inter pairs 82, intra pairs 113, 0s
+halton j2 hour 9: inter pairs 84, intra pairs 101, 0s
+halton j2 hour 10: inter pairs 106, intra pairs 124, 0s
+halton j2 hour 11: inter pairs 92, intra pairs 118, 0s
+halton j2 hour 12: inter pairs 102, intra pairs 109, 0s
+halton j2 hour 13: inter pairs 71, intra pairs 109, 0s
+halton j2 hour 14: inter pairs 90, intra pairs 113, 0s
+halton j2 hour 15: inter pairs 99, intra pairs 128, 0s
+halton j2 hour 16: inter pairs 101, intra pairs 113, 0s
+halton j2 hour 17: inter pairs 80, intra pairs 102, 0s
+halton j2 hour 18: inter pairs 113, intra pairs 127, 0s
+halton j2 hour 19: inter pairs 73, intra pairs 116, 0s
+halton j2 hour 20: inter pairs 89, intra pairs 113, 0s
+halton j2 hour 21: inter pairs 99, intra pairs 111, 0s
+halton j2 hour 22: inter pairs 86, intra pairs 115, 0s
+halton j2 hour 23: inter pairs 97, intra pairs 123, 0s
+halton j2 hour 24: inter pairs 91, intra pairs 112, 0s
+halton j2 hour 25: inter pairs 57, intra pairs 104, 0s
+halton j2 hour 26: inter pairs 119, intra pairs 129, 0s
+halton j2 hour 27: inter pairs 79, intra pairs 110, 0s
+halton j2 hour 28: inter pairs 81, intra pairs 114, 0s
+halton j2 hour 29: inter pairs 92, intra pairs 114, 0s
+halton j2 hour 30: inter pairs 68, intra pairs 119, 0s
+halton j2 hour 31: inter pairs 84, intra pairs 118, 0s
+halton j2 hour 32: inter pairs 93, intra pairs 113, 0s
+halton j2 hour 33: inter pairs 68, intra pairs 106, 0s
+halton j2 hour 34: inter pairs 104, intra pairs 131, 0s
+halton j2 hour 35: inter pairs 68, intra pairs 105, 0s
+halton j2 hour 36: inter pairs 86, intra pairs 114, 0s
+halton j2 hour 37: inter pairs 97, intra pairs 119, 0s
+halton j2 hour 38: inter pairs 89, intra pairs 119, 0s
+halton j2 hour 39: inter pairs 99, intra pairs 110, 0s
+halton j2 hour 40: inter pairs 86, intra pairs 111, 0s
+halton j2 hour 41: inter pairs 75, intra pairs 107, 0s
+halton j2 hour 42: inter pairs 113, intra pairs 135, 0s
+halton j2 hour 43: inter pairs 79, intra pairs 99, 0s
+halton j2 hour 44: inter pairs 108, intra pairs 116, 0s
+halton j2 hour 45: inter pairs 99, intra pairs 124, 0s
+halton j2 hour 46: inter pairs 86, intra pairs 117, 0s
+halton j2 hour 47: inter pairs 93, intra pairs 109, 0s
+halton j2 hour 48: inter pairs 71, intra pairs 112, 0s
+greedy_maximin j2 hour 1: inter pairs 0, intra pairs 0, 0s
+greedy_maximin j2 hour 2: inter pairs 0, intra pairs 0, 0s
+greedy_maximin j2 hour 3: inter pairs 26, intra pairs 0, 0s
+greedy_maximin j2 hour 4: inter pairs 53, intra pairs 0, 0s
+greedy_maximin j2 hour 5: inter pairs 116, intra pairs 0, 0s
+greedy_maximin j2 hour 6: inter pairs 90, intra pairs 0, 0s
+greedy_maximin j2 hour 7: inter pairs 85, intra pairs 0, 0s
+greedy_maximin j2 hour 8: inter pairs 100, intra pairs 0, 0s
+greedy_maximin j2 hour 9: inter pairs 120, intra pairs 0, 0s
+greedy_maximin j2 hour 10: inter pairs 109, intra pairs 0, 0s
+greedy_maximin j2 hour 11: inter pairs 84, intra pairs 0, 0s
+greedy_maximin j2 hour 12: inter pairs 104, intra pairs 0, 0s
+greedy_maximin j2 hour 13: inter pairs 94, intra pairs 0, 0s
+greedy_maximin j2 hour 14: inter pairs 102, intra pairs 0, 0s
+greedy_maximin j2 hour 15: inter pairs 134, intra pairs 0, 0s
+greedy_maximin j2 hour 16: inter pairs 95, intra pairs 0, 0s
+greedy_maximin j2 hour 17: inter pairs 68, intra pairs 0, 0s
+greedy_maximin j2 hour 18: inter pairs 161, intra pairs 0, 0s
+greedy_maximin j2 hour 19: inter pairs 114, intra pairs 0, 0s
+greedy_maximin j2 hour 20: inter pairs 170, intra pairs 0, 0s
+greedy_maximin j2 hour 21: inter pairs 150, intra pairs 0, 0s
+greedy_maximin j2 hour 22: inter pairs 135, intra pairs 0, 0s
+greedy_maximin j2 hour 23: inter pairs 115, intra pairs 0, 0s
+greedy_maximin j2 hour 24: inter pairs 86, intra pairs 0, 0s
+greedy_maximin j2 hour 25: inter pairs 87, intra pairs 0, 0s
+greedy_maximin j2 hour 26: inter pairs 56, intra pairs 0, 0s
+greedy_maximin j2 hour 27: inter pairs 67, intra pairs 0, 0s
+greedy_maximin j2 hour 28: inter pairs 73, intra pairs 0, 0s
+greedy_maximin j2 hour 29: inter pairs 53, intra pairs 0, 0s
+greedy_maximin j2 hour 30: inter pairs 47, intra pairs 0, 0s
+greedy_maximin j2 hour 31: inter pairs 104, intra pairs 0, 0s
+greedy_maximin j2 hour 32: inter pairs 82, intra pairs 0, 0s
+greedy_maximin j2 hour 33: inter pairs 73, intra pairs 0, 0s
+greedy_maximin j2 hour 34: inter pairs 153, intra pairs 0, 0s
+greedy_maximin j2 hour 35: inter pairs 123, intra pairs 0, 0s
+greedy_maximin j2 hour 36: inter pairs 140, intra pairs 0, 0s
+greedy_maximin j2 hour 37: inter pairs 105, intra pairs 0, 0s
+greedy_maximin j2 hour 38: inter pairs 107, intra pairs 0, 0s
+greedy_maximin j2 hour 39: inter pairs 103, intra pairs 0, 0s
+greedy_maximin j2 hour 40: inter pairs 76, intra pairs 0, 0s
+greedy_maximin j2 hour 41: inter pairs 63, intra pairs 0, 0s
+greedy_maximin j2 hour 42: inter pairs 42, intra pairs 0, 0s
+greedy_maximin j2 hour 43: inter pairs 39, intra pairs 0, 0s
+greedy_maximin j2 hour 44: inter pairs 61, intra pairs 0, 0s
+greedy_maximin j2 hour 45: inter pairs 47, intra pairs 0, 0s
+greedy_maximin j2 hour 46: inter pairs 52, intra pairs 0, 0s
+greedy_maximin j2 hour 47: inter pairs 67, intra pairs 0, 0s
+greedy_maximin j2 hour 48: inter pairs 51, intra pairs 0, 0s
+<< 57 s: python exp_b_drift.py --rule all --days 2 --bin-hours 1
+>> python exp_b_drift.py --rule all --days 30
+walker j2 hour 24: inter pairs 1952, intra pairs 0, 1s
+walker j2 hour 48: inter pairs 2148, intra pairs 0, 1s
+walker j2 hour 72: inter pairs 2068, intra pairs 0, 1s
+walker j2 hour 96: inter pairs 2132, intra pairs 0, 1s
+walker j2 hour 120: inter pairs 2052, intra pairs 0, 1s
+walker j2 hour 144: inter pairs 2028, intra pairs 0, 1s
+walker j2 hour 168: inter pairs 1964, intra pairs 0, 1s
+walker j2 hour 192: inter pairs 2000, intra pairs 0, 1s
+walker j2 hour 216: inter pairs 2136, intra pairs 0, 1s
+walker j2 hour 240: inter pairs 2064, intra pairs 0, 1s
+walker j2 hour 264: inter pairs 1880, intra pairs 0, 1s
+walker j2 hour 288: inter pairs 2000, intra pairs 0, 1s
+walker j2 hour 312: inter pairs 2092, intra pairs 0, 1s
+walker j2 hour 336: inter pairs 2152, intra pairs 0, 1s
+walker j2 hour 360: inter pairs 2040, intra pairs 0, 1s
+walker j2 hour 384: inter pairs 2060, intra pairs 0, 1s
+walker j2 hour 408: inter pairs 2056, intra pairs 0, 1s
+walker j2 hour 432: inter pairs 2136, intra pairs 0, 1s
+walker j2 hour 456: inter pairs 2260, intra pairs 0, 1s
+walker j2 hour 480: inter pairs 2064, intra pairs 0, 1s
+walker j2 hour 504: inter pairs 1928, intra pairs 0, 1s
+walker j2 hour 528: inter pairs 1840, intra pairs 0, 1s
+walker j2 hour 552: inter pairs 2028, intra pairs 0, 1s
+walker j2 hour 576: inter pairs 2000, intra pairs 0, 1s
+walker j2 hour 600: inter pairs 2160, intra pairs 0, 1s
+walker j2 hour 624: inter pairs 1940, intra pairs 0, 1s
+walker j2 hour 648: inter pairs 1920, intra pairs 0, 1s
+walker j2 hour 672: inter pairs 1932, intra pairs 0, 1s
+walker j2 hour 696: inter pairs 2000, intra pairs 0, 1s
+walker j2 hour 720: inter pairs 2044, intra pairs 0, 1s
+random j2 hour 24: inter pairs 2126, intra pairs 157, 1s
+random j2 hour 48: inter pairs 2025, intra pairs 159, 1s
+random j2 hour 72: inter pairs 2102, intra pairs 160, 1s
+random j2 hour 96: inter pairs 2065, intra pairs 164, 1s
+random j2 hour 120: inter pairs 2069, intra pairs 166, 1s
+random j2 hour 144: inter pairs 2066, intra pairs 163, 1s
+random j2 hour 168: inter pairs 2073, intra pairs 165, 1s
+random j2 hour 192: inter pairs 2022, intra pairs 166, 1s
+random j2 hour 216: inter pairs 2019, intra pairs 167, 1s
+random j2 hour 240: inter pairs 1979, intra pairs 171, 1s
+random j2 hour 264: inter pairs 2070, intra pairs 175, 1s
+random j2 hour 288: inter pairs 2013, intra pairs 173, 1s
+random j2 hour 312: inter pairs 2064, intra pairs 171, 1s
+random j2 hour 336: inter pairs 2031, intra pairs 170, 1s
+random j2 hour 360: inter pairs 2013, intra pairs 175, 1s
+random j2 hour 384: inter pairs 2104, intra pairs 177, 1s
+random j2 hour 408: inter pairs 2097, intra pairs 176, 1s
+random j2 hour 432: inter pairs 2089, intra pairs 175, 1s
+random j2 hour 456: inter pairs 2069, intra pairs 175, 1s
+random j2 hour 480: inter pairs 2074, intra pairs 173, 1s
+random j2 hour 504: inter pairs 2058, intra pairs 172, 1s
+random j2 hour 528: inter pairs 2081, intra pairs 174, 1s
+random j2 hour 552: inter pairs 2060, intra pairs 174, 1s
+random j2 hour 576: inter pairs 1970, intra pairs 169, 1s
+random j2 hour 600: inter pairs 2050, intra pairs 169, 1s
+random j2 hour 624: inter pairs 2026, intra pairs 165, 1s
+random j2 hour 648: inter pairs 2056, intra pairs 168, 1s
+random j2 hour 672: inter pairs 2044, intra pairs 168, 1s
+random j2 hour 696: inter pairs 2104, intra pairs 166, 1s
+random j2 hour 720: inter pairs 2032, intra pairs 163, 1s
+kronecker j2 hour 24: inter pairs 2034, intra pairs 0, 1s
+kronecker j2 hour 48: inter pairs 1973, intra pairs 0, 1s
+kronecker j2 hour 72: inter pairs 2080, intra pairs 0, 1s
+kronecker j2 hour 96: inter pairs 2073, intra pairs 0, 1s
+kronecker j2 hour 120: inter pairs 2049, intra pairs 0, 1s
+kronecker j2 hour 144: inter pairs 2046, intra pairs 0, 1s
+kronecker j2 hour 168: inter pairs 2064, intra pairs 0, 1s
+kronecker j2 hour 192: inter pairs 2087, intra pairs 0, 1s
+kronecker j2 hour 216: inter pairs 2039, intra pairs 0, 1s
+kronecker j2 hour 240: inter pairs 2070, intra pairs 0, 1s
+kronecker j2 hour 264: inter pairs 1977, intra pairs 0, 1s
+kronecker j2 hour 288: inter pairs 2041, intra pairs 0, 1s
+kronecker j2 hour 312: inter pairs 2075, intra pairs 0, 1s
+kronecker j2 hour 336: inter pairs 2127, intra pairs 0, 1s
+kronecker j2 hour 360: inter pairs 2097, intra pairs 0, 1s
+kronecker j2 hour 384: inter pairs 2100, intra pairs 0, 1s
+kronecker j2 hour 408: inter pairs 2114, intra pairs 0, 1s
+kronecker j2 hour 432: inter pairs 1987, intra pairs 0, 1s
+kronecker j2 hour 456: inter pairs 2119, intra pairs 0, 1s
+kronecker j2 hour 480: inter pairs 2040, intra pairs 0, 1s
+kronecker j2 hour 504: inter pairs 2043, intra pairs 0, 1s
+kronecker j2 hour 528: inter pairs 2082, intra pairs 0, 1s
+kronecker j2 hour 552: inter pairs 2029, intra pairs 0, 1s
+kronecker j2 hour 576: inter pairs 2142, intra pairs 0, 1s
+kronecker j2 hour 600: inter pairs 2069, intra pairs 0, 1s
+kronecker j2 hour 624: inter pairs 2036, intra pairs 0, 1s
+kronecker j2 hour 648: inter pairs 1983, intra pairs 0, 1s
+kronecker j2 hour 672: inter pairs 2049, intra pairs 0, 1s
+kronecker j2 hour 696: inter pairs 1976, intra pairs 0, 1s
+kronecker j2 hour 720: inter pairs 2037, intra pairs 0, 1s
+halton j2 hour 24: inter pairs 2152, intra pairs 167, 1s
+halton j2 hour 48: inter pairs 2022, intra pairs 169, 1s
+halton j2 hour 72: inter pairs 2075, intra pairs 171, 1s
+halton j2 hour 96: inter pairs 2107, intra pairs 174, 1s
+halton j2 hour 120: inter pairs 2071, intra pairs 175, 1s
+halton j2 hour 144: inter pairs 2016, intra pairs 176, 1s
+halton j2 hour 168: inter pairs 2063, intra pairs 175, 1s
+halton j2 hour 192: inter pairs 2015, intra pairs 172, 1s
+halton j2 hour 216: inter pairs 2003, intra pairs 170, 1s
+halton j2 hour 240: inter pairs 2071, intra pairs 169, 1s
+halton j2 hour 264: inter pairs 2042, intra pairs 172, 1s
+halton j2 hour 288: inter pairs 2047, intra pairs 176, 1s
+halton j2 hour 312: inter pairs 2037, intra pairs 178, 1s
+halton j2 hour 336: inter pairs 2034, intra pairs 178, 1s
+halton j2 hour 360: inter pairs 2010, intra pairs 173, 1s
+halton j2 hour 384: inter pairs 2086, intra pairs 173, 1s
+halton j2 hour 408: inter pairs 2025, intra pairs 171, 1s
+halton j2 hour 432: inter pairs 2121, intra pairs 173, 1s
+halton j2 hour 456: inter pairs 2094, intra pairs 174, 1s
+halton j2 hour 480: inter pairs 2077, intra pairs 174, 1s
+halton j2 hour 504: inter pairs 2028, intra pairs 174, 1s
+halton j2 hour 528: inter pairs 2051, intra pairs 178, 1s
+halton j2 hour 552: inter pairs 1979, intra pairs 180, 1s
+halton j2 hour 576: inter pairs 2066, intra pairs 184, 1s
+halton j2 hour 600: inter pairs 1980, intra pairs 181, 1s
+halton j2 hour 624: inter pairs 2040, intra pairs 180, 1s
+halton j2 hour 648: inter pairs 2039, intra pairs 174, 1s
+halton j2 hour 672: inter pairs 1964, intra pairs 174, 1s
+halton j2 hour 696: inter pairs 2010, intra pairs 177, 1s
+halton j2 hour 720: inter pairs 2064, intra pairs 178, 1s
+greedy_maximin j2 hour 24: inter pairs 2218, intra pairs 0, 1s
+greedy_maximin j2 hour 48: inter pairs 1828, intra pairs 0, 1s
+greedy_maximin j2 hour 72: inter pairs 2009, intra pairs 0, 1s
+greedy_maximin j2 hour 96: inter pairs 2233, intra pairs 0, 1s
+greedy_maximin j2 hour 120: inter pairs 2101, intra pairs 0, 1s
+greedy_maximin j2 hour 144: inter pairs 2132, intra pairs 0, 1s
+greedy_maximin j2 hour 168: inter pairs 2063, intra pairs 0, 1s
+greedy_maximin j2 hour 192: inter pairs 2024, intra pairs 0, 1s
+greedy_maximin j2 hour 216: inter pairs 1999, intra pairs 0, 1s
+greedy_maximin j2 hour 240: inter pairs 1963, intra pairs 0, 1s
+greedy_maximin j2 hour 264: inter pairs 2158, intra pairs 0, 1s
+greedy_maximin j2 hour 288: inter pairs 1874, intra pairs 0, 1s
+greedy_maximin j2 hour 312: inter pairs 2087, intra pairs 0, 1s
+greedy_maximin j2 hour 336: inter pairs 2038, intra pairs 0, 1s
+greedy_maximin j2 hour 360: inter pairs 2083, intra pairs 0, 1s
+greedy_maximin j2 hour 384: inter pairs 2163, intra pairs 0, 1s
+greedy_maximin j2 hour 408: inter pairs 2122, intra pairs 0, 1s
+greedy_maximin j2 hour 432: inter pairs 2025, intra pairs 0, 1s
+greedy_maximin j2 hour 456: inter pairs 2108, intra pairs 0, 1s
+greedy_maximin j2 hour 480: inter pairs 2138, intra pairs 0, 1s
+greedy_maximin j2 hour 504: inter pairs 2221, intra pairs 0, 1s
+greedy_maximin j2 hour 528: inter pairs 1980, intra pairs 0, 1s
+greedy_maximin j2 hour 552: inter pairs 1870, intra pairs 0, 1s
+greedy_maximin j2 hour 576: inter pairs 2028, intra pairs 0, 1s
+greedy_maximin j2 hour 600: inter pairs 1994, intra pairs 0, 1s
+greedy_maximin j2 hour 624: inter pairs 2144, intra pairs 0, 1s
+greedy_maximin j2 hour 648: inter pairs 1948, intra pairs 0, 1s
+greedy_maximin j2 hour 672: inter pairs 2120, intra pairs 0, 1s
+greedy_maximin j2 hour 696: inter pairs 2177, intra pairs 0, 1s
+greedy_maximin j2 hour 720: inter pairs 1983, intra pairs 0, 1s
+<< 196 s: python exp_b_drift.py --rule all --days 30
+>> python exp_b_drift.py --rule greedy_maximin --days 30 --model full
+greedy_maximin full hour 24: inter pairs 2242, intra pairs 0, 2s
+greedy_maximin full hour 48: inter pairs 1770, intra pairs 0, 2s
+greedy_maximin full hour 72: inter pairs 1931, intra pairs 0, 2s
+greedy_maximin full hour 96: inter pairs 2241, intra pairs 0, 2s
+greedy_maximin full hour 120: inter pairs 2032, intra pairs 0, 2s
+greedy_maximin full hour 144: inter pairs 2104, intra pairs 0, 2s
+greedy_maximin full hour 168: inter pairs 1985, intra pairs 0, 2s
+greedy_maximin full hour 192: inter pairs 2025, intra pairs 0, 2s
+greedy_maximin full hour 216: inter pairs 1953, intra pairs 0, 2s
+greedy_maximin full hour 240: inter pairs 1960, intra pairs 0, 2s
+greedy_maximin full hour 264: inter pairs 2163, intra pairs 0, 2s
+greedy_maximin full hour 288: inter pairs 1920, intra pairs 0, 2s
+greedy_maximin full hour 312: inter pairs 1905, intra pairs 0, 2s
+greedy_maximin full hour 336: inter pairs 1981, intra pairs 0, 2s
+greedy_maximin full hour 360: inter pairs 1903, intra pairs 0, 2s
+greedy_maximin full hour 384: inter pairs 2251, intra pairs 0, 2s
+greedy_maximin full hour 408: inter pairs 1918, intra pairs 0, 2s
+greedy_maximin full hour 432: inter pairs 1843, intra pairs 0, 2s
+greedy_maximin full hour 456: inter pairs 1922, intra pairs 0, 2s
+greedy_maximin full hour 480: inter pairs 2029, intra pairs 0, 2s
+greedy_maximin full hour 504: inter pairs 1871, intra pairs 0, 2s
+greedy_maximin full hour 528: inter pairs 1882, intra pairs 0, 2s
+greedy_maximin full hour 552: inter pairs 1720, intra pairs 0, 2s
+greedy_maximin full hour 576: inter pairs 1821, intra pairs 0, 2s
+greedy_maximin full hour 600: inter pairs 1630, intra pairs 0, 2s
+greedy_maximin full hour 624: inter pairs 1933, intra pairs 0, 2s
+greedy_maximin full hour 648: inter pairs 1560, intra pairs 0, 2s
+greedy_maximin full hour 672: inter pairs 1989, intra pairs 0, 2s
+greedy_maximin full hour 696: inter pairs 1794, intra pairs 0, 2s
+greedy_maximin full hour 720: inter pairs 1791, intra pairs 0, 2s
+<< 68 s: python exp_b_drift.py --rule greedy_maximin --days 30 --model full
+>> python exp_b_drift.py --rule walker --days 30 --model full
+walker full hour 24: inter pairs 1956, intra pairs 0, 2s
+walker full hour 48: inter pairs 2052, intra pairs 0, 2s
+walker full hour 72: inter pairs 2194, intra pairs 0, 2s
+walker full hour 96: inter pairs 2246, intra pairs 0, 2s
+walker full hour 120: inter pairs 2022, intra pairs 0, 2s
+walker full hour 144: inter pairs 2028, intra pairs 0, 2s
+walker full hour 168: inter pairs 1874, intra pairs 0, 2s
+walker full hour 192: inter pairs 2102, intra pairs 0, 2s
+walker full hour 216: inter pairs 2052, intra pairs 0, 2s
+walker full hour 240: inter pairs 1936, intra pairs 0, 2s
+walker full hour 264: inter pairs 1882, intra pairs 0, 2s
+walker full hour 288: inter pairs 1940, intra pairs 0, 2s
+walker full hour 312: inter pairs 2074, intra pairs 0, 2s
+walker full hour 336: inter pairs 2000, intra pairs 0, 2s
+walker full hour 360: inter pairs 1954, intra pairs 0, 2s
+walker full hour 384: inter pairs 1928, intra pairs 0, 2s
+walker full hour 408: inter pairs 1792, intra pairs 0, 2s
+walker full hour 432: inter pairs 1952, intra pairs 0, 2s
+walker full hour 456: inter pairs 2110, intra pairs 0, 2s
+walker full hour 480: inter pairs 2028, intra pairs 0, 2s
+walker full hour 504: inter pairs 1804, intra pairs 0, 2s
+walker full hour 528: inter pairs 1794, intra pairs 0, 2s
+walker full hour 552: inter pairs 1916, intra pairs 0, 2s
+walker full hour 576: inter pairs 1884, intra pairs 0, 2s
+walker full hour 600: inter pairs 1894, intra pairs 0, 2s
+walker full hour 624: inter pairs 1796, intra pairs 0, 2s
+walker full hour 648: inter pairs 1680, intra pairs 0, 2s
+walker full hour 672: inter pairs 1790, intra pairs 0, 2s
+walker full hour 696: inter pairs 1810, intra pairs 0, 2s
+walker full hour 720: inter pairs 1852, intra pairs 0, 3s
+<< 66 s: python exp_b_drift.py --rule walker --days 30 --model full
+>> python exp_b_drift.py --rule kronecker --days 30 --model full
+kronecker full hour 24: inter pairs 2038, intra pairs 0, 2s
+kronecker full hour 48: inter pairs 2022, intra pairs 0, 2s
+kronecker full hour 72: inter pairs 2017, intra pairs 0, 2s
+kronecker full hour 96: inter pairs 2070, intra pairs 0, 2s
+kronecker full hour 120: inter pairs 2021, intra pairs 0, 2s
+kronecker full hour 144: inter pairs 2087, intra pairs 0, 2s
+kronecker full hour 168: inter pairs 2020, intra pairs 0, 2s
+kronecker full hour 192: inter pairs 2016, intra pairs 0, 2s
+kronecker full hour 216: inter pairs 1940, intra pairs 0, 2s
+kronecker full hour 240: inter pairs 2000, intra pairs 0, 2s
+kronecker full hour 264: inter pairs 2025, intra pairs 0, 2s
+kronecker full hour 288: inter pairs 2030, intra pairs 0, 2s
+kronecker full hour 312: inter pairs 1964, intra pairs 0, 2s
+kronecker full hour 336: inter pairs 1994, intra pairs 0, 2s
+kronecker full hour 360: inter pairs 1948, intra pairs 0, 2s
+kronecker full hour 384: inter pairs 1964, intra pairs 0, 2s
+kronecker full hour 408: inter pairs 1901, intra pairs 0, 2s
+kronecker full hour 432: inter pairs 2027, intra pairs 0, 2s
+kronecker full hour 456: inter pairs 1934, intra pairs 0, 2s
+kronecker full hour 480: inter pairs 1921, intra pairs 0, 2s
+kronecker full hour 504: inter pairs 1880, intra pairs 0, 2s
+kronecker full hour 528: inter pairs 1835, intra pairs 0, 2s
+kronecker full hour 552: inter pairs 1799, intra pairs 0, 2s
+kronecker full hour 576: inter pairs 1810, intra pairs 0, 2s
+kronecker full hour 600: inter pairs 1737, intra pairs 0, 3s
+kronecker full hour 624: inter pairs 1825, intra pairs 0, 3s
+kronecker full hour 648: inter pairs 1755, intra pairs 0, 6s
+kronecker full hour 672: inter pairs 1804, intra pairs 0, 7s
+kronecker full hour 696: inter pairs 1764, intra pairs 0, 3s
+kronecker full hour 720: inter pairs 1832, intra pairs 0, 2s
+<< 392 s: python exp_b_drift.py --rule kronecker --days 30 --model full
+>> python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating
+greedy_maximin j2 hour 24: inter pairs 1611, intra pairs 1341, 4s
+greedy_maximin j2 hour 48: inter pairs 1700, intra pairs 1686, 3s
+greedy_maximin j2 hour 72: inter pairs 1668, intra pairs 1841, 3s
+greedy_maximin j2 hour 96: inter pairs 1669, intra pairs 1868, 3s
+greedy_maximin j2 hour 120: inter pairs 1710, intra pairs 1702, 1s
+greedy_maximin j2 hour 144: inter pairs 1500, intra pairs 1705, 2s
+greedy_maximin j2 hour 168: inter pairs 1574, intra pairs 1626, 1s
+<< 263 s: python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating
+>> python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
+greedy_maximin j2 hour 1: inter pairs 0, intra pairs 0, 0s
+greedy_maximin j2 hour 2: inter pairs 17, intra pairs 2, 0s
+greedy_maximin j2 hour 3: inter pairs 16, intra pairs 4, 0s
+greedy_maximin j2 hour 4: inter pairs 65, intra pairs 39, 0s
+greedy_maximin j2 hour 5: inter pairs 87, intra pairs 70, 0s
+greedy_maximin j2 hour 6: inter pairs 30, intra pairs 12, 0s
+greedy_maximin j2 hour 7: inter pairs 103, intra pairs 72, 0s
+greedy_maximin j2 hour 8: inter pairs 77, intra pairs 62, 0s
+greedy_maximin j2 hour 9: inter pairs 69, intra pairs 77, 0s
+greedy_maximin j2 hour 10: inter pairs 115, intra pairs 99, 0s
+greedy_maximin j2 hour 11: inter pairs 35, intra pairs 37, 0s
+greedy_maximin j2 hour 12: inter pairs 112, intra pairs 84, 0s
+greedy_maximin j2 hour 13: inter pairs 102, intra pairs 92, 0s
+greedy_maximin j2 hour 14: inter pairs 48, intra pairs 33, 0s
+greedy_maximin j2 hour 15: inter pairs 109, intra pairs 86, 0s
+greedy_maximin j2 hour 16: inter pairs 74, intra pairs 69, 0s
+greedy_maximin j2 hour 17: inter pairs 71, intra pairs 59, 0s
+greedy_maximin j2 hour 18: inter pairs 112, intra pairs 101, 0s
+greedy_maximin j2 hour 19: inter pairs 43, intra pairs 53, 0s
+greedy_maximin j2 hour 20: inter pairs 88, intra pairs 94, 0s
+greedy_maximin j2 hour 21: inter pairs 89, intra pairs 101, 0s
+greedy_maximin j2 hour 22: inter pairs 51, intra pairs 46, 0s
+greedy_maximin j2 hour 23: inter pairs 117, intra pairs 106, 0s
+greedy_maximin j2 hour 24: inter pairs 96, intra pairs 80, 0s
+greedy_maximin j2 hour 25: inter pairs 59, intra pairs 65, 0s
+greedy_maximin j2 hour 26: inter pairs 117, intra pairs 116, 0s
+greedy_maximin j2 hour 27: inter pairs 51, intra pairs 48, 0s
+greedy_maximin j2 hour 28: inter pairs 74, intra pairs 95, 0s
+greedy_maximin j2 hour 29: inter pairs 74, intra pairs 87, 0s
+greedy_maximin j2 hour 30: inter pairs 51, intra pairs 39, 0s
+greedy_maximin j2 hour 31: inter pairs 104, intra pairs 98, 0s
+greedy_maximin j2 hour 32: inter pairs 102, intra pairs 68, 0s
+greedy_maximin j2 hour 33: inter pairs 67, intra pairs 56, 0s
+greedy_maximin j2 hour 34: inter pairs 125, intra pairs 120, 0s
+greedy_maximin j2 hour 35: inter pairs 86, intra pairs 59, 0s
+greedy_maximin j2 hour 36: inter pairs 100, intra pairs 98, 0s
+greedy_maximin j2 hour 37: inter pairs 107, intra pairs 120, 0s
+greedy_maximin j2 hour 38: inter pairs 58, intra pairs 56, 0s
+greedy_maximin j2 hour 39: inter pairs 108, intra pairs 114, 0s
+greedy_maximin j2 hour 40: inter pairs 114, intra pairs 99, 0s
+greedy_maximin j2 hour 41: inter pairs 61, intra pairs 78, 0s
+greedy_maximin j2 hour 42: inter pairs 98, intra pairs 102, 0s
+greedy_maximin j2 hour 43: inter pairs 57, intra pairs 67, 0s
+greedy_maximin j2 hour 44: inter pairs 88, intra pairs 111, 0s
+greedy_maximin j2 hour 45: inter pairs 98, intra pairs 123, 0s
+greedy_maximin j2 hour 46: inter pairs 55, intra pairs 64, 0s
+greedy_maximin j2 hour 47: inter pairs 107, intra pairs 129, 0s
+greedy_maximin j2 hour 48: inter pairs 135, intra pairs 97, 0s
+<< 1982 s: python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
+>> python first_conjunction.py
+{'rule': 'greedy_maximin', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 2.1493028234361264, 'inter_analytic_first_h': 2.0833333333333335}
+{'rule': 'walker', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 5.6303141366292215e-06, 'inter_analytic_first_h': 0.08333333333333333}
+{'rule': 'kronecker', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 0.0008428520936893916, 'inter_analytic_first_h': 0.08333333333333333}
+{'rule': 'random', 'intra_cascade_first_h': 0.0002984730793835823, 'intra_analytic_first_h': 0.08333333333333333, 'inter_cascade_first_h': 0.003083085345593227, 'inter_analytic_first_h': 0.08333333333333333}
+{'rule': 'halton', 'intra_cascade_first_h': 0.0005459816336273102, 'intra_analytic_first_h': 0.08333333333333333, 'inter_cascade_first_h': 0.0033348395914637556, 'inter_analytic_first_h': 0.08333333333333333}
+<< 7068 s: python first_conjunction.py
+>> python exp_d_time_aware.py
+{'rule': 'random', 'own_clearance_km': nan, 'own_min_km': 0.0024851303679041836, 'cross_min_km': 0.10991627296436488, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.7106768652600335}
+{'rule': 'walker', 'own_clearance_km': nan, 'own_min_km': 148.10549350415604, 'cross_min_km': 0.0, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.3887903991490775, 'plain_first_h': 0.0, 'plain_median_h': 1.7106768652600335}
+{'rule': 'kronecker', 'own_clearance_km': nan, 'own_min_km': 39.437309948119946, 'cross_min_km': 0.11189695589229234, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.5551607866000305}
+{'rule': 'halton', 'own_clearance_km': nan, 'own_min_km': 0.021866305052317632, 'cross_min_km': 0.012116889079004628, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.3996447079400276}
+{'rule': 'greedy_maximin', 'own_clearance_km': nan, 'own_min_km': 69.39912827320944, 'cross_min_km': 69.48016546781876, 'fill_seconds': nan, 'screened_first_h': 1.55516159659631, 'screened_p10_h': 2.3327423948944648, 'screened_median_h': 3.8879039914907745, 'plain_first_h': 2.177225101240043, 'plain_median_h': 3.8879019665000767}
+scored 262144 candidates in 20.9s; grid step 2799s
+{'rule': 'time_aware_30km', 'own_clearance_km': 30.0, 'own_min_km': 30.41456004039628, 'cross_min_km': 25.040030760842324, 'fill_seconds': 27.097347292117774, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 6.22064638638524, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 7.309255697020144}
+{'rule': 'time_aware_50km', 'own_clearance_km': 50.0, 'own_min_km': 50.915945726121514, 'cross_min_km': 25.018169753794854, 'fill_seconds': 26.912564875092357, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 5.443065588087085, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 6.998223539700137}
+{'rule': 'time_aware_69km', 'own_clearance_km': 69.0, 'own_min_km': 69.39912773981894, 'cross_min_km': 25.018169753794854, 'fill_seconds': 27.157750957878307, 'screened_first_h': 3.8879039914907745, 'screened_p10_h': 4.6654847897889296, 'screened_median_h': 6.22064638638524, 'plain_first_h': 3.8879019665000767, 'plain_median_h': 6.998223539700137}
+<< 246 s: python exp_d_time_aware.py
+>> python calibrate_margin.py
+{'margin_km': 0.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.15551607866000305, 'predicted_first_h': 6.687191382380131, 'cascade_first_inter_h': 0.1330430604482255, 'cascade_first_intra_h': nan}
+{'margin_km': 10.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.4665483169795611, 'predicted_first_h': 6.065128120734295, 'cascade_first_inter_h': 0.42592045551608304, 'cascade_first_intra_h': nan}
+{'margin_km': 20.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.777580798298155, 'predicted_first_h': 5.443065588087085, 'cascade_first_inter_h': 5.332470303134254, 'cascade_first_intra_h': nan}
+{'margin_km': 30.0, 'own_clearance_km': 40.0, 'grid_step_h': 1.088613684616407, 'predicted_first_h': 4.354454738465628, 'cascade_first_inter_h': 4.445336117244787, 'cascade_first_intra_h': nan}
+<< 4758 s: python calibrate_margin.py
+>> python first_conjunction.py --rules greedy_maximin time_aware_30km time_aware_50km time_aware_69km --hours 14 --step-minutes 10 --out first_conjunction_time_aware.csv
+{'rule': 'greedy_maximin', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 2.149302823436126, 'inter_analytic_first_h': 2.1666666666666665}
+{'rule': 'time_aware_30km', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 5.666005699735334, 'inter_analytic_first_h': 5.333333333333333}
+{'rule': 'time_aware_50km', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 5.349287712373388, 'inter_analytic_first_h': 5.166666666666667}
+{'rule': 'time_aware_69km', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 3.7930460358769014, 'inter_analytic_first_h': 3.6666666666666665}
+<< 67 s: python first_conjunction.py --rules greedy_maximin time_aware_30km time_aware_50km time_aware_69km --hours 14 --step-minutes 10 --out first_conjunction_time_aware.csv
+>> python exp_b_drift.py --rule time_aware_50km --days 2 --bin-hours 1
+time_aware_50km j2 hour 1: inter pairs 0, intra pairs 0, 0s
+time_aware_50km j2 hour 2: inter pairs 0, intra pairs 0, 0s
+time_aware_50km j2 hour 3: inter pairs 0, intra pairs 0, 0s
+time_aware_50km j2 hour 4: inter pairs 0, intra pairs 0, 0s
+time_aware_50km j2 hour 5: inter pairs 0, intra pairs 0, 0s
+time_aware_50km j2 hour 6: inter pairs 22, intra pairs 0, 0s
+time_aware_50km j2 hour 7: inter pairs 121, intra pairs 0, 0s
+time_aware_50km j2 hour 8: inter pairs 175, intra pairs 0, 0s
+time_aware_50km j2 hour 9: inter pairs 125, intra pairs 0, 0s
+time_aware_50km j2 hour 10: inter pairs 161, intra pairs 0, 0s
+time_aware_50km j2 hour 11: inter pairs 98, intra pairs 0, 0s
+time_aware_50km j2 hour 12: inter pairs 129, intra pairs 0, 0s
+time_aware_50km j2 hour 13: inter pairs 127, intra pairs 0, 0s
+time_aware_50km j2 hour 14: inter pairs 104, intra pairs 0, 0s
+time_aware_50km j2 hour 15: inter pairs 153, intra pairs 0, 0s
+time_aware_50km j2 hour 16: inter pairs 59, intra pairs 0, 0s
+time_aware_50km j2 hour 17: inter pairs 46, intra pairs 0, 0s
+time_aware_50km j2 hour 18: inter pairs 67, intra pairs 0, 0s
+time_aware_50km j2 hour 19: inter pairs 70, intra pairs 0, 0s
+time_aware_50km j2 hour 20: inter pairs 64, intra pairs 0, 0s
+time_aware_50km j2 hour 21: inter pairs 128, intra pairs 0, 0s
+time_aware_50km j2 hour 22: inter pairs 112, intra pairs 0, 0s
+time_aware_50km j2 hour 23: inter pairs 156, intra pairs 0, 0s
+time_aware_50km j2 hour 24: inter pairs 145, intra pairs 0, 0s
+time_aware_50km j2 hour 25: inter pairs 123, intra pairs 0, 0s
+time_aware_50km j2 hour 26: inter pairs 150, intra pairs 0, 0s
+time_aware_50km j2 hour 27: inter pairs 74, intra pairs 0, 0s
+time_aware_50km j2 hour 28: inter pairs 100, intra pairs 0, 0s
+time_aware_50km j2 hour 29: inter pairs 78, intra pairs 0, 0s
+time_aware_50km j2 hour 30: inter pairs 85, intra pairs 0, 0s
+time_aware_50km j2 hour 31: inter pairs 86, intra pairs 0, 0s
+time_aware_50km j2 hour 32: inter pairs 61, intra pairs 0, 0s
+time_aware_50km j2 hour 33: inter pairs 62, intra pairs 0, 0s
+time_aware_50km j2 hour 34: inter pairs 70, intra pairs 0, 0s
+time_aware_50km j2 hour 35: inter pairs 72, intra pairs 0, 0s
+time_aware_50km j2 hour 36: inter pairs 70, intra pairs 0, 0s
+time_aware_50km j2 hour 37: inter pairs 173, intra pairs 0, 0s
+time_aware_50km j2 hour 38: inter pairs 137, intra pairs 0, 0s
+time_aware_50km j2 hour 39: inter pairs 139, intra pairs 0, 0s
+time_aware_50km j2 hour 40: inter pairs 92, intra pairs 0, 0s
+time_aware_50km j2 hour 41: inter pairs 88, intra pairs 0, 0s
+time_aware_50km j2 hour 42: inter pairs 86, intra pairs 0, 0s
+time_aware_50km j2 hour 43: inter pairs 75, intra pairs 0, 0s
+time_aware_50km j2 hour 44: inter pairs 76, intra pairs 0, 0s
+time_aware_50km j2 hour 45: inter pairs 60, intra pairs 0, 0s
+time_aware_50km j2 hour 46: inter pairs 52, intra pairs 0, 0s
+time_aware_50km j2 hour 47: inter pairs 83, intra pairs 0, 0s
+time_aware_50km j2 hour 48: inter pairs 40, intra pairs 0, 0s
+<< 12 s: python exp_b_drift.py --rule time_aware_50km --days 2 --bin-hours 1
+>> python exp_b_drift.py --rule time_aware_50km --days 30
+time_aware_50km j2 hour 24: inter pairs 1990, intra pairs 0, 1s
+time_aware_50km j2 hour 48: inter pairs 2063, intra pairs 0, 1s
+time_aware_50km j2 hour 72: inter pairs 1938, intra pairs 0, 1s
+time_aware_50km j2 hour 96: inter pairs 2269, intra pairs 0, 1s
+time_aware_50km j2 hour 120: inter pairs 2046, intra pairs 0, 1s
+time_aware_50km j2 hour 144: inter pairs 2017, intra pairs 0, 1s
+time_aware_50km j2 hour 168: inter pairs 2041, intra pairs 0, 1s
+time_aware_50km j2 hour 192: inter pairs 2164, intra pairs 0, 1s
+time_aware_50km j2 hour 216: inter pairs 1907, intra pairs 0, 1s
+time_aware_50km j2 hour 240: inter pairs 2046, intra pairs 0, 1s
+time_aware_50km j2 hour 264: inter pairs 2052, intra pairs 0, 2s
+time_aware_50km j2 hour 288: inter pairs 2172, intra pairs 0, 1s
+time_aware_50km j2 hour 312: inter pairs 2047, intra pairs 0, 1s
+time_aware_50km j2 hour 336: inter pairs 2193, intra pairs 0, 1s
+time_aware_50km j2 hour 360: inter pairs 2022, intra pairs 0, 1s
+time_aware_50km j2 hour 384: inter pairs 2284, intra pairs 0, 1s
+time_aware_50km j2 hour 408: inter pairs 1962, intra pairs 0, 1s
+time_aware_50km j2 hour 432: inter pairs 1996, intra pairs 0, 1s
+time_aware_50km j2 hour 456: inter pairs 2074, intra pairs 0, 1s
+time_aware_50km j2 hour 480: inter pairs 2147, intra pairs 0, 1s
+time_aware_50km j2 hour 504: inter pairs 1986, intra pairs 0, 1s
+time_aware_50km j2 hour 528: inter pairs 2105, intra pairs 0, 1s
+time_aware_50km j2 hour 552: inter pairs 1904, intra pairs 0, 1s
+time_aware_50km j2 hour 576: inter pairs 2059, intra pairs 0, 1s
+time_aware_50km j2 hour 600: inter pairs 2033, intra pairs 0, 1s
+time_aware_50km j2 hour 624: inter pairs 2095, intra pairs 0, 1s
+time_aware_50km j2 hour 648: inter pairs 1770, intra pairs 0, 1s
+time_aware_50km j2 hour 672: inter pairs 2305, intra pairs 0, 1s
+time_aware_50km j2 hour 696: inter pairs 1906, intra pairs 0, 1s
+time_aware_50km j2 hour 720: inter pairs 2018, intra pairs 0, 1s
+<< 42 s: python exp_b_drift.py --rule time_aware_50km --days 30
+>> python exp_c_shells.py
+gap 0 km day 1: inter pairs 2221, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 1828, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2012, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2235, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2108, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2135, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2067, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2024, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2001, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 1963, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2159, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 1874, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2090, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2040, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2087, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2164, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2127, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2028, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2110, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2138, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2224, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 1984, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 1872, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2029, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 1996, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2145, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1951, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2120, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2182, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 1987, intra 0, radial clearance so far -14.46 km
+{'gap_km': 0.0, 'days': 30, 'first_inter_h': 2.1493028234361247, 'inter_pairs_total': 61788, 'intra_pairs_total': 0, 'min_inter_km': 0.017351577003818022, 'min_radial_clearance_km': -14.46192277443502, 'expected_collisions_inter': 0.06224148508044891, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0012313235783949494, 'max_pc_intra': 0.0}
+gap 5 km day 1: inter pairs 781, intra 0, radial clearance so far -9.41 km
+gap 5 km day 2: inter pairs 829, intra 0, radial clearance so far -9.41 km
+gap 5 km day 3: inter pairs 832, intra 0, radial clearance so far -9.41 km
+gap 5 km day 4: inter pairs 854, intra 0, radial clearance so far -9.41 km
+gap 5 km day 5: inter pairs 892, intra 0, radial clearance so far -9.41 km
+gap 5 km day 6: inter pairs 843, intra 0, radial clearance so far -9.41 km
+gap 5 km day 7: inter pairs 815, intra 0, radial clearance so far -9.41 km
+gap 5 km day 8: inter pairs 854, intra 0, radial clearance so far -9.41 km
+gap 5 km day 9: inter pairs 936, intra 0, radial clearance so far -9.41 km
+gap 5 km day 10: inter pairs 897, intra 0, radial clearance so far -9.41 km
+gap 5 km day 11: inter pairs 1003, intra 0, radial clearance so far -9.41 km
+gap 5 km day 12: inter pairs 882, intra 0, radial clearance so far -9.41 km
+gap 5 km day 13: inter pairs 819, intra 0, radial clearance so far -9.41 km
+gap 5 km day 14: inter pairs 933, intra 0, radial clearance so far -9.41 km
+gap 5 km day 15: inter pairs 906, intra 0, radial clearance so far -9.41 km
+gap 5 km day 16: inter pairs 854, intra 0, radial clearance so far -9.41 km
+gap 5 km day 17: inter pairs 762, intra 0, radial clearance so far -9.41 km
+gap 5 km day 18: inter pairs 824, intra 0, radial clearance so far -9.41 km
+gap 5 km day 19: inter pairs 732, intra 0, radial clearance so far -9.41 km
+gap 5 km day 20: inter pairs 679, intra 0, radial clearance so far -9.41 km
+gap 5 km day 21: inter pairs 763, intra 0, radial clearance so far -9.41 km
+gap 5 km day 22: inter pairs 723, intra 0, radial clearance so far -9.41 km
+gap 5 km day 23: inter pairs 715, intra 0, radial clearance so far -9.41 km
+gap 5 km day 24: inter pairs 891, intra 0, radial clearance so far -9.41 km
+gap 5 km day 25: inter pairs 818, intra 0, radial clearance so far -9.41 km
+gap 5 km day 26: inter pairs 814, intra 0, radial clearance so far -9.41 km
+gap 5 km day 27: inter pairs 806, intra 0, radial clearance so far -9.41 km
+gap 5 km day 28: inter pairs 886, intra 0, radial clearance so far -9.41 km
+gap 5 km day 29: inter pairs 794, intra 0, radial clearance so far -9.41 km
+gap 5 km day 30: inter pairs 813, intra 0, radial clearance so far -9.41 km
+{'gap_km': 5.0, 'days': 30, 'first_inter_h': 1.338025093881439, 'inter_pairs_total': 24927, 'intra_pairs_total': 0, 'min_inter_km': 0.03880009615716273, 'min_radial_clearance_km': -9.406658791470342, 'expected_collisions_inter': 0.019525975555211517, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0011593635426834226, 'max_pc_intra': 0.0}
+gap 10 km day 1: inter pairs 137, intra 0, radial clearance so far -4.43 km
+gap 10 km day 2: inter pairs 149, intra 0, radial clearance so far -4.43 km
+gap 10 km day 3: inter pairs 159, intra 0, radial clearance so far -4.43 km
+gap 10 km day 4: inter pairs 131, intra 0, radial clearance so far -4.43 km
+gap 10 km day 5: inter pairs 94, intra 0, radial clearance so far -4.43 km
+gap 10 km day 6: inter pairs 145, intra 0, radial clearance so far -4.43 km
+gap 10 km day 7: inter pairs 145, intra 0, radial clearance so far -4.43 km
+gap 10 km day 8: inter pairs 146, intra 0, radial clearance so far -4.43 km
+gap 10 km day 9: inter pairs 79, intra 0, radial clearance so far -4.43 km
+gap 10 km day 10: inter pairs 121, intra 0, radial clearance so far -4.43 km
+gap 10 km day 11: inter pairs 135, intra 0, radial clearance so far -4.43 km
+gap 10 km day 12: inter pairs 104, intra 0, radial clearance so far -4.43 km
+gap 10 km day 13: inter pairs 127, intra 0, radial clearance so far -4.43 km
+gap 10 km day 14: inter pairs 147, intra 0, radial clearance so far -4.43 km
+gap 10 km day 15: inter pairs 126, intra 0, radial clearance so far -4.43 km
+gap 10 km day 16: inter pairs 112, intra 0, radial clearance so far -4.43 km
+gap 10 km day 17: inter pairs 91, intra 0, radial clearance so far -4.43 km
+gap 10 km day 18: inter pairs 133, intra 0, radial clearance so far -4.43 km
+gap 10 km day 19: inter pairs 125, intra 0, radial clearance so far -4.43 km
+gap 10 km day 20: inter pairs 130, intra 0, radial clearance so far -4.43 km
+gap 10 km day 21: inter pairs 136, intra 0, radial clearance so far -4.43 km
+gap 10 km day 22: inter pairs 157, intra 0, radial clearance so far -4.43 km
+gap 10 km day 23: inter pairs 146, intra 0, radial clearance so far -4.43 km
+gap 10 km day 24: inter pairs 202, intra 0, radial clearance so far -4.43 km
+gap 10 km day 25: inter pairs 194, intra 0, radial clearance so far -4.43 km
+gap 10 km day 26: inter pairs 181, intra 0, radial clearance so far -4.43 km
+gap 10 km day 27: inter pairs 236, intra 0, radial clearance so far -4.43 km
+gap 10 km day 28: inter pairs 206, intra 0, radial clearance so far -4.43 km
+gap 10 km day 29: inter pairs 146, intra 0, radial clearance so far -4.43 km
+gap 10 km day 30: inter pairs 163, intra 0, radial clearance so far -4.43 km
+{'gap_km': 10.0, 'days': 30, 'first_inter_h': 1.364059353149542, 'inter_pairs_total': 4242, 'intra_pairs_total': 0, 'min_inter_km': 0.17580122066593667, 'min_radial_clearance_km': -4.425604133471847, 'expected_collisions_inter': 0.0005694388216098054, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.00026655892725102603, 'max_pc_intra': 0.0}
+gap 15 km day 1: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 2: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 3: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 4: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 5: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 6: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 7: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 8: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 9: inter pairs 1, intra 0, radial clearance so far 0.57 km
+gap 15 km day 10: inter pairs 9, intra 0, radial clearance so far 0.57 km
+gap 15 km day 11: inter pairs 1, intra 0, radial clearance so far 0.57 km
+gap 15 km day 12: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 13: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 14: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 15: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 16: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 17: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 18: inter pairs 1, intra 0, radial clearance so far 0.57 km
+gap 15 km day 19: inter pairs 18, intra 0, radial clearance so far 0.57 km
+gap 15 km day 20: inter pairs 15, intra 0, radial clearance so far 0.57 km
+gap 15 km day 21: inter pairs 2, intra 0, radial clearance so far 0.57 km
+gap 15 km day 22: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 23: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 24: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 25: inter pairs 3, intra 0, radial clearance so far 0.57 km
+gap 15 km day 26: inter pairs 5, intra 0, radial clearance so far 0.57 km
+gap 15 km day 27: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 28: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 29: inter pairs 0, intra 0, radial clearance so far 0.57 km
+gap 15 km day 30: inter pairs 0, intra 0, radial clearance so far 0.57 km
+{'gap_km': 15.0, 'days': 30, 'first_inter_h': 211.12886538338466, 'inter_pairs_total': 52, 'intra_pairs_total': 0, 'min_inter_km': 3.680754953019236, 'min_radial_clearance_km': 0.573700019236654, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+gap 20 km day 1: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 2: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 3: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 4: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 5: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 6: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 7: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 8: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 9: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 10: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 11: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 12: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 13: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 14: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 15: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 16: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 17: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 18: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 19: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 20: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 21: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 22: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 23: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 24: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 25: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 26: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 27: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 28: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 29: inter pairs 0, intra 0, radial clearance so far 5.59 km
+gap 20 km day 30: inter pairs 0, intra 0, radial clearance so far 5.59 km
+{'gap_km': 20.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 8.481900675617453, 'min_radial_clearance_km': 5.591130124776624, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+gap 25 km day 1: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 2: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 3: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 4: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 5: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 6: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 7: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 8: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 9: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 10: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 11: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 12: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 13: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 14: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 15: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 16: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 17: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 18: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 19: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 20: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 21: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 22: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 23: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 24: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 25: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 26: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 27: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 28: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 29: inter pairs 0, intra 0, radial clearance so far 10.63 km
+gap 25 km day 30: inter pairs 0, intra 0, radial clearance so far 10.63 km
+{'gap_km': 25.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 13.524251799743142, 'min_radial_clearance_km': 10.626520093112253, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+gap 30 km day 1: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 2: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 3: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 4: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 5: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 6: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 7: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 8: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 9: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 10: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 11: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 12: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 13: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 14: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 15: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 16: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 17: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 18: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 19: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 20: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 21: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 22: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 23: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 24: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 25: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 26: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 27: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 28: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 29: inter pairs 0, intra 0, radial clearance so far 15.68 km
+gap 30 km day 30: inter pairs 0, intra 0, radial clearance so far 15.68 km
+{'gap_km': 30.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 18.5829968571696, 'min_radial_clearance_km': 15.679662324857897, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+<< 286 s: python exp_c_shells.py
+>> python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
+gap 0 km day 1: inter pairs 2128, intra 157, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 2027, intra 159, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2105, intra 160, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2071, intra 164, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2073, intra 166, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2068, intra 163, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2076, intra 165, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2023, intra 166, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2020, intra 167, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 1979, intra 171, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2074, intra 175, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2013, intra 173, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2064, intra 171, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2035, intra 170, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2014, intra 175, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2107, intra 177, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2099, intra 176, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2091, intra 175, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2072, intra 175, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2074, intra 173, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2062, intra 172, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 2084, intra 174, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 2063, intra 174, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 1971, intra 169, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 2052, intra 169, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2027, intra 165, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 2062, intra 168, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2044, intra 168, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2104, intra 166, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2033, intra 163, radial clearance so far -14.46 km
+{'rule': 'random', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 11.395005607340252, 'analytic_intra_max_pc': 0.001249637920409441, 'analytic_intra_pairs_above_action': 15, 'analytic_intra_pairs_above_1e-7': 21, 'analytic_cross_expected': 4.579769134521484, 'analytic_cross_expected_first_day': 0.15354487299919128, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061883118003606796, 'cascade_intra_expected': 1.1010095812380314, 'cascade_inter_expected': 0.06846734883947647, 'cascade_max_pc_intra': 0.0011984792072325945, 'cascade_max_pc_inter': 0.0012402470456436276, 'cascade_intra_pairs': 274, 'cascade_inter_pairs': 61597}
+gap 0 km day 1: inter pairs 1956, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 2152, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2072, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2136, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2052, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2028, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 1964, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2004, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2136, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 2064, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 1880, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2004, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2092, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2152, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2040, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2060, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2060, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2144, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2260, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2068, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 1928, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 1852, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 2028, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2000, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 2160, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 1940, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1920, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 1936, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2000, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2044, intra 0, radial clearance so far -14.46 km
+{'rule': 'walker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.610932350158691, 'analytic_cross_expected_first_day': 0.19713380932807922, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06230420991778374, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.07305074199206274, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012379061663523316, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 60992}
+gap 0 km day 1: inter pairs 2036, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 1974, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2081, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2078, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2050, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2048, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2066, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2089, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2040, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 2072, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 1978, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2043, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2075, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2128, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2098, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2107, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2117, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 1992, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2120, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2042, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2044, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 2082, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 2031, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2144, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 2072, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2037, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1984, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2049, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 1980, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2037, intra 0, radial clearance so far -14.46 km
+{'rule': 'kronecker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.579400062561035, 'analytic_cross_expected_first_day': 0.15226519107818604, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061878129839897156, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.06981068610912189, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012394168879836798, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61580}
+gap 0 km day 1: inter pairs 2152, intra 167, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 2024, intra 169, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2076, intra 171, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2111, intra 174, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2075, intra 175, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2017, intra 176, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2065, intra 175, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2017, intra 172, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2003, intra 170, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 2072, intra 169, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2048, intra 172, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2047, intra 176, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2038, intra 178, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2034, intra 178, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2010, intra 173, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2092, intra 173, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2027, intra 171, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2126, intra 173, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2097, intra 174, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2079, intra 174, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2030, intra 174, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 2053, intra 178, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 1985, intra 180, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2068, intra 184, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 1983, intra 181, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2043, intra 180, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 2041, intra 174, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 1964, intra 174, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2011, intra 177, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2066, intra 178, radial clearance so far -14.46 km
+{'rule': 'halton', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 6.4852563793459055, 'analytic_intra_max_pc': 0.0012216372415423393, 'analytic_intra_pairs_above_action': 7, 'analytic_intra_pairs_above_1e-7': 12, 'analytic_cross_expected': 4.579653739929199, 'analytic_cross_expected_first_day': 0.1539541333913803, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06188156455755234, 'cascade_intra_expected': 0.18130879151794943, 'cascade_inter_expected': 0.06562713559833355, 'cascade_max_pc_intra': 0.0012219618074595928, 'cascade_max_pc_inter': 0.001242858706973493, 'cascade_intra_pairs': 295, 'cascade_inter_pairs': 61338}
+gap 0 km day 1: inter pairs 2221, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 1828, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2012, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2235, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2108, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2135, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2067, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2024, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2001, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 1963, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2159, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 1874, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2090, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2040, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2087, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2164, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2127, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2028, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2110, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2138, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2224, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 1984, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 1872, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2029, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 1996, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2145, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1951, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2120, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2182, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 1987, intra 0, radial clearance so far -14.46 km
+{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.58555793762207, 'analytic_cross_expected_first_day': 0.16346397995948792, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.0619613416492939, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.06224148508044891, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012313235783949494, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61788}
+gap 0 km day 1: inter pairs 1992, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 2063, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 1943, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2271, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2050, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2018, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2043, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2167, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 1910, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 2046, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2054, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2173, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2048, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2199, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2022, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2286, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 1964, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 1999, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2075, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2149, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 1989, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 2112, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 1904, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2062, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 2037, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2095, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1771, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2305, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 1913, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2020, intra 0, radial clearance so far -14.46 km
+{'rule': 'time_aware_50km', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.559560775756836, 'analytic_cross_expected_first_day': 0.1369110494852066, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06161005422472954, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.08028066187398508, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012467808555811644, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61545}
+<< 273 s: python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
+>> python plotting.py
+wrote n1
+wrote w1
+wrote g1
+wrote a1
+wrote a2
+wrote b1
+wrote b2
+wrote b3
+wrote b4
+wrote s1
+wrote t1
+wrote p1
+<< 4 s: python plotting.py

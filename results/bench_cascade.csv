@@ -1,7 +1,7 @@
 # macOS-27.0.1-arm64-arm-64bit | arm64 | jax 0.10.2 | cascade 0.1.10
 satellites,pairs,what,median_s
-1500,1124250,closed_form_numpy_f64,0.16908525000326335
-1500,1124250,closed_form_jax_f64,0.03793433401733637
-1500,1124250,closed_form_jax_f32,0.023085208842530847
-1500,1124250,cascade_one_orbit_with_conjunctions,0.09810575004667044
-1500,1124250,cascade_one_orbit_propagation_only,0.08554724999703467
+1500,1124250,closed_form_numpy_f64,0.18254762515425682
+1500,1124250,closed_form_jax_f64,0.038722625002264977
+1500,1124250,closed_form_jax_f32,0.017655125120654702
+1500,1124250,cascade_one_orbit_with_conjunctions,0.10078070778399706
+1500,1124250,cascade_one_orbit_propagation_only,0.08948962483555079
