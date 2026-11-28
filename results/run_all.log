@@ -16,39 +16,39 @@ P=250 done
 P=500 done
 P=1000 done
 best {'planes': 200, 'phasing': 54, 'own_min_km': 148.10549350415604, 'own_pairs_below': 0, 'cross_min_km': 0.0, 'cross_sats_below': 100, 'global_best_own_min_km': 149.51767288126072}
-<< 74 s: python walker_search.py
+<< 70 s: python walker_search.py
 >> python ablate_greedy.py
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 0, 'seconds': 6.0941237499937415, 'own_min_km': 40.59772839653546, 'cross_min_km': 38.723508147525465, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 1, 'seconds': 6.029527375008911, 'own_min_km': 41.00799274478962, 'cross_min_km': 37.6539496443001, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 2, 'seconds': 6.649185957852751, 'own_min_km': 38.36199533681014, 'cross_min_km': 40.003462632392655, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 22.170270207803696, 'own_min_km': 49.18672760712574, 'cross_min_km': 51.70877684879184, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 21.3074142918922, 'own_min_km': 49.36604078262834, 'cross_min_km': 53.301935535474904, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 21.793900209013373, 'own_min_km': 53.426067445963746, 'cross_min_km': 50.45829641492382, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 0.09577512508258224, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5713804986275933, 'own_pairs_below': 0, 'cross_sats_below': 142}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 0.09683579090051353, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5789474538792114, 'own_pairs_below': 0, 'cross_sats_below': 142}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 0.09511612495407462, 'own_min_km': 39.437309948123286, 'cross_min_km': 0.6801872424148679, 'own_pairs_below': 0, 'cross_sats_below': 131}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 0, 'seconds': 0.19190704193897545, 'own_min_km': 24.16326951798004, 'cross_min_km': 18.00005029996188, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 1, 'seconds': 0.1968743340112269, 'own_min_km': 24.163269519133145, 'cross_min_km': 17.51666704604775, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 2, 'seconds': 0.19701233389787376, 'own_min_km': 24.163269519776104, 'cross_min_km': 17.920321468437255, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 0, 'seconds': 0.555910584051162, 'own_min_km': 35.600644997252466, 'cross_min_km': 35.87368289246254, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 1, 'seconds': 0.5482809171080589, 'own_min_km': 35.600644993594486, 'cross_min_km': 35.71887810091029, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 2, 'seconds': 0.5474365837872028, 'own_min_km': 35.60064496434642, 'cross_min_km': 35.04578763200231, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 0, 'seconds': 1.874390291981399, 'own_min_km': 51.99074290845967, 'cross_min_km': 51.89780151918721, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 1, 'seconds': 1.8679910840000957, 'own_min_km': 51.41801221284239, 'cross_min_km': 51.05690958547876, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 2, 'seconds': 2.0896133750211447, 'own_min_km': 51.41801218382525, 'cross_min_km': 51.264429581252884, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 0, 'seconds': 6.889512291876599, 'own_min_km': 69.39912827320944, 'cross_min_km': 69.48016546781876, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 1, 'seconds': 7.028572416165844, 'own_min_km': 69.39912838153757, 'cross_min_km': 69.49345814264046, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 2, 'seconds': 6.871419166913256, 'own_min_km': 69.39912838154265, 'cross_min_km': 69.42109495504666, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 0, 'seconds': 28.003564374987036, 'own_min_km': 71.43931168255813, 'cross_min_km': 71.42713118060627, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 1, 'seconds': 26.81943712499924, 'own_min_km': 72.07952528863896, 'cross_min_km': 72.0620396927519, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 2, 'seconds': 26.913254250073805, 'own_min_km': 70.49380159763878, 'cross_min_km': 70.3332175480305, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 0, 'seconds': 0.6311616669408977, 'own_min_km': 35.140170115892346, 'cross_min_km': 35.32058147937971, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 1, 'seconds': 0.6308262089733034, 'own_min_km': 35.04838546055586, 'cross_min_km': 35.24078279786229, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 2, 'seconds': 0.6267129168845713, 'own_min_km': 34.572120410118934, 'cross_min_km': 34.589569778484965, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 0, 'seconds': 8.360989709151909, 'own_min_km': 62.75090327539142, 'cross_min_km': 62.79991809252574, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 1, 'seconds': 8.70670620794408, 'own_min_km': 62.717127478295225, 'cross_min_km': 62.69600392382551, 'own_pairs_below': 0, 'cross_sats_below': 0}
-{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 2, 'seconds': 8.505564500112087, 'own_min_km': 62.72728325586286, 'cross_min_km': 62.72510233492223, 'own_pairs_below': 0, 'cross_sats_below': 0}
-<< 302 s: python ablate_greedy.py
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 0, 'seconds': 5.991455249954015, 'own_min_km': 40.59772839653546, 'cross_min_km': 38.723508147525465, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 1, 'seconds': 6.088625541888177, 'own_min_km': 41.00799274478962, 'cross_min_km': 37.6539496443001, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 256, 'seed': 2, 'seconds': 6.317612832877785, 'own_min_km': 38.36199533681014, 'cross_min_km': 40.003462632392655, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 21.886691542109475, 'own_min_km': 49.18672760712574, 'cross_min_km': 51.70877684879184, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 21.298435083124787, 'own_min_km': 49.36604078262834, 'cross_min_km': 53.301935535474904, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'resample', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 20.935985250165686, 'own_min_km': 53.426067445963746, 'cross_min_km': 50.45829641492382, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 0, 'seconds': 0.09327279194258153, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5713804986275933, 'own_pairs_below': 0, 'cross_sats_below': 142}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 1, 'seconds': 0.09341908292844892, 'own_min_km': 39.43730994812023, 'cross_min_km': 0.5789474538792114, 'own_pairs_below': 0, 'cross_sats_below': 142}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1024, 'seed': 2, 'seconds': 0.09340579202398658, 'own_min_km': 39.437309948123286, 'cross_min_km': 0.6801872424148679, 'own_pairs_below': 0, 'cross_sats_below': 131}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 0, 'seconds': 0.18739383295178413, 'own_min_km': 24.16326951798004, 'cross_min_km': 18.00005029996188, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 1, 'seconds': 0.19169825012795627, 'own_min_km': 24.163269519133145, 'cross_min_km': 17.51666704604775, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 4096, 'seed': 2, 'seconds': 0.19009995786473155, 'own_min_km': 24.163269519776104, 'cross_min_km': 17.920321468437255, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 0, 'seconds': 0.5338742919266224, 'own_min_km': 35.600644997252466, 'cross_min_km': 35.87368289246254, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 1, 'seconds': 0.5341532919555902, 'own_min_km': 35.600644993594486, 'cross_min_km': 35.71887810091029, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 16384, 'seed': 2, 'seconds': 0.5348958750255406, 'own_min_km': 35.60064496434642, 'cross_min_km': 35.04578763200231, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 0, 'seconds': 1.8343467500526458, 'own_min_km': 51.99074290845967, 'cross_min_km': 51.89780151918721, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 1, 'seconds': 1.8365914998576045, 'own_min_km': 51.41801221284239, 'cross_min_km': 51.05690958547876, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 65536, 'seed': 2, 'seconds': 1.8465722089167684, 'own_min_km': 51.41801218382525, 'cross_min_km': 51.264429581252884, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 0, 'seconds': 6.877860167063773, 'own_min_km': 69.39912827320944, 'cross_min_km': 69.48016546781876, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 1, 'seconds': 6.953134333947673, 'own_min_km': 69.39912838153757, 'cross_min_km': 69.49345814264046, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 262144, 'seed': 2, 'seconds': 6.726098499959335, 'own_min_km': 69.39912838154265, 'cross_min_km': 69.42109495504666, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 0, 'seconds': 26.16640912485309, 'own_min_km': 71.43931168255813, 'cross_min_km': 71.42713118060627, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 1, 'seconds': 26.354583207983524, 'own_min_km': 72.07952528863896, 'cross_min_km': 72.0620396927519, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'kronecker', 'pool_size': 1048576, 'seed': 2, 'seconds': 26.084873042069376, 'own_min_km': 70.49380159763878, 'cross_min_km': 70.3332175480305, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 0, 'seconds': 0.6033062909264117, 'own_min_km': 35.140170115892346, 'cross_min_km': 35.32058147937971, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 1, 'seconds': 0.6059762921649963, 'own_min_km': 35.04838546055586, 'cross_min_km': 35.24078279786229, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 16384, 'seed': 2, 'seconds': 0.6019046248402447, 'own_min_km': 34.572120410118934, 'cross_min_km': 34.589569778484965, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 0, 'seconds': 8.152298958972096, 'own_min_km': 62.75090327539142, 'cross_min_km': 62.79991809252574, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 1, 'seconds': 8.116690375143662, 'own_min_km': 62.717127478295225, 'cross_min_km': 62.69600392382551, 'own_pairs_below': 0, 'cross_sats_below': 0}
+{'strategy': 'incremental', 'pool': 'uniform', 'pool_size': 262144, 'seed': 2, 'seconds': 8.16061295918189, 'own_min_km': 62.72728325586286, 'cross_min_km': 62.72510233492223, 'own_pairs_below': 0, 'cross_sats_below': 0}
+<< 292 s: python ablate_greedy.py
 >> python numerics.py
 random angles asin float32: max error 3.12 m
 random angles acos float32: max error 3.82e+03 m
@@ -62,7 +62,7 @@ crossing   acos float32: max error 2.93e+03 m
 crossing   acos float64: max error 0.000272 m
 << 3 s: python numerics.py
 >> python exp_a_growth.py
-/Users/yuvan/Projects/slotscreen/experiments/exp_a_growth.py:36: RuntimeWarning: invalid value encountered in sin
+/Users/yuvan/Projects/slotscreen/experiments/exp_a_growth.py:39: RuntimeWarning: invalid value encountered in sin
   own_km = 2 * s.radius * np.sin(own / 2) / 1e3
 done random seed=0
 done random seed=1
@@ -96,22 +96,22 @@ done greedy_maximin seed=6
 done greedy_maximin seed=7
 done greedy_maximin seed=8
 done greedy_maximin seed=9
-<< 83 s: python exp_a_growth.py
+<< 79 s: python exp_a_growth.py
 >> python bench.py
 macOS-27.0.1-arm64-arm-64bit | arm | jax 0.10.2 | numpy 2.4.6
 n=45 done
 n=141 done
 n=447 done
 n=1414 done
-<< 5 s: python bench.py
+<< 6 s: python bench.py
 >> python bench_cascade.py
-closed_form_numpy_f64                    0.1825 s
-closed_form_jax_f64                      0.0387 s
-closed_form_jax_f32                      0.0177 s
-cascade_one_orbit_with_conjunctions      0.1008 s
-cascade_one_orbit_propagation_only       0.0895 s
+closed_form_numpy_f64                    0.1673 s
+closed_form_jax_f64                      0.0352 s
+closed_form_jax_f32                      0.0176 s
+cascade_one_orbit_with_conjunctions      0.0956 s
+cascade_one_orbit_propagation_only       0.0836 s
 macOS-27.0.1-arm64-arm-64bit | arm64 | jax 0.10.2 | cascade 0.1.10 | period 5738.992815014798 s | 1500 satellites, 1124250 pairs
-<< 7 s: python bench_cascade.py
+<< 6 s: python bench_cascade.py
 >> python exp_b_drift.py --rule all --days 2 --bin-hours 1
 walker j2 hour 1: inter pairs 52, intra pairs 0, 0s
 walker j2 hour 2: inter pairs 72, intra pairs 0, 0s
@@ -353,7 +353,7 @@ greedy_maximin j2 hour 45: inter pairs 47, intra pairs 0, 0s
 greedy_maximin j2 hour 46: inter pairs 52, intra pairs 0, 0s
 greedy_maximin j2 hour 47: inter pairs 67, intra pairs 0, 0s
 greedy_maximin j2 hour 48: inter pairs 51, intra pairs 0, 0s
-<< 57 s: python exp_b_drift.py --rule all --days 2 --bin-hours 1
+<< 53 s: python exp_b_drift.py --rule all --days 2 --bin-hours 1
 >> python exp_b_drift.py --rule all --days 30
 walker j2 hour 24: inter pairs 1952, intra pairs 0, 1s
 walker j2 hour 48: inter pairs 2148, intra pairs 0, 1s
@@ -505,7 +505,7 @@ greedy_maximin j2 hour 648: inter pairs 1948, intra pairs 0, 1s
 greedy_maximin j2 hour 672: inter pairs 2120, intra pairs 0, 1s
 greedy_maximin j2 hour 696: inter pairs 2177, intra pairs 0, 1s
 greedy_maximin j2 hour 720: inter pairs 1983, intra pairs 0, 1s
-<< 196 s: python exp_b_drift.py --rule all --days 30
+<< 191 s: python exp_b_drift.py --rule all --days 30
 >> python exp_b_drift.py --rule greedy_maximin --days 30 --model full
 greedy_maximin full hour 24: inter pairs 2242, intra pairs 0, 2s
 greedy_maximin full hour 48: inter pairs 1770, intra pairs 0, 2s
@@ -537,7 +537,7 @@ greedy_maximin full hour 648: inter pairs 1560, intra pairs 0, 2s
 greedy_maximin full hour 672: inter pairs 1989, intra pairs 0, 2s
 greedy_maximin full hour 696: inter pairs 1794, intra pairs 0, 2s
 greedy_maximin full hour 720: inter pairs 1791, intra pairs 0, 2s
-<< 68 s: python exp_b_drift.py --rule greedy_maximin --days 30 --model full
+<< 67 s: python exp_b_drift.py --rule greedy_maximin --days 30 --model full
 >> python exp_b_drift.py --rule walker --days 30 --model full
 walker full hour 24: inter pairs 1956, intra pairs 0, 2s
 walker full hour 48: inter pairs 2052, intra pairs 0, 2s
@@ -568,7 +568,7 @@ walker full hour 624: inter pairs 1796, intra pairs 0, 2s
 walker full hour 648: inter pairs 1680, intra pairs 0, 2s
 walker full hour 672: inter pairs 1790, intra pairs 0, 2s
 walker full hour 696: inter pairs 1810, intra pairs 0, 2s
-walker full hour 720: inter pairs 1852, intra pairs 0, 3s
+walker full hour 720: inter pairs 1852, intra pairs 0, 2s
 << 66 s: python exp_b_drift.py --rule walker --days 30 --model full
 >> python exp_b_drift.py --rule kronecker --days 30 --model full
 kronecker full hour 24: inter pairs 2038, intra pairs 0, 2s
@@ -595,22 +595,22 @@ kronecker full hour 504: inter pairs 1880, intra pairs 0, 2s
 kronecker full hour 528: inter pairs 1835, intra pairs 0, 2s
 kronecker full hour 552: inter pairs 1799, intra pairs 0, 2s
 kronecker full hour 576: inter pairs 1810, intra pairs 0, 2s
-kronecker full hour 600: inter pairs 1737, intra pairs 0, 3s
-kronecker full hour 624: inter pairs 1825, intra pairs 0, 3s
-kronecker full hour 648: inter pairs 1755, intra pairs 0, 6s
-kronecker full hour 672: inter pairs 1804, intra pairs 0, 7s
-kronecker full hour 696: inter pairs 1764, intra pairs 0, 3s
+kronecker full hour 600: inter pairs 1737, intra pairs 0, 2s
+kronecker full hour 624: inter pairs 1825, intra pairs 0, 2s
+kronecker full hour 648: inter pairs 1755, intra pairs 0, 2s
+kronecker full hour 672: inter pairs 1804, intra pairs 0, 2s
+kronecker full hour 696: inter pairs 1764, intra pairs 0, 2s
 kronecker full hour 720: inter pairs 1832, intra pairs 0, 2s
-<< 392 s: python exp_b_drift.py --rule kronecker --days 30 --model full
+<< 65 s: python exp_b_drift.py --rule kronecker --days 30 --model full
 >> python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating
-greedy_maximin j2 hour 24: inter pairs 1611, intra pairs 1341, 4s
-greedy_maximin j2 hour 48: inter pairs 1700, intra pairs 1686, 3s
-greedy_maximin j2 hour 72: inter pairs 1668, intra pairs 1841, 3s
-greedy_maximin j2 hour 96: inter pairs 1669, intra pairs 1868, 3s
+greedy_maximin j2 hour 24: inter pairs 1611, intra pairs 1341, 1s
+greedy_maximin j2 hour 48: inter pairs 1700, intra pairs 1686, 1s
+greedy_maximin j2 hour 72: inter pairs 1668, intra pairs 1841, 1s
+greedy_maximin j2 hour 96: inter pairs 1669, intra pairs 1868, 1s
 greedy_maximin j2 hour 120: inter pairs 1710, intra pairs 1702, 1s
-greedy_maximin j2 hour 144: inter pairs 1500, intra pairs 1705, 2s
+greedy_maximin j2 hour 144: inter pairs 1500, intra pairs 1705, 1s
 greedy_maximin j2 hour 168: inter pairs 1574, intra pairs 1626, 1s
-<< 263 s: python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating
+<< 10 s: python exp_b_drift.py --rule greedy_maximin --days 7 --init osculating
 >> python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
 greedy_maximin j2 hour 1: inter pairs 0, intra pairs 0, 0s
 greedy_maximin j2 hour 2: inter pairs 17, intra pairs 2, 0s
@@ -660,31 +660,31 @@ greedy_maximin j2 hour 45: inter pairs 98, intra pairs 123, 0s
 greedy_maximin j2 hour 46: inter pairs 55, intra pairs 64, 0s
 greedy_maximin j2 hour 47: inter pairs 107, intra pairs 129, 0s
 greedy_maximin j2 hour 48: inter pairs 135, intra pairs 97, 0s
-<< 1982 s: python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
+<< 11 s: python exp_b_drift.py --rule greedy_maximin --days 2 --bin-hours 1 --init osculating
 >> python first_conjunction.py
 {'rule': 'greedy_maximin', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 2.1493028234361264, 'inter_analytic_first_h': 2.0833333333333335}
 {'rule': 'walker', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 5.6303141366292215e-06, 'inter_analytic_first_h': 0.08333333333333333}
 {'rule': 'kronecker', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 0.0008428520936893916, 'inter_analytic_first_h': 0.08333333333333333}
 {'rule': 'random', 'intra_cascade_first_h': 0.0002984730793835823, 'intra_analytic_first_h': 0.08333333333333333, 'inter_cascade_first_h': 0.003083085345593227, 'inter_analytic_first_h': 0.08333333333333333}
 {'rule': 'halton', 'intra_cascade_first_h': 0.0005459816336273102, 'intra_analytic_first_h': 0.08333333333333333, 'inter_cascade_first_h': 0.0033348395914637556, 'inter_analytic_first_h': 0.08333333333333333}
-<< 7068 s: python first_conjunction.py
+<< 61 s: python first_conjunction.py
 >> python exp_d_time_aware.py
 {'rule': 'random', 'own_clearance_km': nan, 'own_min_km': 0.0024851303679041836, 'cross_min_km': 0.10991627296436488, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.7106768652600335}
 {'rule': 'walker', 'own_clearance_km': nan, 'own_min_km': 148.10549350415604, 'cross_min_km': 0.0, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.3887903991490775, 'plain_first_h': 0.0, 'plain_median_h': 1.7106768652600335}
 {'rule': 'kronecker', 'own_clearance_km': nan, 'own_min_km': 39.437309948119946, 'cross_min_km': 0.11189695589229234, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.5551607866000305}
 {'rule': 'halton', 'own_clearance_km': nan, 'own_min_km': 0.021866305052317632, 'cross_min_km': 0.012116889079004628, 'fill_seconds': nan, 'screened_first_h': 0.0, 'screened_p10_h': 0.0, 'screened_median_h': 0.0, 'plain_first_h': 0.0, 'plain_median_h': 1.3996447079400276}
 {'rule': 'greedy_maximin', 'own_clearance_km': nan, 'own_min_km': 69.39912827320944, 'cross_min_km': 69.48016546781876, 'fill_seconds': nan, 'screened_first_h': 1.55516159659631, 'screened_p10_h': 2.3327423948944648, 'screened_median_h': 3.8879039914907745, 'plain_first_h': 2.177225101240043, 'plain_median_h': 3.8879019665000767}
-scored 262144 candidates in 20.9s; grid step 2799s
-{'rule': 'time_aware_30km', 'own_clearance_km': 30.0, 'own_min_km': 30.41456004039628, 'cross_min_km': 25.040030760842324, 'fill_seconds': 27.097347292117774, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 6.22064638638524, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 7.309255697020144}
-{'rule': 'time_aware_50km', 'own_clearance_km': 50.0, 'own_min_km': 50.915945726121514, 'cross_min_km': 25.018169753794854, 'fill_seconds': 26.912564875092357, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 5.443065588087085, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 6.998223539700137}
-{'rule': 'time_aware_69km', 'own_clearance_km': 69.0, 'own_min_km': 69.39912773981894, 'cross_min_km': 25.018169753794854, 'fill_seconds': 27.157750957878307, 'screened_first_h': 3.8879039914907745, 'screened_p10_h': 4.6654847897889296, 'screened_median_h': 6.22064638638524, 'plain_first_h': 3.8879019665000767, 'plain_median_h': 6.998223539700137}
-<< 246 s: python exp_d_time_aware.py
+scored 262144 candidates in 17.0s; grid step 2799s
+{'rule': 'time_aware_30km', 'own_clearance_km': 30.0, 'own_min_km': 30.41456004039628, 'cross_min_km': 25.040030760842324, 'fill_seconds': 22.356221415800974, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 6.22064638638524, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 7.309255697020144}
+{'rule': 'time_aware_50km', 'own_clearance_km': 50.0, 'own_min_km': 50.915945726121514, 'cross_min_km': 25.018169753794854, 'fill_seconds': 22.202758791856468, 'screened_first_h': 5.443065588087085, 'screened_p10_h': 5.443065588087085, 'screened_median_h': 6.998227184683394, 'plain_first_h': 5.443062753100107, 'plain_median_h': 6.998223539700137}
+{'rule': 'time_aware_69km', 'own_clearance_km': 69.0, 'own_min_km': 69.39912773981894, 'cross_min_km': 25.018169753794854, 'fill_seconds': 22.218265666859224, 'screened_first_h': 3.8879039914907745, 'screened_p10_h': 4.6654847897889296, 'screened_median_h': 6.22064638638524, 'plain_first_h': 3.8879019665000767, 'plain_median_h': 6.998223539700137}
+<< 40 s: python exp_d_time_aware.py
 >> python calibrate_margin.py
 {'margin_km': 0.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.15551607866000305, 'predicted_first_h': 6.687191382380131, 'cascade_first_inter_h': 0.1330430604482255, 'cascade_first_intra_h': nan}
 {'margin_km': 10.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.4665483169795611, 'predicted_first_h': 6.065128120734295, 'cascade_first_inter_h': 0.42592045551608304, 'cascade_first_intra_h': nan}
 {'margin_km': 20.0, 'own_clearance_km': 40.0, 'grid_step_h': 0.777580798298155, 'predicted_first_h': 5.443065588087085, 'cascade_first_inter_h': 5.332470303134254, 'cascade_first_intra_h': nan}
 {'margin_km': 30.0, 'own_clearance_km': 40.0, 'grid_step_h': 1.088613684616407, 'predicted_first_h': 4.354454738465628, 'cascade_first_inter_h': 4.445336117244787, 'cascade_first_intra_h': nan}
-<< 4758 s: python calibrate_margin.py
+<< 190 s: python calibrate_margin.py
 >> python first_conjunction.py --rules greedy_maximin time_aware_30km time_aware_50km time_aware_69km --hours 14 --step-minutes 10 --out first_conjunction_time_aware.csv
 {'rule': 'greedy_maximin', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 2.149302823436126, 'inter_analytic_first_h': 2.1666666666666665}
 {'rule': 'time_aware_30km', 'intra_cascade_first_h': nan, 'intra_analytic_first_h': nan, 'inter_cascade_first_h': 5.666005699735334, 'inter_analytic_first_h': 5.333333333333333}
@@ -752,7 +752,7 @@ time_aware_50km j2 hour 168: inter pairs 2041, intra pairs 0, 1s
 time_aware_50km j2 hour 192: inter pairs 2164, intra pairs 0, 1s
 time_aware_50km j2 hour 216: inter pairs 1907, intra pairs 0, 1s
 time_aware_50km j2 hour 240: inter pairs 2046, intra pairs 0, 1s
-time_aware_50km j2 hour 264: inter pairs 2052, intra pairs 0, 2s
+time_aware_50km j2 hour 264: inter pairs 2052, intra pairs 0, 1s
 time_aware_50km j2 hour 288: inter pairs 2172, intra pairs 0, 1s
 time_aware_50km j2 hour 312: inter pairs 2047, intra pairs 0, 1s
 time_aware_50km j2 hour 336: inter pairs 2193, intra pairs 0, 1s
@@ -772,7 +772,13 @@ time_aware_50km j2 hour 648: inter pairs 1770, intra pairs 0, 1s
 time_aware_50km j2 hour 672: inter pairs 2305, intra pairs 0, 1s
 time_aware_50km j2 hour 696: inter pairs 1906, intra pairs 0, 1s
 time_aware_50km j2 hour 720: inter pairs 2018, intra pairs 0, 1s
-<< 42 s: python exp_b_drift.py --rule time_aware_50km --days 30
+<< 40 s: python exp_b_drift.py --rule time_aware_50km --days 30
+>> python exp_d_holdout.py
+{'scenario': 'inclination_45', 'background_deg': 45.0, 'operator_deg': 70.0, 'rule': 'greedy_maximin', 'own_min_km': 70.8745609363886, 'cross_min_km': 70.92213952591881, 'predicted_screened_first_h': 0.9994253555053627, 'predicted_plain_first_h': 1.3991947689452047, 'cascade_first_inter_h': 1.2709988441555629, 'cascade_first_intra_h': nan, 'relative_error': -0.2136693435237783}
+{'scenario': 'inclination_45', 'background_deg': 45.0, 'operator_deg': 70.0, 'rule': 'time_aware', 'own_min_km': 50.744459696969884, 'cross_min_km': 25.018862388008014, 'predicted_screened_first_h': 4.997126777526814, 'predicted_plain_first_h': 4.997124174804302, 'cascade_first_inter_h': 6.027664655678742, 'cascade_first_intra_h': nan, 'relative_error': -0.17096801780122997}
+{'scenario': 'sun_synchronous', 'background_deg': 53.0, 'operator_deg': 97.6, 'rule': 'greedy_maximin', 'own_min_km': 59.96792860314988, 'cross_min_km': 60.029291387832586, 'predicted_screened_first_h': 1.0252066152209243, 'predicted_plain_first_h': 1.5378091218726189, 'cascade_first_inter_h': 1.2913492574075827, 'cascade_first_intra_h': nan, 'relative_error': -0.206096561917685}
+{'scenario': 'sun_synchronous', 'background_deg': 53.0, 'operator_deg': 97.6, 'rule': 'time_aware', 'own_min_km': 50.04548067341028, 'cross_min_km': 25.00943100007616, 'predicted_screened_first_h': 4.100826460883697, 'predicted_plain_first_h': 4.3058655412433335, 'cascade_first_inter_h': 4.5491760061860695, 'cascade_first_intra_h': nan, 'relative_error': -0.09855620989223035}
+<< 143 s: python exp_d_holdout.py
 >> python exp_c_shells.py
 gap 0 km day 1: inter pairs 2221, intra 0, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 1828, intra 0, radial clearance so far -14.46 km
@@ -804,7 +810,7 @@ gap 0 km day 27: inter pairs 1951, intra 0, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 2120, intra 0, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 2182, intra 0, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 1987, intra 0, radial clearance so far -14.46 km
-{'gap_km': 0.0, 'days': 30, 'first_inter_h': 2.1493028234361247, 'inter_pairs_total': 61788, 'intra_pairs_total': 0, 'min_inter_km': 0.017351577003818022, 'min_radial_clearance_km': -14.46192277443502, 'expected_collisions_inter': 0.06224148508044891, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0012313235783949494, 'max_pc_intra': 0.0}
+{'gap_km': 0.0, 'days': 30, 'first_inter_h': 2.1493028234361247, 'inter_pairs_total': 61788, 'intra_pairs_total': 0, 'min_inter_km': 0.017351577003818022, 'min_radial_clearance_km': -14.46192277443502, 'expected_collisions_inter': 0.06224148508044891, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0012313235783949494, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.050474095655628194, 'expected_collisions_inter_hi': 0.07474991851961162, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 5 km day 1: inter pairs 781, intra 0, radial clearance so far -9.41 km
 gap 5 km day 2: inter pairs 829, intra 0, radial clearance so far -9.41 km
 gap 5 km day 3: inter pairs 832, intra 0, radial clearance so far -9.41 km
@@ -835,7 +841,7 @@ gap 5 km day 27: inter pairs 806, intra 0, radial clearance so far -9.41 km
 gap 5 km day 28: inter pairs 886, intra 0, radial clearance so far -9.41 km
 gap 5 km day 29: inter pairs 794, intra 0, radial clearance so far -9.41 km
 gap 5 km day 30: inter pairs 813, intra 0, radial clearance so far -9.41 km
-{'gap_km': 5.0, 'days': 30, 'first_inter_h': 1.338025093881439, 'inter_pairs_total': 24927, 'intra_pairs_total': 0, 'min_inter_km': 0.03880009615716273, 'min_radial_clearance_km': -9.406658791470342, 'expected_collisions_inter': 0.019525975555211517, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0011593635426834226, 'max_pc_intra': 0.0}
+{'gap_km': 5.0, 'days': 30, 'first_inter_h': 1.338025093881439, 'inter_pairs_total': 24927, 'intra_pairs_total': 0, 'min_inter_km': 0.03880009615716273, 'min_radial_clearance_km': -9.406658791470342, 'expected_collisions_inter': 0.019525975555211517, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0011593635426834226, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.013102494694392307, 'expected_collisions_inter_hi': 0.026696917396509735, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 10 km day 1: inter pairs 137, intra 0, radial clearance so far -4.43 km
 gap 10 km day 2: inter pairs 149, intra 0, radial clearance so far -4.43 km
 gap 10 km day 3: inter pairs 159, intra 0, radial clearance so far -4.43 km
@@ -866,7 +872,7 @@ gap 10 km day 27: inter pairs 236, intra 0, radial clearance so far -4.43 km
 gap 10 km day 28: inter pairs 206, intra 0, radial clearance so far -4.43 km
 gap 10 km day 29: inter pairs 146, intra 0, radial clearance so far -4.43 km
 gap 10 km day 30: inter pairs 163, intra 0, radial clearance so far -4.43 km
-{'gap_km': 10.0, 'days': 30, 'first_inter_h': 1.364059353149542, 'inter_pairs_total': 4242, 'intra_pairs_total': 0, 'min_inter_km': 0.17580122066593667, 'min_radial_clearance_km': -4.425604133471847, 'expected_collisions_inter': 0.0005694388216098054, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.00026655892725102603, 'max_pc_intra': 0.0}
+{'gap_km': 10.0, 'days': 30, 'first_inter_h': 1.364059353149542, 'inter_pairs_total': 4242, 'intra_pairs_total': 0, 'min_inter_km': 0.17580122066593667, 'min_radial_clearance_km': -4.425604133471847, 'expected_collisions_inter': 0.0005694388216098054, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.00026655892725102603, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 4.3999174120044524e-05, 'expected_collisions_inter_hi': 0.0012855867385276427, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 15 km day 1: inter pairs 0, intra 0, radial clearance so far 0.57 km
 gap 15 km day 2: inter pairs 0, intra 0, radial clearance so far 0.57 km
 gap 15 km day 3: inter pairs 0, intra 0, radial clearance so far 0.57 km
@@ -897,7 +903,7 @@ gap 15 km day 27: inter pairs 0, intra 0, radial clearance so far 0.57 km
 gap 15 km day 28: inter pairs 0, intra 0, radial clearance so far 0.57 km
 gap 15 km day 29: inter pairs 0, intra 0, radial clearance so far 0.57 km
 gap 15 km day 30: inter pairs 0, intra 0, radial clearance so far 0.57 km
-{'gap_km': 15.0, 'days': 30, 'first_inter_h': 211.12886538338466, 'inter_pairs_total': 52, 'intra_pairs_total': 0, 'min_inter_km': 3.680754953019236, 'min_radial_clearance_km': 0.573700019236654, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+{'gap_km': 15.0, 'days': 30, 'first_inter_h': 211.12886538338466, 'inter_pairs_total': 52, 'intra_pairs_total': 0, 'min_inter_km': 3.680754953019236, 'min_radial_clearance_km': 0.573700019236654, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.0, 'expected_collisions_inter_hi': 0.0, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 20 km day 1: inter pairs 0, intra 0, radial clearance so far 5.59 km
 gap 20 km day 2: inter pairs 0, intra 0, radial clearance so far 5.59 km
 gap 20 km day 3: inter pairs 0, intra 0, radial clearance so far 5.59 km
@@ -928,7 +934,7 @@ gap 20 km day 27: inter pairs 0, intra 0, radial clearance so far 5.59 km
 gap 20 km day 28: inter pairs 0, intra 0, radial clearance so far 5.59 km
 gap 20 km day 29: inter pairs 0, intra 0, radial clearance so far 5.59 km
 gap 20 km day 30: inter pairs 0, intra 0, radial clearance so far 5.59 km
-{'gap_km': 20.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 8.481900675617453, 'min_radial_clearance_km': 5.591130124776624, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+{'gap_km': 20.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 8.481900675617453, 'min_radial_clearance_km': 5.591130124776624, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.0, 'expected_collisions_inter_hi': 0.0, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 25 km day 1: inter pairs 0, intra 0, radial clearance so far 10.63 km
 gap 25 km day 2: inter pairs 0, intra 0, radial clearance so far 10.63 km
 gap 25 km day 3: inter pairs 0, intra 0, radial clearance so far 10.63 km
@@ -959,7 +965,7 @@ gap 25 km day 27: inter pairs 0, intra 0, radial clearance so far 10.63 km
 gap 25 km day 28: inter pairs 0, intra 0, radial clearance so far 10.63 km
 gap 25 km day 29: inter pairs 0, intra 0, radial clearance so far 10.63 km
 gap 25 km day 30: inter pairs 0, intra 0, radial clearance so far 10.63 km
-{'gap_km': 25.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 13.524251799743142, 'min_radial_clearance_km': 10.626520093112253, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
+{'gap_km': 25.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 13.524251799743142, 'min_radial_clearance_km': 10.626520093112253, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.0, 'expected_collisions_inter_hi': 0.0, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
 gap 30 km day 1: inter pairs 0, intra 0, radial clearance so far 15.68 km
 gap 30 km day 2: inter pairs 0, intra 0, radial clearance so far 15.68 km
 gap 30 km day 3: inter pairs 0, intra 0, radial clearance so far 15.68 km
@@ -990,8 +996,8 @@ gap 30 km day 27: inter pairs 0, intra 0, radial clearance so far 15.68 km
 gap 30 km day 28: inter pairs 0, intra 0, radial clearance so far 15.68 km
 gap 30 km day 29: inter pairs 0, intra 0, radial clearance so far 15.68 km
 gap 30 km day 30: inter pairs 0, intra 0, radial clearance so far 15.68 km
-{'gap_km': 30.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 18.5829968571696, 'min_radial_clearance_km': 15.679662324857897, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0}
-<< 286 s: python exp_c_shells.py
+{'gap_km': 30.0, 'days': 30, 'first_inter_h': nan, 'inter_pairs_total': 0, 'intra_pairs_total': 0, 'min_inter_km': 18.5829968571696, 'min_radial_clearance_km': 15.679662324857897, 'expected_collisions_inter': 0.0, 'expected_collisions_intra': 0.0, 'max_pc_inter': 0.0, 'max_pc_intra': 0.0, 'expected_collisions_inter_lo': 0.0, 'expected_collisions_inter_hi': 0.0, 'expected_collisions_intra_lo': 0.0, 'expected_collisions_intra_hi': 0.0}
+<< 282 s: python exp_c_shells.py
 >> python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
 gap 0 km day 1: inter pairs 2128, intra 157, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 2027, intra 159, radial clearance so far -14.46 km
@@ -1023,7 +1029,7 @@ gap 0 km day 27: inter pairs 2062, intra 168, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 2044, intra 168, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 2104, intra 166, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 2033, intra 163, radial clearance so far -14.46 km
-{'rule': 'random', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 11.395005607340252, 'analytic_intra_max_pc': 0.001249637920409441, 'analytic_intra_pairs_above_action': 15, 'analytic_intra_pairs_above_1e-7': 21, 'analytic_cross_expected': 4.579769134521484, 'analytic_cross_expected_first_day': 0.15354487299919128, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061883118003606796, 'cascade_intra_expected': 1.1010095812380314, 'cascade_inter_expected': 0.06846734883947647, 'cascade_max_pc_intra': 0.0011984792072325945, 'cascade_max_pc_inter': 0.0012402470456436276, 'cascade_intra_pairs': 274, 'cascade_inter_pairs': 61597}
+{'rule': 'random', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 11.395005607340252, 'analytic_intra_max_pc': 0.001249637920409441, 'analytic_intra_pairs_above_action': 15, 'analytic_intra_pairs_above_1e-7': 21, 'analytic_cross_expected': 4.579769134521484, 'analytic_cross_expected_first_day': 0.15354487299919128, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061883118003606796, 'cascade_intra_expected': 1.1010095812380314, 'cascade_intra_lo': 1.0370829574752216, 'cascade_intra_hi': 1.1653204885944435, 'cascade_inter_expected': 0.06846734883947647, 'cascade_inter_lo': 0.0557263347967528, 'cascade_inter_hi': 0.0820111802994033, 'cascade_max_pc_intra': 0.0011984792072325945, 'cascade_max_pc_inter': 0.0012402470456436276, 'cascade_intra_pairs': 274, 'cascade_inter_pairs': 61597}
 gap 0 km day 1: inter pairs 1956, intra 0, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 2152, intra 0, radial clearance so far -14.46 km
 gap 0 km day 3: inter pairs 2072, intra 0, radial clearance so far -14.46 km
@@ -1054,7 +1060,7 @@ gap 0 km day 27: inter pairs 1920, intra 0, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 1936, intra 0, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 2000, intra 0, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 2044, intra 0, radial clearance so far -14.46 km
-{'rule': 'walker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.610932350158691, 'analytic_cross_expected_first_day': 0.19713380932807922, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06230420991778374, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.07305074199206274, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012379061663523316, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 60992}
+{'rule': 'walker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.610932350158691, 'analytic_cross_expected_first_day': 0.19713380932807922, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06230420991778374, 'cascade_intra_expected': 0.0, 'cascade_intra_lo': 0.0, 'cascade_intra_hi': 0.0, 'cascade_inter_expected': 0.07305074199206274, 'cascade_inter_lo': 0.05934246049752732, 'cascade_inter_hi': 0.08735869165848008, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012379061663523316, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 60992}
 gap 0 km day 1: inter pairs 2036, intra 0, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 1974, intra 0, radial clearance so far -14.46 km
 gap 0 km day 3: inter pairs 2081, intra 0, radial clearance so far -14.46 km
@@ -1085,7 +1091,7 @@ gap 0 km day 27: inter pairs 1984, intra 0, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 2049, intra 0, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 1980, intra 0, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 2037, intra 0, radial clearance so far -14.46 km
-{'rule': 'kronecker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.579400062561035, 'analytic_cross_expected_first_day': 0.15226519107818604, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061878129839897156, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.06981068610912189, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012394168879836798, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61580}
+{'rule': 'kronecker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.579400062561035, 'analytic_cross_expected_first_day': 0.15226519107818604, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.061878129839897156, 'cascade_intra_expected': 0.0, 'cascade_intra_lo': 0.0, 'cascade_intra_hi': 0.0, 'cascade_inter_expected': 0.06981068610912189, 'cascade_inter_lo': 0.05733708081073892, 'cascade_inter_hi': 0.08326307591901144, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012394168879836798, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61580}
 gap 0 km day 1: inter pairs 2152, intra 167, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 2024, intra 169, radial clearance so far -14.46 km
 gap 0 km day 3: inter pairs 2076, intra 171, radial clearance so far -14.46 km
@@ -1116,7 +1122,7 @@ gap 0 km day 27: inter pairs 2041, intra 174, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 1964, intra 174, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 2011, intra 177, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 2066, intra 178, radial clearance so far -14.46 km
-{'rule': 'halton', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 6.4852563793459055, 'analytic_intra_max_pc': 0.0012216372415423393, 'analytic_intra_pairs_above_action': 7, 'analytic_intra_pairs_above_1e-7': 12, 'analytic_cross_expected': 4.579653739929199, 'analytic_cross_expected_first_day': 0.1539541333913803, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06188156455755234, 'cascade_intra_expected': 0.18130879151794943, 'cascade_inter_expected': 0.06562713559833355, 'cascade_max_pc_intra': 0.0012219618074595928, 'cascade_max_pc_inter': 0.001242858706973493, 'cascade_intra_pairs': 295, 'cascade_inter_pairs': 61338}
+{'rule': 'halton', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 6.4852563793459055, 'analytic_intra_max_pc': 0.0012216372415423393, 'analytic_intra_pairs_above_action': 7, 'analytic_intra_pairs_above_1e-7': 12, 'analytic_cross_expected': 4.579653739929199, 'analytic_cross_expected_first_day': 0.1539541333913803, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06188156455755234, 'cascade_intra_expected': 0.18130879151794943, 'cascade_intra_lo': 0.1594851221094139, 'cascade_intra_hi': 0.20420063759065057, 'cascade_inter_expected': 0.06562713559833355, 'cascade_inter_lo': 0.053053685622763726, 'cascade_inter_hi': 0.07908083762057111, 'cascade_max_pc_intra': 0.0012219618074595928, 'cascade_max_pc_inter': 0.001242858706973493, 'cascade_intra_pairs': 295, 'cascade_inter_pairs': 61338}
 gap 0 km day 1: inter pairs 2221, intra 0, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 1828, intra 0, radial clearance so far -14.46 km
 gap 0 km day 3: inter pairs 2012, intra 0, radial clearance so far -14.46 km
@@ -1147,7 +1153,7 @@ gap 0 km day 27: inter pairs 1951, intra 0, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 2120, intra 0, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 2182, intra 0, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 1987, intra 0, radial clearance so far -14.46 km
-{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.58555793762207, 'analytic_cross_expected_first_day': 0.16346397995948792, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.0619613416492939, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.06224148508044891, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012313235783949494, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61788}
+{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.58555793762207, 'analytic_cross_expected_first_day': 0.16346397995948792, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.0619613416492939, 'cascade_intra_expected': 0.0, 'cascade_intra_lo': 0.0, 'cascade_intra_hi': 0.0, 'cascade_inter_expected': 0.06224148508044891, 'cascade_inter_lo': 0.050474095655628194, 'cascade_inter_hi': 0.07474991851961162, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012313235783949494, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61788}
 gap 0 km day 1: inter pairs 1992, intra 0, radial clearance so far -14.37 km
 gap 0 km day 2: inter pairs 2063, intra 0, radial clearance so far -14.46 km
 gap 0 km day 3: inter pairs 1943, intra 0, radial clearance so far -14.46 km
@@ -1178,8 +1184,162 @@ gap 0 km day 27: inter pairs 1771, intra 0, radial clearance so far -14.46 km
 gap 0 km day 28: inter pairs 2305, intra 0, radial clearance so far -14.46 km
 gap 0 km day 29: inter pairs 1913, intra 0, radial clearance so far -14.46 km
 gap 0 km day 30: inter pairs 2020, intra 0, radial clearance so far -14.46 km
-{'rule': 'time_aware_50km', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.559560775756836, 'analytic_cross_expected_first_day': 0.1369110494852066, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06161005422472954, 'cascade_intra_expected': 0.0, 'cascade_inter_expected': 0.08028066187398508, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012467808555811644, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61545}
-<< 273 s: python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
+{'rule': 'time_aware_50km', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 4.559560775756836, 'analytic_cross_expected_first_day': 0.1369110494852066, 'analytic_cross_expected_phase_averaged': 4.579772329225533, 'analytic_cross_expected_with_model_error': 0.06161005422472954, 'cascade_intra_expected': 0.0, 'cascade_intra_lo': 0.0, 'cascade_intra_hi': 0.0, 'cascade_inter_expected': 0.08028066187398508, 'cascade_inter_lo': 0.06670682795108561, 'cascade_inter_hi': 0.09459402730308683, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012467808555811644, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 61545}
+<< 321 s: python exp_e_collision.py --rules random walker kronecker halton greedy_maximin time_aware_50km
+>> python exp_e_collision.py --rules random greedy_maximin --days 60 --out exp_e_collision_60d
+gap 0 km day 1: inter pairs 2128, intra 157, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 2027, intra 159, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2105, intra 160, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2071, intra 164, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2073, intra 166, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2068, intra 163, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2076, intra 165, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2023, intra 166, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2020, intra 167, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 1979, intra 171, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2074, intra 175, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 2013, intra 173, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2064, intra 171, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2035, intra 170, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2014, intra 175, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2107, intra 177, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2099, intra 176, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2091, intra 175, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2072, intra 175, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2074, intra 173, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2062, intra 172, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 2084, intra 174, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 2063, intra 174, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 1971, intra 169, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 2052, intra 169, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2027, intra 165, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 2062, intra 168, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2044, intra 168, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2104, intra 166, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 2033, intra 163, radial clearance so far -14.46 km
+gap 0 km day 31: inter pairs 2115, intra 166, radial clearance so far -14.46 km
+gap 0 km day 32: inter pairs 2010, intra 167, radial clearance so far -14.46 km
+gap 0 km day 33: inter pairs 2056, intra 168, radial clearance so far -14.46 km
+gap 0 km day 34: inter pairs 2015, intra 168, radial clearance so far -14.46 km
+gap 0 km day 35: inter pairs 2022, intra 173, radial clearance so far -14.46 km
+gap 0 km day 36: inter pairs 1955, intra 171, radial clearance so far -14.46 km
+gap 0 km day 37: inter pairs 2037, intra 169, radial clearance so far -14.46 km
+gap 0 km day 38: inter pairs 2041, intra 168, radial clearance so far -14.46 km
+gap 0 km day 39: inter pairs 2047, intra 171, radial clearance so far -14.46 km
+gap 0 km day 40: inter pairs 2069, intra 168, radial clearance so far -14.46 km
+gap 0 km day 41: inter pairs 2094, intra 165, radial clearance so far -14.46 km
+gap 0 km day 42: inter pairs 2072, intra 169, radial clearance so far -14.46 km
+gap 0 km day 43: inter pairs 2099, intra 167, radial clearance so far -14.46 km
+gap 0 km day 44: inter pairs 2132, intra 166, radial clearance so far -14.46 km
+gap 0 km day 45: inter pairs 2078, intra 164, radial clearance so far -14.46 km
+gap 0 km day 46: inter pairs 2057, intra 168, radial clearance so far -14.46 km
+gap 0 km day 47: inter pairs 2119, intra 169, radial clearance so far -14.46 km
+gap 0 km day 48: inter pairs 2067, intra 170, radial clearance so far -14.46 km
+gap 0 km day 49: inter pairs 1944, intra 174, radial clearance so far -14.46 km
+gap 0 km day 50: inter pairs 2117, intra 174, radial clearance so far -14.46 km
+gap 0 km day 51: inter pairs 2064, intra 175, radial clearance so far -14.46 km
+gap 0 km day 52: inter pairs 2089, intra 177, radial clearance so far -14.46 km
+gap 0 km day 53: inter pairs 2122, intra 175, radial clearance so far -14.46 km
+gap 0 km day 54: inter pairs 2137, intra 178, radial clearance so far -14.46 km
+gap 0 km day 55: inter pairs 2111, intra 177, radial clearance so far -14.46 km
+gap 0 km day 56: inter pairs 2087, intra 171, radial clearance so far -14.46 km
+gap 0 km day 57: inter pairs 2043, intra 175, radial clearance so far -14.46 km
+gap 0 km day 58: inter pairs 2094, intra 177, radial clearance so far -14.46 km
+gap 0 km day 59: inter pairs 2152, intra 176, radial clearance so far -14.46 km
+gap 0 km day 60: inter pairs 2011, intra 168, radial clearance so far -14.46 km
+{'rule': 'random', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 60, 'analytic_intra_expected': 22.790011214680504, 'analytic_intra_max_pc': 0.001249637920409441, 'analytic_intra_pairs_above_action': 15, 'analytic_intra_pairs_above_1e-7': 21, 'analytic_cross_expected': 9.159126281738281, 'analytic_cross_expected_first_day': 0.15354487299919128, 'analytic_cross_expected_phase_averaged': 9.159544658451066, 'analytic_cross_expected_with_model_error': 0.12376067042350769, 'cascade_intra_expected': 2.424116089940071, 'cascade_intra_lo': 2.33294428662306, 'cascade_intra_hi': 2.514806107831998, 'cascade_inter_expected': 0.1339949051871372, 'cascade_inter_lo': 0.11599440204199968, 'cascade_inter_hi': 0.1522677223408011, 'cascade_max_pc_intra': 0.0012110850075259805, 'cascade_max_pc_inter': 0.0012402470456436276, 'cascade_intra_pairs': 388, 'cascade_inter_pairs': 123249}
+gap 0 km day 1: inter pairs 2221, intra 0, radial clearance so far -14.37 km
+gap 0 km day 2: inter pairs 1828, intra 0, radial clearance so far -14.46 km
+gap 0 km day 3: inter pairs 2012, intra 0, radial clearance so far -14.46 km
+gap 0 km day 4: inter pairs 2235, intra 0, radial clearance so far -14.46 km
+gap 0 km day 5: inter pairs 2108, intra 0, radial clearance so far -14.46 km
+gap 0 km day 6: inter pairs 2135, intra 0, radial clearance so far -14.46 km
+gap 0 km day 7: inter pairs 2067, intra 0, radial clearance so far -14.46 km
+gap 0 km day 8: inter pairs 2024, intra 0, radial clearance so far -14.46 km
+gap 0 km day 9: inter pairs 2001, intra 0, radial clearance so far -14.46 km
+gap 0 km day 10: inter pairs 1963, intra 0, radial clearance so far -14.46 km
+gap 0 km day 11: inter pairs 2159, intra 0, radial clearance so far -14.46 km
+gap 0 km day 12: inter pairs 1874, intra 0, radial clearance so far -14.46 km
+gap 0 km day 13: inter pairs 2090, intra 0, radial clearance so far -14.46 km
+gap 0 km day 14: inter pairs 2040, intra 0, radial clearance so far -14.46 km
+gap 0 km day 15: inter pairs 2087, intra 0, radial clearance so far -14.46 km
+gap 0 km day 16: inter pairs 2164, intra 0, radial clearance so far -14.46 km
+gap 0 km day 17: inter pairs 2127, intra 0, radial clearance so far -14.46 km
+gap 0 km day 18: inter pairs 2028, intra 0, radial clearance so far -14.46 km
+gap 0 km day 19: inter pairs 2110, intra 0, radial clearance so far -14.46 km
+gap 0 km day 20: inter pairs 2138, intra 0, radial clearance so far -14.46 km
+gap 0 km day 21: inter pairs 2224, intra 0, radial clearance so far -14.46 km
+gap 0 km day 22: inter pairs 1984, intra 0, radial clearance so far -14.46 km
+gap 0 km day 23: inter pairs 1872, intra 0, radial clearance so far -14.46 km
+gap 0 km day 24: inter pairs 2029, intra 0, radial clearance so far -14.46 km
+gap 0 km day 25: inter pairs 1996, intra 0, radial clearance so far -14.46 km
+gap 0 km day 26: inter pairs 2145, intra 0, radial clearance so far -14.46 km
+gap 0 km day 27: inter pairs 1951, intra 0, radial clearance so far -14.46 km
+gap 0 km day 28: inter pairs 2120, intra 0, radial clearance so far -14.46 km
+gap 0 km day 29: inter pairs 2182, intra 0, radial clearance so far -14.46 km
+gap 0 km day 30: inter pairs 1987, intra 0, radial clearance so far -14.46 km
+gap 0 km day 31: inter pairs 1836, intra 0, radial clearance so far -14.46 km
+gap 0 km day 32: inter pairs 2217, intra 0, radial clearance so far -14.46 km
+gap 0 km day 33: inter pairs 1846, intra 0, radial clearance so far -14.46 km
+gap 0 km day 34: inter pairs 2041, intra 0, radial clearance so far -14.46 km
+gap 0 km day 35: inter pairs 2044, intra 0, radial clearance so far -14.46 km
+gap 0 km day 36: inter pairs 2183, intra 0, radial clearance so far -14.46 km
+gap 0 km day 37: inter pairs 2051, intra 0, radial clearance so far -14.46 km
+gap 0 km day 38: inter pairs 2134, intra 0, radial clearance so far -14.46 km
+gap 0 km day 39: inter pairs 1983, intra 0, radial clearance so far -14.46 km
+gap 0 km day 40: inter pairs 2119, intra 0, radial clearance so far -14.46 km
+gap 0 km day 41: inter pairs 2000, intra 0, radial clearance so far -14.46 km
+gap 0 km day 42: inter pairs 2274, intra 0, radial clearance so far -14.46 km
+gap 0 km day 43: inter pairs 2000, intra 0, radial clearance so far -14.46 km
+gap 0 km day 44: inter pairs 2130, intra 0, radial clearance so far -14.46 km
+gap 0 km day 45: inter pairs 1930, intra 0, radial clearance so far -14.46 km
+gap 0 km day 46: inter pairs 2452, intra 0, radial clearance so far -14.46 km
+gap 0 km day 47: inter pairs 1747, intra 0, radial clearance so far -14.46 km
+gap 0 km day 48: inter pairs 2183, intra 0, radial clearance so far -14.46 km
+gap 0 km day 49: inter pairs 1954, intra 0, radial clearance so far -14.46 km
+gap 0 km day 50: inter pairs 2080, intra 0, radial clearance so far -14.46 km
+gap 0 km day 51: inter pairs 1891, intra 0, radial clearance so far -14.46 km
+gap 0 km day 52: inter pairs 2307, intra 0, radial clearance so far -14.46 km
+gap 0 km day 53: inter pairs 2101, intra 0, radial clearance so far -14.46 km
+gap 0 km day 54: inter pairs 2011, intra 0, radial clearance so far -14.46 km
+gap 0 km day 55: inter pairs 1811, intra 0, radial clearance so far -14.46 km
+gap 0 km day 56: inter pairs 2200, intra 0, radial clearance so far -14.46 km
+gap 0 km day 57: inter pairs 2009, intra 0, radial clearance so far -14.46 km
+gap 0 km day 58: inter pairs 2050, intra 0, radial clearance so far -14.46 km
+gap 0 km day 59: inter pairs 2019, intra 0, radial clearance so far -14.46 km
+gap 0 km day 60: inter pairs 2144, intra 0, radial clearance so far -14.46 km
+{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 60, 'analytic_intra_expected': 0.0, 'analytic_intra_max_pc': 0.0, 'analytic_intra_pairs_above_action': 0, 'analytic_intra_pairs_above_1e-7': 0, 'analytic_cross_expected': 9.164597511291504, 'analytic_cross_expected_first_day': 0.16346397995948792, 'analytic_cross_expected_phase_averaged': 9.159544658451066, 'analytic_cross_expected_with_model_error': 0.12383459508419037, 'cascade_intra_expected': 0.0, 'cascade_intra_lo': 0.0, 'cascade_intra_hi': 0.0, 'cascade_inter_expected': 0.13928368058986962, 'cascade_inter_lo': 0.12141394701067162, 'cascade_inter_hi': 0.15779844128595408, 'cascade_max_pc_intra': 0.0, 'cascade_max_pc_inter': 0.0012313235783949494, 'cascade_intra_pairs': 0, 'cascade_inter_pairs': 123184}
+<< 226 s: python exp_e_collision.py --rules random greedy_maximin --days 60 --out exp_e_collision_60d
+>> python validate_shortperiod.py
+{'inclination': '70 deg', 'model': 'uncorrected', 'rms_m': 11194.829559134716, 'p95_m': 20235.634967638383, 'max_m': 23724.6603120874, 'rms_reduction': 1.0}
+{'inclination': '70 deg', 'model': 'corrected', 'rms_m': 581.0195271572331, 'p95_m': 1448.0754246208846, 'max_m': 2228.3894169042724, 'rms_reduction': 19.267561649619424}
+{'inclination': '53 deg', 'model': 'uncorrected', 'rms_m': 8004.336451304031, 'p95_m': 12928.223103108143, 'max_m': 15065.261368724976, 'rms_reduction': 1.0}
+{'inclination': '53 deg', 'model': 'corrected', 'rms_m': 375.0337481055667, 'p95_m': 821.0942096530642, 'max_m': 1135.652170910565, 'rms_reduction': 21.34297644341843}
+{'inclination': 'both', 'model': 'uncorrected', 'rms_m': 9731.228362435822, 'p95_m': 17700.396652776657, 'max_m': 23724.6603120874, 'rms_reduction': 1.0}
+{'inclination': 'both', 'model': 'corrected', 'rms_m': 488.9959116169196, 'p95_m': 1136.9269513625873, 'max_m': 2228.3894169042724, 'rms_reduction': 19.900428881416264}
+<< 2 s: python validate_shortperiod.py
+>> python exp_e_corrected.py
+{'rule': 'random', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.580201942211353, 'cross_fitted_model_error': 0.061888970170043495, 'cross_short_period_corrected': 0.06634804402231889, 'cross_cascade': 0.06846734883947647, 'cross_cascade_lo': 0.0557263347967528, 'cross_cascade_hi': 0.0820111802994033, 'within_sigma_only': 11.395005607340252, 'within_short_period_corrected': 1.0806828131691384, 'within_cascade': 1.1010095812380314, 'within_cascade_lo': 1.0370829574752216, 'within_cascade_hi': 1.1653204885944435}
+{'rule': 'walker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.5807398047935575, 'cross_fitted_model_error': 0.061896237919746605, 'cross_short_period_corrected': 0.06595225921992798, 'cross_cascade': 0.07305074199206274, 'cross_cascade_lo': 0.05934246049752732, 'cross_cascade_hi': 0.08735869165848008, 'within_sigma_only': 0.0, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'kronecker', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.579759526073351, 'cross_fitted_model_error': 0.06188299211940009, 'cross_short_period_corrected': 0.0647214487857991, 'cross_cascade': 0.06981068610912189, 'cross_cascade_lo': 0.05733708081073892, 'cross_cascade_hi': 0.08326307591901144, 'within_sigma_only': 0.0, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'halton', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.579944968526613, 'cross_fitted_model_error': 0.06188549786971481, 'cross_short_period_corrected': 0.06488312725578993, 'cross_cascade': 0.06562713559833355, 'cross_cascade_lo': 0.053053685622763726, 'cross_cascade_hi': 0.07908083762057111, 'within_sigma_only': 6.4852563793459055, 'within_short_period_corrected': 0.08671185480556172, 'within_cascade': 0.18130879151794943, 'within_cascade_lo': 0.1594851221094139, 'within_cascade_hi': 0.20420063759065057}
+{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.583737129639757, 'cross_fitted_model_error': 0.06193673861171101, 'cross_short_period_corrected': 0.06636253672294778, 'cross_cascade': 0.06224148508044891, 'cross_cascade_lo': 0.050474095655628194, 'cross_cascade_hi': 0.07474991851961162, 'within_sigma_only': 0.0, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'time_aware_50km', 'sigma_m': 100.0, 'hbr_m': 5.0, 'days': 30, 'cross_sigma_only': 4.560779943158771, 'cross_fitted_model_error': 0.06162653468462742, 'cross_short_period_corrected': 0.06559680244813937, 'cross_cascade': 0.08028066187398508, 'cross_cascade_lo': 0.06670682795108561, 'cross_cascade_hi': 0.09459402730308683, 'within_sigma_only': 0.0, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'random', 'sigma_m': 10.0, 'days': 30, 'cross_short_period_corrected': 0.06436918737234656, 'cross_cascade': 0.13808533714730975, 'cross_cascade_lo': 0.013314192984797425, 'cross_cascade_hi': 0.3156846052596599, 'within_short_period_corrected': 0.019884279478676246, 'within_cascade': 0.026560872743287556, 'within_cascade_lo': 0.02021869545890315, 'within_cascade_hi': 0.033940085812106384}
+{'rule': 'random', 'sigma_m': 100.0, 'days': 30, 'cross_short_period_corrected': 0.06634804402231889, 'cross_cascade': 0.06846734883947647, 'cross_cascade_lo': 0.0557263347967528, 'cross_cascade_hi': 0.0820111802994033, 'within_short_period_corrected': 1.0806828131691384, 'within_cascade': 1.1010095812380314, 'within_cascade_lo': 1.0370829574752216, 'within_cascade_hi': 1.1653204885944435}
+{'rule': 'random', 'sigma_m': 1000.0, 'days': 30, 'cross_short_period_corrected': 0.06594957439657191, 'cross_cascade': 0.06888293800875545, 'cross_cascade_lo': 0.0676366436204891, 'cross_cascade_hi': 0.07017251506192028, 'within_short_period_corrected': 0.16043148019937478, 'within_cascade': 0.16134856780990958, 'within_cascade_lo': 0.1592133901340855, 'within_cascade_hi': 0.16351062798404367}
+{'rule': 'greedy_maximin', 'sigma_m': 10.0, 'days': 30, 'cross_short_period_corrected': 0.06670091041724453, 'cross_cascade': 0.03826844774814611, 'cross_cascade_lo': 1.4344737782008306e-05, 'cross_cascade_hi': 0.10236113475232483, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'greedy_maximin', 'sigma_m': 100.0, 'days': 30, 'cross_short_period_corrected': 0.06636253672294778, 'cross_cascade': 0.06224148508044891, 'cross_cascade_lo': 0.050474095655628194, 'cross_cascade_hi': 0.07474991851961162, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+{'rule': 'greedy_maximin', 'sigma_m': 1000.0, 'days': 30, 'cross_short_period_corrected': 0.06563249096520957, 'cross_cascade': 0.06928677530959249, 'cross_cascade_lo': 0.06804045801110771, 'cross_cascade_hi': 0.07057204833071677, 'within_short_period_corrected': 0.0, 'within_cascade': 0.0, 'within_cascade_lo': 0.0, 'within_cascade_hi': 0.0}
+[{'rule': 'random', 'closest_single_rms_m': 8431.737545571003, 'closest_relative_rms_m': 10166.305772108732, 'closest_ratio': 1.2057189537936766, 'random_single_rms_m': 10533.634565401799, 'random_relative_rms_m': 16565.369677710514, 'random_ratio': 1.5726167046007296}, {'rule': 'halton', 'closest_single_rms_m': 9193.033565630416, 'closest_relative_rms_m': 11436.639154751198, 'closest_ratio': 1.2440549763147661, 'random_single_rms_m': 9938.371081379468, 'random_relative_rms_m': 15368.72427624225, 'random_ratio': 1.5464027404890417}]
+<< 76 s: python exp_e_corrected.py
+>> python derive_margin.py
+{'quantile_pct': 50, 'relative_displacement_km': 10.495177066905326, 'single_displacement_km': 7.914085068799448}
+{'quantile_pct': 90, 'relative_displacement_km': 18.498913302140664, 'single_displacement_km': 16.76753585166136}
+{'quantile_pct': 95, 'relative_displacement_km': 20.951007134461914, 'single_displacement_km': 18.713133577212385}
+{'quantile_pct': 99, 'relative_displacement_km': 24.831449381753565, 'single_displacement_km': 20.472703031615552}
+{'quantile_pct': 100, 'relative_displacement_km': 31.62511735839206, 'single_displacement_km': 21.300425841599452}
+<< 3 s: python derive_margin.py
 >> python plotting.py
 wrote n1
 wrote w1
@@ -1193,4 +1353,4 @@ wrote b4
 wrote s1
 wrote t1
 wrote p1
-<< 4 s: python plotting.py
+<< 3 s: python plotting.py
