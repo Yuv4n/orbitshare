@@ -1,8 +1,22 @@
 # orbitshare
 
-Closed-form conjunction screening and slot insertion for shared low-Earth-orbit shells, in JAX, validated against ESA's [cascade](https://github.com/esa/cascade).
+A JAX library that screens one million satellite pairs for conjunctions in 0.018 s on an Apple M1 Pro.
 
-![CI](https://github.com/Yuv4n/orbitshare/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/Yuv4n/orbitshare/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuv4n/orbitshare/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
+![Close pairs with the other operator as 1,000 satellites are placed: random insertion reaches 163, greedy maximin stays at 0](docs/orbitshare_insertion.png)
+
+*One seed per rule; the ten-seed medians are in [Experiment A](#experiment-a-static-growth). Regenerate with `python examples/insertion_figure.py`.*
+
+## Highlights
+
+- **Speed.** The closed-form screening is vectorised and compiled with `jit`: it covers 998,991 pairs in 0.0175 s in float32 and 0.0324 s in float64 on the CPU of an Apple M1 Pro, against 0.171 s for the NumPy float64 baseline (5.3x in float64, 9.8x for float32 against that baseline). JAX also targets GPUs, but only CPU timings are reported here ([Benchmark](#benchmark)).
+- **Slot insertion.** Greedy maximin places 1,000 satellites beside an existing 500-satellite operator with no pair under 5 km at placement; random insertion leaves 163.
+- **Simulation finding.** In simulation, phasing did not keep operators at different inclinations apart: the clearance of the greedy placement lasted 2.15 h in a cascade orbit simulation, because the two populations drift in phase under J2 ([Experiment B](#experiment-b-j2-drift-in-cascade)).
+
+This is orbital mechanics in Python, using JAX for the numerics, and everything in it is simulation: no real satellite catalogue or tracking data is used.
 
 ## Summary
 
@@ -333,6 +347,8 @@ conda activate orbitshare
 pytest
 bash experiments/run_all.sh               # every result and figure; the log is results/run_all.log
 python experiments/make_tables.py         # rewrites the tables of this README from results/*.csv
+python examples/insertion_figure.py      # docs/orbitshare_insertion.png, the figure at the top
+python examples/docs_images.py            # docs/orbitshare_scaling.png and the social preview image
 ```
 
 The committed results were generated on the machine named under [Benchmark](#benchmark). A rerun on another platform reproduces every count exactly and every other value to rounding (about 1 mm on a separation, 6 mm in the float32 error table), apart from timings and the insertion order of exactly tied greedy candidates. `tests/test_claims.py` fails if a number in this README differs from the data.
